@@ -1,5 +1,6 @@
 export const dynamic = 'force-dynamic'
 
+import Link from 'next/link'
 import type { Metadata } from 'next'
 import { SyllabusClient } from '@/components/syllabus/SyllabusClient'
 import { getCachedPrograms, getCachedBranches } from '@/lib/academic/cache'
@@ -34,13 +35,13 @@ export default async function SyllabusPage() {
       {/* Page header (rendered on server — great for SEO) */}
       <div style={{ marginBottom: '1.75rem' }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
-          <span
+          <span data-liquid-glass="thin"
             className="badge badge-maroon maroon-texture"
             style={{ padding: '0.3rem 0.75rem', fontWeight: 700, letterSpacing: '0.04em' }}
           >
             Curriculum Archive
           </span>
-          <span className="badge badge-neutral">Autonomous Framework</span>
+          <span data-liquid-glass="thin" className="badge badge-neutral">Autonomous Framework</span>
         </div>
         <h1
           style={{
@@ -57,6 +58,7 @@ export default async function SyllabusPage() {
         <p style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)' }}>
           Autonomous syllabus roadmaps, unit-wise topic breakdowns, credits, and reference materials.
         </p>
+        <Link data-liquid-glass="thin" className="btn btn-ghost" href="/syllabus/tracker">Open Syllabus Progress Tracker →</Link>
       </div>
 
       {/* Interactive client component */}

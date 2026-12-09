@@ -16,12 +16,12 @@ export function MobileNav() {
   const pathname = usePathname()
 
   return (
-    <nav className="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <nav data-liquid-glass="thick" className="mobile-bottom-nav" aria-label="Mobile Navigation">
       {tabs.map((tab) => {
         const Icon = tab.icon
         const isActive = pathname === tab.href
         return (
-          <Link
+          <Link data-liquid-glass="thin"
             key={tab.href}
             href={tab.href}
             className={`mobile-tab ${isActive ? 'active' : ''}`}

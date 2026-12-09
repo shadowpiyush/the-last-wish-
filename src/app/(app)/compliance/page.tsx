@@ -71,7 +71,7 @@ export default function CompliancePage() {
       </div>
 
       {/* Main card */}
-      <div className="glass-card" style={{ padding: '2.5rem', marginBottom: '2rem' }}>
+      <div data-liquid-glass="regular" className="glass-card" style={{ padding: '2.5rem', marginBottom: '2rem' }}>
         {/* Disclaimer banner */}
         <div
           style={{

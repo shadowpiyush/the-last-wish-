@@ -48,7 +48,7 @@ function GPACalculator() {
   }, [subjects])
 
   return (
-    <div className="glass-card" style={{ padding: '1.5rem' }}>
+    <div data-liquid-glass="regular" className="glass-card" style={{ padding: '1.5rem' }}>
       <h2 style={{ fontSize: '1.125rem', fontWeight: 700, marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: 6 }}>
         <Calculator size={18} color="var(--color-accent)" />
         SGPA / GPA Calculator
@@ -57,14 +57,14 @@ function GPACalculator() {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1rem' }}>
         {subjects.map((sub) => (
           <div key={sub.id} style={{ display: 'grid', gridTemplateColumns: '1fr 80px 100px 40px', gap: '0.5rem', alignItems: 'center' }}>
-            <input
+            <input data-liquid-glass="thin"
               className="form-input"
               placeholder="Subject name"
               value={sub.name}
               onChange={(e) => updateSubject(sub.id, 'name', e.target.value)}
               style={{ fontSize: '0.8125rem' }}
             />
-            <input
+            <input data-liquid-glass="thin"
               className="form-input"
               placeholder="Credits"
               type="number"
@@ -74,7 +74,7 @@ function GPACalculator() {
               onChange={(e) => updateSubject(sub.id, 'credits', e.target.value)}
               style={{ fontSize: '0.8125rem', textAlign: 'center' }}
             />
-            <select
+            <select data-liquid-glass="thin"
               className="form-select"
               value={sub.grade}
               onChange={(e) => updateSubject(sub.id, 'grade', e.target.value)}
@@ -84,7 +84,7 @@ function GPACalculator() {
                 <option key={g} value={g}>{g} ({gradePoints[g]})</option>
               ))}
             </select>
-            <button
+            <button data-liquid-glass="thin"
               onClick={() => removeSubject(sub.id)}
               style={{ background: 'none', border: 'none', color: 'var(--text-tertiary)', cursor: 'pointer', padding: 4 }}
               aria-label="Remove subject"
@@ -96,10 +96,10 @@ function GPACalculator() {
       </div>
 
       <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem' }}>
-        <button onClick={addSubject} className="btn btn-secondary" style={{ fontSize: '0.75rem', padding: '0.4rem 0.75rem' }}>
+        <button data-liquid-glass="thin" onClick={addSubject} className="btn btn-secondary" style={{ fontSize: '0.75rem', padding: '0.4rem 0.75rem' }}>
           <Plus size={14} style={{ marginRight: 4 }} /> Add Subject
         </button>
-        <button onClick={() => setSubjects([{ id: 1, name: '', credits: '', grade: 'O' }])} className="btn btn-secondary" style={{ fontSize: '0.75rem', padding: '0.4rem 0.75rem' }}>
+        <button data-liquid-glass="thin" onClick={() => setSubjects([{ id: 1, name: '', credits: '', grade: 'O' }])} className="btn btn-secondary" style={{ fontSize: '0.75rem', padding: '0.4rem 0.75rem' }}>
           <RotateCcw size={14} style={{ marginRight: 4 }} /> Reset
         </button>
       </div>
@@ -133,7 +133,7 @@ function AttendanceCalculator() {
   }
 
   return (
-    <div className="glass-card" style={{ padding: '1.5rem' }}>
+    <div data-liquid-glass="regular" className="glass-card" style={{ padding: '1.5rem' }}>
       <h2 style={{ fontSize: '1.125rem', fontWeight: 700, marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: 6 }}>
         <Calculator size={18} color="var(--color-teal)" />
         Attendance Calculator
@@ -142,11 +142,11 @@ function AttendanceCalculator() {
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginBottom: '1rem' }}>
         <div className="form-group" style={{ marginBottom: 0 }}>
           <label className="form-label">Classes Attended</label>
-          <input className="form-input" type="number" min="0" value={attended} onChange={(e) => setAttended(e.target.value)} placeholder="e.g. 42" />
+          <input data-liquid-glass="thin" className="form-input" type="number" min="0" value={attended} onChange={(e) => setAttended(e.target.value)} placeholder="e.g. 42" />
         </div>
         <div className="form-group" style={{ marginBottom: 0 }}>
           <label className="form-label">Total Classes</label>
-          <input className="form-input" type="number" min="0" value={total} onChange={(e) => setTotal(e.target.value)} placeholder="e.g. 60" />
+          <input data-liquid-glass="thin" className="form-input" type="number" min="0" value={total} onChange={(e) => setTotal(e.target.value)} placeholder="e.g. 60" />
         </div>
       </div>
 
@@ -161,7 +161,7 @@ function AttendanceCalculator() {
           {percentage}{percentage !== '--' ? '%' : ''}
         </div>
         {isLow && classesNeeded > 0 && (
-          <p style={{ fontSize: '0.75rem', color: '#e11d48', marginTop: 6, fontWeight: 600 }}>
+          <p style={{ fontSize: '0.75rem', color: 'var(--lg-rose)', marginTop: 6, fontWeight: 600 }}>
             ⚠️ Attend {classesNeeded} more classes to reach 75%
           </p>
         )}
@@ -175,7 +175,7 @@ export default function CalculatorsPage() {
     <div style={{ padding: '2rem 1.5rem' }}>
       <div style={{ marginBottom: '1.75rem' }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
-          <span className="badge badge-indigo" style={{ padding: '0.3rem 0.75rem', fontWeight: 700 }}>
+          <span data-liquid-glass="thin" className="badge badge-indigo" style={{ padding: '0.3rem 0.75rem', fontWeight: 700 }}>
             Academic Tools
           </span>
         </div>

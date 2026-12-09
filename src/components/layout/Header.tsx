@@ -85,9 +85,9 @@ export function Header({ onOpenSearch, onToggleSidebar, onOpenCompliance }: Head
   const displayName = profile?.full_name || user?.email || 'User'
 
   return (
-    <header className={`app-header ${scrolled ? 'header-scrolled' : ''}`}>
+    <header data-liquid-glass="thick" className={`app-header ${scrolled ? 'header-scrolled' : ''}`}>
       <div className="header-left">
-        <button
+        <button data-liquid-glass="thin"
           onClick={onToggleSidebar}
           className="btn btn-ghost btn-icon"
           aria-label="Toggle navigation menu"
@@ -119,7 +119,7 @@ export function Header({ onOpenSearch, onToggleSidebar, onOpenCompliance }: Head
         </Link>
 
         {/* Current Page Indicator */}
-        <div
+        <div data-liquid-glass="thin"
           style={{
             display: 'flex',
             alignItems: 'center',
@@ -141,7 +141,7 @@ export function Header({ onOpenSearch, onToggleSidebar, onOpenCompliance }: Head
       </div>
 
       <div className="header-center">
-        <button
+        <button data-liquid-glass="thin"
           onClick={onOpenSearch}
           className="header-search-btn"
           aria-label="Search study materials"
@@ -154,7 +154,7 @@ export function Header({ onOpenSearch, onToggleSidebar, onOpenCompliance }: Head
 
       <div className="header-right">
         {/* Academic Notifications / Compliance */}
-        <button
+        <button data-liquid-glass="thin"
           onClick={onOpenCompliance}
           className="btn btn-ghost btn-icon"
           title="Important Academic & Compliance Notices"
@@ -164,7 +164,7 @@ export function Header({ onOpenSearch, onToggleSidebar, onOpenCompliance }: Head
         </button>
 
         {/* Theme Switcher */}
-        <button
+        <button data-liquid-glass="thin"
           onClick={toggleTheme}
           className="btn btn-ghost btn-icon"
           aria-label="Toggle light or dark theme"
@@ -176,7 +176,7 @@ export function Header({ onOpenSearch, onToggleSidebar, onOpenCompliance }: Head
         {/* User Profile / Auth State */}
         {user ? (
           <div className="profile-menu-container" ref={menuRef} style={{ position: 'relative' }}>
-            <button
+            <button data-liquid-glass="thin"
               onClick={() => setMenuOpen(!menuOpen)}
               className="btn btn-ghost"
               style={{
@@ -213,7 +213,7 @@ export function Header({ onOpenSearch, onToggleSidebar, onOpenCompliance }: Head
                       width: 30,
                       height: 30,
                       borderRadius: '50%',
-                      background: 'linear-gradient(135deg, var(--color-accent), #818cf8)',
+                      background: 'var(--color-accent-gradient)',
                       color: '#fff',
                       display: 'flex',
                       alignItems: 'center',
@@ -254,7 +254,7 @@ export function Header({ onOpenSearch, onToggleSidebar, onOpenCompliance }: Head
             </button>
 
             {menuOpen && (
-              <div
+              <div data-liquid-glass="regular"
                 className="glass-card"
                 style={{
                   position: 'absolute',
@@ -296,16 +296,16 @@ export function Header({ onOpenSearch, onToggleSidebar, onOpenCompliance }: Head
                     {user.email}
                   </div>
                   <div style={{ marginTop: 6, display: 'flex', gap: 4 }}>
-                    <span className="badge badge-blue">
+                    <span data-liquid-glass="thin" className="badge badge-blue">
                       {(profile?.role || 'student').toUpperCase()}
                     </span>
-                    <span className="badge badge-neutral">
+                    <span data-liquid-glass="thin" className="badge badge-neutral">
                       {profile?.branch_code || 'CSE'}
                     </span>
                   </div>
                 </div>
 
-                <Link
+                <Link data-liquid-glass="thin"
                   href="/profile"
                   onClick={() => setMenuOpen(false)}
                   className="nav-item"
@@ -316,7 +316,7 @@ export function Header({ onOpenSearch, onToggleSidebar, onOpenCompliance }: Head
                 </Link>
 
                 {profile?.role === 'admin' && (
-                  <Link
+                  <Link data-liquid-glass="thin"
                     href="/admin"
                     onClick={() => setMenuOpen(false)}
                     className="nav-item"
@@ -327,7 +327,7 @@ export function Header({ onOpenSearch, onToggleSidebar, onOpenCompliance }: Head
                   </Link>
                 )}
 
-                <button
+                <button data-liquid-glass="thin"
                   onClick={() => {
                     setMenuOpen(false)
                     signOut()
@@ -347,7 +347,7 @@ export function Header({ onOpenSearch, onToggleSidebar, onOpenCompliance }: Head
             )}
           </div>
         ) : (
-          <Link
+          <Link data-liquid-glass="thin"
             href="/auth"
             className="btn btn-primary"
             style={{ padding: '0.45rem 1.1rem', fontSize: '0.8125rem', gap: 6 }}

@@ -56,10 +56,10 @@ export default async function CurriculumPage() {
     <div style={{ padding: '2rem 1.5rem' }}>
       <div style={{ marginBottom: '1.75rem' }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
-          <span className="badge badge-indigo" style={{ padding: '0.3rem 0.75rem', fontWeight: 700 }}>
+          <span data-liquid-glass="thin" className="badge badge-indigo" style={{ padding: '0.3rem 0.75rem', fontWeight: 700 }}>
             Academic Roadmap
           </span>
-          <span className="badge badge-neutral">Curriculum Structure</span>
+          <span data-liquid-glass="thin" className="badge badge-neutral">Curriculum Structure</span>
         </div>
         <h1 style={{
           fontSize: '2rem',

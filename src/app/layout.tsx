@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { Plus_Jakarta_Sans, Outfit, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
+import '../../public/spt/liquid-glass.css'
+import Script from 'next/script'
 import { ThemeProvider } from '@/components/providers/ThemeProvider'
 import { ToastProvider } from '@/components/providers/ToastProvider'
 import { AuthProvider } from '@/components/providers/AuthProvider'
@@ -59,7 +61,7 @@ const themeScript = `
   (function() {
     try {
       var saved = localStorage.getItem('harcoutian_theme');
-      var theme = saved || 'light';
+      var theme = saved || 'dark';
       document.documentElement.setAttribute('data-theme', theme);
     } catch(e) {}
   })();
@@ -73,6 +75,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-lg-system=""
       suppressHydrationWarning
       className={`${plusJakartaSans.variable} ${outfit.variable} ${jetbrainsMono.variable}`}
     >
@@ -81,6 +84,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
+        <Script src="/spt/liquid-glass.js" strategy="afterInteractive" type="module" />
         <ThemeProvider>
           <ToastProvider>
             <AuthProvider>

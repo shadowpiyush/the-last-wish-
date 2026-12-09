@@ -93,6 +93,10 @@ An independent, unofficial student study portal featuring canonical syllabus roa
 | `npm run start` | Start production server    |
 | `npm run lint`  | Run ESLint                 |
 
+## Syllabus Progress Tracker
+
+The [Syllabus Progress Tracker integration and run guide](backend/README.md) covers the web module, API, storage configuration and four standalone servers.
+
 ## License
 
 This project is strictly unofficial and not affiliated with, endorsed by, or sponsored by HBTU.

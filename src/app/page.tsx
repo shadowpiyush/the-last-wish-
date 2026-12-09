@@ -54,7 +54,7 @@ export default function HomePage() {
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       {/* Hero Section */}
-      <section style={{
+      <section data-liquid-glass="regular" style={{
         flex: 1,
         display: 'flex',
         flexDirection: 'column',
@@ -80,7 +80,7 @@ export default function HomePage() {
 
         <div style={{ position: 'relative', zIndex: 1, maxWidth: 700 }}>
           {/* Badge */}
-          <div style={{
+          <div data-liquid-glass="thin" style={{
             display: 'inline-flex',
             alignItems: 'center',
             gap: 6,
@@ -149,7 +149,7 @@ export default function HomePage() {
             justifyContent: 'center',
             flexWrap: 'wrap',
           }}>
-            <Link href="/syllabus" className="btn btn-primary" style={{
+            <Link data-liquid-glass="thin" href="/syllabus" className="btn btn-primary" style={{
               padding: '0.7rem 1.75rem',
               fontSize: '0.9375rem',
               fontWeight: 700,
@@ -162,7 +162,7 @@ export default function HomePage() {
               Explore Syllabus
               <ArrowRight size={16} />
             </Link>
-            <Link href="/auth" className="btn btn-secondary" style={{
+            <Link data-liquid-glass="thin" href="/auth" className="btn btn-secondary" style={{
               padding: '0.7rem 1.75rem',
               fontSize: '0.9375rem',
               fontWeight: 600,
@@ -189,7 +189,7 @@ export default function HomePage() {
           {features.map((f) => {
             const Icon = f.icon
             return (
-              <Link
+              <Link data-liquid-glass="regular"
                 key={f.href}
                 href={f.href}
                 className="glass-card"
@@ -240,7 +240,7 @@ export default function HomePage() {
       </section>
 
       {/* Footer */}
-      <footer style={{
+      <footer data-liquid-glass="thick" style={{
         borderTop: '1px solid var(--border-light)',
         padding: '1.5rem 2rem',
         textAlign: 'center',

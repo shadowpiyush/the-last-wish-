@@ -159,7 +159,7 @@ function CompleteProfileInner() {
           </p>
         </div>
 
-        <div className="glass-card auth-card">
+        <div data-liquid-glass="regular" className="glass-card auth-card">
           {error && (
             <div className="auth-error-banner" role="alert">
               <AlertCircle size={16} style={{ flexShrink: 0, marginTop: 1 }} />
@@ -170,12 +170,12 @@ function CompleteProfileInner() {
           <form onSubmit={handleSubmit} noValidate>
             <div className="form-group">
               <label className="form-label" htmlFor="profile-mobile" style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span>Mobile Number <span style={{ color: '#ef4444' }}>*</span></span>
+                <span>Mobile Number <span style={{ color: 'var(--lg-rose)' }}>*</span></span>
                 <span style={{ fontSize: '0.6875rem', color: 'var(--text-tertiary)' }}>10-digit Indian Mobile</span>
               </label>
               <div style={{ position: 'relative' }}>
                 <Phone size={16} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-tertiary)' }} />
-                <input
+                <input data-liquid-glass="thin"
                   id="profile-mobile"
                   type="tel"
                   className="form-input"
@@ -203,7 +203,7 @@ function CompleteProfileInner() {
 
               <div className="form-group" style={{ marginBottom: '0.75rem' }}>
                 <label className="form-label" htmlFor="reg-program" style={{ fontSize: '0.75rem' }}>Degree Program</label>
-                <select
+                <select data-liquid-glass="thin"
                   id="reg-program"
                   className="form-select"
                   value={regProgramId}
@@ -218,7 +218,7 @@ function CompleteProfileInner() {
 
               <div className="form-group" style={{ marginBottom: '0.75rem' }}>
                 <label className="form-label" htmlFor="reg-branch" style={{ fontSize: '0.75rem' }}>Branch / Specialization</label>
-                <select
+                <select data-liquid-glass="thin"
                   id="reg-branch"
                   className="form-select"
                   value={regBranchId}
@@ -234,7 +234,7 @@ function CompleteProfileInner() {
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
                 <div className="form-group" style={{ marginBottom: 0 }}>
                   <label className="form-label" htmlFor="reg-year" style={{ fontSize: '0.75rem' }}>Year</label>
-                  <select
+                  <select data-liquid-glass="thin"
                     id="reg-year"
                     className="form-select"
                     value={regYear}
@@ -253,7 +253,7 @@ function CompleteProfileInner() {
 
                 <div className="form-group" style={{ marginBottom: 0 }}>
                   <label className="form-label" htmlFor="reg-semester" style={{ fontSize: '0.75rem' }}>Semester</label>
-                  <select
+                  <select data-liquid-glass="thin"
                     id="reg-semester"
                     className="form-select"
                     value={regSemester}
@@ -267,7 +267,7 @@ function CompleteProfileInner() {
               </div>
             </div>
 
-            <button
+            <button data-liquid-glass="thin"
               type="submit"
               className="btn btn-primary auth-submit-btn"
               disabled={loading}

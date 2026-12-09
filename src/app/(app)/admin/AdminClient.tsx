@@ -470,7 +470,7 @@ function AcademicMappingEditor({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#6366f1',
+            color: 'var(--lg-accent)',
             flexShrink: 0,
           }}>
             <Globe size={18} />
@@ -478,14 +478,14 @@ function AcademicMappingEditor({
           <div>
             <div style={{ fontSize: '0.8125rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6 }}>
               General Library eBook
-              <span className="badge badge-neutral" style={{ fontSize: '0.625rem' }}>Optional</span>
+              <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.625rem' }}>Optional</span>
             </div>
             <div style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)', marginTop: 2 }}>
               No academic mapping configured. This eBook will be published as a general library resource accessible to all students across the university.
             </div>
           </div>
         </div>
-        <button
+        <button data-liquid-glass="thin"
           type="button"
           onClick={addGroup}
           className="btn btn-secondary"
@@ -507,28 +507,28 @@ function AcademicMappingEditor({
     }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
         <div>
-          <div style={{ fontSize: '0.8125rem', fontWeight: 800, color: '#f59e0b', display: 'flex', alignItems: 'center', gap: 6 }}>
+          <div style={{ fontSize: '0.8125rem', fontWeight: 800, color: 'var(--lg-amber)', display: 'flex', alignItems: 'center', gap: 6 }}>
             <Layers size={16} /> Academic Mapping & Category
-            <span className="badge badge-yellow" style={{ fontSize: '0.625rem' }}>Optional</span>
+            <span data-liquid-glass="thin" className="badge badge-yellow" style={{ fontSize: '0.625rem' }}>Optional</span>
           </div>
           <div style={{ fontSize: '0.6875rem', color: 'var(--text-secondary)', marginTop: 2 }}>
             Assign this eBook to multiple branches, semesters, and subjects without creating duplicate files.
           </div>
         </div>
         <div style={{ display: 'flex', gap: 6 }}>
-          <button
+          <button data-liquid-glass="thin"
             type="button"
             onClick={() => setMappings([])}
             className="btn btn-secondary"
-            style={{ fontSize: '0.6875rem', padding: '0.3rem 0.6rem', color: '#e11d48' }}
+            style={{ fontSize: '0.6875rem', padding: '0.3rem 0.6rem', color: 'var(--lg-rose)' }}
           >
             Clear All (Make General Library)
           </button>
-          <button
+          <button data-liquid-glass="thin"
             type="button"
             onClick={addGroup}
             className="btn btn-secondary"
-            style={{ fontSize: '0.6875rem', padding: '0.3rem 0.6rem', color: '#f59e0b' }}
+            style={{ fontSize: '0.6875rem', padding: '0.3rem 0.6rem', color: 'var(--lg-amber)' }}
           >
             <Plus size={12} /> + Add Another Mapping Group
           </button>
@@ -569,15 +569,15 @@ function AcademicMappingEditor({
               {/* Group Card Header */}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem', paddingBottom: '0.5rem', borderBottom: '1px solid var(--border-light)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <span className="badge badge-maroon" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
+                  <span data-liquid-glass="thin" className="badge badge-maroon" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
                     Mapping #{idx + 1}
                   </span>
-                  <span className="badge badge-neutral" style={{ fontSize: '0.625rem' }}>
+                  <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.625rem' }}>
                     {grp.category}
                   </span>
                 </div>
                 <div style={{ display: 'flex', gap: 4 }}>
-                  <button
+                  <button data-liquid-glass="thin"
                     type="button"
                     onClick={() => duplicateGroup(idx)}
                     className="btn btn-secondary"
@@ -586,11 +586,11 @@ function AcademicMappingEditor({
                   >
                     <Copy size={11} /> Duplicate
                   </button>
-                  <button
+                  <button data-liquid-glass="thin"
                     type="button"
                     onClick={() => removeGroup(idx)}
                     className="btn btn-secondary"
-                    style={{ fontSize: '0.625rem', padding: '0.2rem 0.5rem', color: '#e11d48', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                    style={{ fontSize: '0.625rem', padding: '0.2rem 0.5rem', color: 'var(--lg-rose)', display: 'inline-flex', alignItems: 'center', gap: 4 }}
                     title="Remove this mapping group"
                   >
                     <Trash2 size={11} /> Remove
@@ -604,7 +604,7 @@ function AcademicMappingEditor({
                   <label style={{ fontSize: '0.6875rem', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: 2 }}>
                     Degree Program
                   </label>
-                  <select
+                  <select data-liquid-glass="thin"
                     className="form-select"
                     value={grp.programId}
                     onChange={(e) => {
@@ -625,7 +625,7 @@ function AcademicMappingEditor({
                   <label style={{ fontSize: '0.6875rem', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: 2 }}>
                     Academic Year
                   </label>
-                  <select
+                  <select data-liquid-glass="thin"
                     className="form-select"
                     value={grp.year ?? 1}
                     onChange={(e) => updateGroupField(idx, 'year', Number(e.target.value))}
@@ -642,7 +642,7 @@ function AcademicMappingEditor({
                   <label style={{ fontSize: '0.6875rem', fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: 2 }}>
                     Academic Category
                   </label>
-                  <select
+                  <select data-liquid-glass="thin"
                     className="form-select"
                     value={grp.category}
                     onChange={(e) => updateGroupField(idx, 'category', e.target.value)}
@@ -665,7 +665,7 @@ function AcademicMappingEditor({
                     Branches (Multi-Select · Single File Reused):
                   </label>
                   <div style={{ display: 'flex', gap: 6 }}>
-                    <button
+                    <button data-liquid-glass="thin"
                       type="button"
                       onClick={() => selectAllBranches(idx, progBranches)}
                       className="tab-item"
@@ -673,7 +673,7 @@ function AcademicMappingEditor({
                     >
                       Select All ({progBranches.length})
                     </button>
-                    <button
+                    <button data-liquid-glass="thin"
                       type="button"
                       onClick={() => clearBranches(idx)}
                       className="tab-item"
@@ -687,7 +687,7 @@ function AcademicMappingEditor({
                   {progBranches.map((b) => {
                     const isSelected = grp.branchIds.includes(b.id)
                     return (
-                      <button
+                      <button data-liquid-glass="thin"
                         key={b.id}
                         type="button"
                         onClick={() => toggleBranch(idx, b.id)}
@@ -709,7 +709,7 @@ function AcademicMappingEditor({
                   })}
                 </div>
                 {grp.branchIds.length === 0 && (
-                  <div style={{ fontSize: '0.6875rem', color: '#f59e0b', marginTop: 3 }}>
+                  <div style={{ fontSize: '0.6875rem', color: 'var(--lg-amber)', marginTop: 3 }}>
                     ⚠️ Please select at least one branch for this mapping group.
                   </div>
                 )}
@@ -722,7 +722,7 @@ function AcademicMappingEditor({
                     Semesters (Multi-Select):
                   </label>
                   <div style={{ display: 'flex', gap: 6 }}>
-                    <button
+                    <button data-liquid-glass="thin"
                       type="button"
                       onClick={() => selectAllSemesters(idx)}
                       className="tab-item"
@@ -730,7 +730,7 @@ function AcademicMappingEditor({
                     >
                       All Semesters (1-8)
                     </button>
-                    <button
+                    <button data-liquid-glass="thin"
                       type="button"
                       onClick={() => clearSemesters(idx)}
                       className="tab-item"
@@ -744,7 +744,7 @@ function AcademicMappingEditor({
                   {[1, 2, 3, 4, 5, 6, 7, 8].map((s) => {
                     const isSelected = grp.semesters.includes(s)
                     return (
-                      <button
+                      <button data-liquid-glass="thin"
                         key={s}
                         type="button"
                         onClick={() => toggleSemester(idx, s)}
@@ -788,7 +788,7 @@ function AcademicMappingEditor({
                     )}
                     {validSubjects.length > 0 && (
                       <>
-                        <button
+                        <button data-liquid-glass="thin"
                           type="button"
                           onClick={() => selectAllSubjects(idx, validSubjects.map((s) => s.id))}
                           className="tab-item"
@@ -796,7 +796,7 @@ function AcademicMappingEditor({
                         >
                           Select All ({validSubjects.length})
                         </button>
-                        <button
+                        <button data-liquid-glass="thin"
                           type="button"
                           onClick={() => clearSubjects(idx)}
                           className="tab-item"
@@ -828,7 +828,7 @@ function AcademicMappingEditor({
                     {validSubjects.map((s) => {
                       const isSelected = grp.subjectIds.includes(s.id)
                       return (
-                        <button
+                        <button data-liquid-glass="thin"
                           key={s.id}
                           type="button"
                           onClick={() => toggleSubject(idx, s.id)}
@@ -865,7 +865,7 @@ function AcademicMappingEditor({
                 fontSize: '0.6875rem',
                 color: 'var(--text-secondary)',
               }}>
-                <div style={{ fontWeight: 700, color: '#6366f1', marginBottom: 2, display: 'flex', alignItems: 'center', gap: 4 }}>
+                <div style={{ fontWeight: 700, color: 'var(--lg-accent)', marginBottom: 2, display: 'flex', alignItems: 'center', gap: 4 }}>
                   <Sparkles size={11} /> Mapping #{idx + 1} Target Scope:
                 </div>
                 <div>
@@ -876,7 +876,7 @@ function AcademicMappingEditor({
                   &bull; Year {grp.year}{' '}
                   &bull; {grp.semesters.length > 0 ? grp.semesters.map((s) => `Sem ${s}`).join(', ') : '(All sems)'}{' '}
                   &bull;{' '}
-                  <span style={{ color: '#10b981' }}>
+                  <span style={{ color: 'var(--lg-green)' }}>
                     {selectedSubjectNames.length > 0 ? `${selectedSubjectNames.length} subject(s) (${selectedSubjectNames.slice(0, 3).join(', ')}${selectedSubjectNames.length > 3 ? '...' : ''})` : 'All subjects in scope'}
                   </span>
                 </div>
@@ -2162,7 +2162,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
   return (
     <div>
       {/* Navigation Tabs */}
-      <div style={{
+      <div data-lg-segments="" style={{
         display: 'flex',
         gap: '0.5rem',
         marginBottom: '1.75rem',
@@ -2170,7 +2170,8 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
         borderBottom: '1px solid var(--border-light)',
         paddingBottom: '0.75rem',
       }}>
-        <button
+        <button data-liquid-glass="thin"
+          aria-pressed={activeTab === 'overview'}
           type="button"
           onClick={() => setActiveTab('overview')}
           className={`btn ${activeTab === 'overview' ? 'maroon-texture' : 'btn-secondary'}`}
@@ -2187,7 +2188,8 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
           <Activity size={15} /> Overview & Analytics
         </button>
 
-        <button
+        <button data-liquid-glass="thin"
+          aria-pressed={activeTab === 'users'}
           type="button"
           onClick={() => setActiveTab('users')}
           className={`btn ${activeTab === 'users' ? 'maroon-texture' : 'btn-secondary'}`}
@@ -2204,7 +2206,8 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
           <Users size={15} /> Users ({usersTotalCount || stats.find((s) => s.key === 'users')?.value || 0})
         </button>
 
-        <button
+        <button data-liquid-glass="thin"
+          aria-pressed={activeTab === 'upload_notes'}
           type="button"
           onClick={() => setActiveTab('upload_notes')}
           className={`btn ${activeTab === 'upload_notes' ? 'maroon-texture' : 'btn-secondary'}`}
@@ -2221,7 +2224,8 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
           <FileText size={15} /> Upload Notes (PDF · 50MB)
         </button>
 
-        <button
+        <button data-liquid-glass="thin"
+          aria-pressed={activeTab === 'upload_ebook'}
           type="button"
           onClick={() => setActiveTab('upload_ebook')}
           className={`btn ${activeTab === 'upload_ebook' ? 'maroon-texture' : 'btn-secondary'}`}
@@ -2238,7 +2242,8 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
           <BookOpen size={15} color="#10b981" /> Upload eBook (Cloudflare R2 · 145MB+)
         </button>
 
-        <button
+        <button data-liquid-glass="thin"
+          aria-pressed={activeTab === 'manage_content'}
           type="button"
           onClick={() => setActiveTab('manage_content')}
           className={`btn ${activeTab === 'manage_content' ? 'maroon-texture' : 'btn-secondary'}`}
@@ -2269,7 +2274,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
             {stats.map((s) => {
               const Icon = STAT_ICONS[s.key] || Activity
               return (
-                <div key={s.label} className="glass-card" style={{ padding: '1.25rem', textAlign: 'center' }}>
+                <div data-liquid-glass="regular" key={s.label} className="glass-card" style={{ padding: '1.25rem', textAlign: 'center' }}>
                   <Icon size={22} color={s.color} style={{ margin: '0 auto 6px' }} />
                   <div style={{ fontSize: '1.75rem', fontWeight: 900, lineHeight: 1 }}>{s.value}</div>
                   <div style={{ fontSize: '0.6875rem', color: 'var(--text-tertiary)', fontWeight: 600, marginTop: 4 }}>{s.label}</div>
@@ -2280,12 +2285,12 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem' }}>
             {/* Recent Users */}
-            <div className="glass-card" style={{ padding: '1.5rem' }}>
+            <div data-liquid-glass="regular" className="glass-card" style={{ padding: '1.5rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
                 <h2 style={{ fontSize: '1.125rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6 }}>
                   <Users size={18} color="#4f46e5" /> Recent Users
                 </h2>
-                <button
+                <button data-liquid-glass="thin"
                   type="button"
                   onClick={() => setActiveTab('users')}
                   style={{
@@ -2319,10 +2324,10 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                         </div>
                       </div>
                       <div style={{ display: 'flex', gap: 4 }}>
-                        <span className={`badge ${u.role === 'admin' ? 'badge-indigo' : 'badge-green'}`} style={{ fontSize: '0.5625rem' }}>
+                        <span data-liquid-glass="thin" className={`badge ${u.role === 'admin' ? 'badge-indigo' : 'badge-green'}`} style={{ fontSize: '0.5625rem' }}>
                           {u.role}
                         </span>
-                        <span className={`badge ${u.status === 'active' ? 'badge-green' : 'badge-maroon'}`} style={{ fontSize: '0.5625rem' }}>
+                        <span data-liquid-glass="thin" className={`badge ${u.status === 'active' ? 'badge-green' : 'badge-maroon'}`} style={{ fontSize: '0.5625rem' }}>
                           {u.status}
                         </span>
                       </div>
@@ -2337,7 +2342,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
             </div>
 
             {/* Audit Log */}
-            <div className="glass-card" style={{ padding: '1.5rem' }}>
+            <div data-liquid-glass="regular" className="glass-card" style={{ padding: '1.5rem' }}>
               <h2 style={{ fontSize: '1.125rem', fontWeight: 700, marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: 6 }}>
                 <Shield size={18} color="#e11d48" /> Audit Log
               </h2>
@@ -2367,12 +2372,12 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
             </div>
 
             {/* Recent eBooks */}
-            <div className="glass-card" style={{ padding: '1.5rem' }}>
+            <div data-liquid-glass="regular" className="glass-card" style={{ padding: '1.5rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
                 <h2 style={{ fontSize: '1.125rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6 }}>
                   <BookOpen size={18} color="#e11d48" /> Recent eBooks ({recentBooks.length})
                 </h2>
-                <button
+                <button data-liquid-glass="thin"
                   type="button"
                   onClick={() => setActiveTab('manage_content')}
                   style={{
@@ -2410,7 +2415,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                           {b.author}
                         </div>
                       </div>
-                      <span className="badge badge-green" style={{ fontSize: '0.5625rem', flexShrink: 0 }}>
+                      <span data-liquid-glass="thin" className="badge badge-green" style={{ fontSize: '0.5625rem', flexShrink: 0 }}>
                         {b.ebook_status || 'available'}
                       </span>
                     </div>
@@ -2430,7 +2435,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
       {activeTab === 'users' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
           {/* Top Header Card */}
-          <div className="glass-card" style={{ padding: '1.5rem' }}>
+          <div data-liquid-glass="regular" className="glass-card" style={{ padding: '1.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
               <div>
                 <h2 style={{ fontSize: '1.25rem', fontWeight: 800, display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -2441,10 +2446,10 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                 </p>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span className="badge badge-indigo" style={{ padding: '0.35rem 0.75rem', fontSize: '0.75rem' }}>
+                <span data-liquid-glass="thin" className="badge badge-indigo" style={{ padding: '0.35rem 0.75rem', fontSize: '0.75rem' }}>
                   Total: {usersTotalCount} Registered
                 </span>
-                <button
+                <button data-liquid-glass="thin"
                   type="button"
                   onClick={() => fetchUsers(usersPage, usersSearch)}
                   className="btn btn-secondary"
@@ -2463,7 +2468,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                   <label className="form-label" style={{ fontSize: '0.75rem' }}>Search User</label>
                   <div style={{ position: 'relative' }}>
                     <Search size={14} style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-tertiary)' }} />
-                    <input
+                    <input data-liquid-glass="thin"
                       className="form-input"
                       style={{ paddingLeft: 30, fontSize: '0.8125rem' }}
                       placeholder="Name, email, mobile number..."
@@ -2475,7 +2480,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
 
                 <div className="form-group" style={{ margin: 0 }}>
                   <label className="form-label" style={{ fontSize: '0.75rem' }}>Branch</label>
-                  <select
+                  <select data-liquid-glass="thin"
                     className="form-select"
                     style={{ fontSize: '0.8125rem' }}
                     value={usersBranchFilter}
@@ -2492,7 +2497,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
 
                 <div className="form-group" style={{ margin: 0 }}>
                   <label className="form-label" style={{ fontSize: '0.75rem' }}>Role</label>
-                  <select
+                  <select data-liquid-glass="thin"
                     className="form-select"
                     style={{ fontSize: '0.8125rem' }}
                     value={usersRoleFilter}
@@ -2506,7 +2511,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
 
                 <div className="form-group" style={{ margin: 0 }}>
                   <label className="form-label" style={{ fontSize: '0.75rem' }}>Status</label>
-                  <select
+                  <select data-liquid-glass="thin"
                     className="form-select"
                     style={{ fontSize: '0.8125rem' }}
                     value={usersStatusFilter}
@@ -2519,11 +2524,11 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                 </div>
 
                 <div style={{ display: 'flex', gap: 6 }}>
-                  <button type="submit" className="btn btn-primary" style={{ flex: 1, padding: '0.5rem', fontSize: '0.8125rem' }}>
+                  <button data-liquid-glass="thin" type="submit" className="btn btn-primary" style={{ flex: 1, padding: '0.5rem', fontSize: '0.8125rem' }}>
                     <Search size={14} /> Filter
                   </button>
                   {(usersSearch || usersBranchFilter !== 'all' || usersRoleFilter !== 'all' || usersStatusFilter !== 'all') && (
-                    <button
+                    <button data-liquid-glass="thin"
                       type="button"
                       className="btn btn-secondary"
                       style={{ padding: '0.5rem 0.75rem', fontSize: '0.8125rem' }}
@@ -2544,7 +2549,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
           </div>
 
           {/* User Table Card */}
-          <div className="glass-card" style={{ padding: '1.25rem', overflow: 'hidden' }}>
+          <div data-liquid-glass="regular" className="glass-card" style={{ padding: '1.25rem', overflow: 'hidden' }}>
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.8125rem' }}>
                 <thead>
@@ -2619,7 +2624,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
 
                         {/* Role Badge */}
                         <td style={{ padding: '0.75rem 0.5rem' }}>
-                          <span
+                          <span data-liquid-glass="thin"
                             className={`badge ${user.role === 'admin' ? 'badge-indigo' : 'badge-green'}`}
                             style={{ fontSize: '0.625rem', textTransform: 'capitalize' }}
                           >
@@ -2629,7 +2634,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
 
                         {/* Status Badge */}
                         <td style={{ padding: '0.75rem 0.5rem' }}>
-                          <span
+                          <span data-liquid-glass="thin"
                             className={`badge ${user.status === 'active' ? 'badge-green' : 'badge-maroon'}`}
                             style={{ fontSize: '0.625rem', textTransform: 'capitalize' }}
                           >
@@ -2648,7 +2653,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
 
                         {/* Actions */}
                         <td style={{ padding: '0.75rem 0.5rem', textAlign: 'right' }}>
-                          <button
+                          <button data-liquid-glass="thin"
                             type="button"
                             onClick={() => void openUserDetail(user)}
                             className="btn btn-secondary"
@@ -2690,7 +2695,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                   {Math.min(usersPage * 10, usersTotalCount)} of {usersTotalCount} users
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <button
+                  <button data-liquid-glass="thin"
                     type="button"
                     disabled={usersPage <= 1}
                     onClick={() => fetchUsers(usersPage - 1, usersSearch)}
@@ -2702,7 +2707,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                   <span style={{ fontWeight: 600 }}>
                     Page {usersPage} of {usersTotalPages}
                   </span>
-                  <button
+                  <button data-liquid-glass="thin"
                     type="button"
                     disabled={usersPage >= usersTotalPages}
                     onClick={() => fetchUsers(usersPage + 1, usersSearch)}
@@ -2734,7 +2739,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
           }}
           onClick={() => setSelectedUserDetail(null)}
         >
-          <div
+          <div data-liquid-glass="thick"
             className="glass-card"
             style={{
               width: '100%',
@@ -2759,13 +2764,13 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                     {selectedUserDetail.full_name}
                   </h3>
                   <div style={{ display: 'flex', gap: 6, marginTop: 3 }}>
-                    <span
+                    <span data-liquid-glass="thin"
                       className={`badge ${selectedUserDetail.role === 'admin' ? 'badge-indigo' : 'badge-green'}`}
                       style={{ fontSize: '0.625rem' }}
                     >
                       {selectedUserDetail.role}
                     </span>
-                    <span
+                    <span data-liquid-glass="thin"
                       className={`badge ${selectedUserDetail.status === 'active' ? 'badge-green' : 'badge-maroon'}`}
                       style={{ fontSize: '0.625rem' }}
                     >
@@ -2774,7 +2779,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                   </div>
                 </div>
               </div>
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => setSelectedUserDetail(null)}
                 style={{
@@ -2802,7 +2807,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                         padding: '2px 6px',
                         borderRadius: 4,
                         background: 'rgba(66, 133, 244, 0.15)',
-                        color: '#4285F4',
+                        color: 'var(--lg-blue)',
                         fontWeight: 700,
                         display: 'inline-flex',
                         alignItems: 'center',
@@ -2822,7 +2827,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                     <>
                       <a
                         href={`tel:${selectedUserDetail.mobile_number}`}
-                        style={{ color: '#10b981', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                        style={{ color: 'var(--lg-green)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 4 }}
                       >
                         <Phone size={13} /> {selectedUserDetail.mobile_number}
                       </a>
@@ -2894,7 +2899,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                 <div style={{ fontSize: '0.8125rem', fontWeight: 600, marginTop: 3, display: 'flex', flexDirection: 'column', gap: 2 }}>
                   {selectedUserDetail.email_confirmed_at || selectedUserDetail.email_verified ? (
                     <>
-                      <span style={{ color: '#10b981', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                      <span style={{ color: 'var(--lg-green)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                         <CheckCircle2 size={13} /> Verified (Supabase Auth)
                       </span>
                       {selectedUserDetail.email_confirmed_at && (
@@ -2910,7 +2915,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                       )}
                     </>
                   ) : (
-                    <span style={{ color: '#f59e0b', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                    <span style={{ color: 'var(--lg-amber)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                       <AlertCircle size={13} /> Not verified (Pending confirmation)
                     </span>
                   )}
@@ -2942,7 +2947,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                   {selectedUserDetail.id}
                 </div>
               </div>
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => {
                   navigator.clipboard.writeText(selectedUserDetail.id)
@@ -2976,7 +2981,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                     : 'User is blocked from accessing protected resources.'}
                 </div>
               </div>
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 disabled={updatingUserStatus}
                 onClick={() => handleToggleUserStatus(selectedUserDetail)}
@@ -3016,7 +3021,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
 
       {/* ──────────────── TAB 2: UPLOAD NOTES (PDF · 250MB) ──────────────── */}
       {activeTab === 'upload_notes' && (
-        <div className="glass-card" style={{ padding: '2rem', maxWidth: 800, margin: '0 auto' }}>
+        <div data-liquid-glass="regular" className="glass-card" style={{ padding: '2rem', maxWidth: 800, margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '0.5rem' }}>
             <div>
               <h2 style={{ fontSize: '1.25rem', fontWeight: 800, display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -3027,8 +3032,8 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
               </p>
             </div>
             <div style={{ display: 'flex', gap: 6 }}>
-              <span className="badge badge-green" style={{ fontSize: '0.6875rem' }}>📄 PDF Only</span>
-              <span className="badge badge-indigo" style={{ fontSize: '0.6875rem' }}>⚡ Up to 50 MB</span>
+              <span data-liquid-glass="thin" className="badge badge-green" style={{ fontSize: '0.6875rem' }}>📄 PDF Only</span>
+              <span data-liquid-glass="thin" className="badge badge-indigo" style={{ fontSize: '0.6875rem' }}>⚡ Up to 50 MB</span>
             </div>
           </div>
 
@@ -3085,7 +3090,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.75rem' }}>
                 <div className="form-group" style={{ marginBottom: 0 }}>
                   <label className="form-label" style={{ fontSize: '0.75rem' }}>1. Degree Program</label>
-                  <select
+                  <select data-liquid-glass="thin"
                     className="form-select"
                     value={noteProgramId}
                     onChange={(e) => {
@@ -3103,7 +3108,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
 
                 <div className="form-group" style={{ marginBottom: 0 }}>
                   <label className="form-label" style={{ fontSize: '0.75rem' }}>2. Academic Branch</label>
-                  <select
+                  <select data-liquid-glass="thin"
                     className="form-select"
                     value={effectiveNoteBranchId}
                     onChange={(e) => setNoteBranchId(e.target.value)}
@@ -3119,7 +3124,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
 
                 <div className="form-group" style={{ marginBottom: 0 }}>
                   <label className="form-label" style={{ fontSize: '0.75rem' }}>3. Academic Year</label>
-                  <select
+                  <select data-liquid-glass="thin"
                     className="form-select"
                     value={noteYear}
                     onChange={(e) => {
@@ -3137,7 +3142,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
 
                 <div className="form-group" style={{ marginBottom: 0 }}>
                   <label className="form-label" style={{ fontSize: '0.75rem' }}>4. Semester</label>
-                  <select
+                  <select data-liquid-glass="thin"
                     className="form-select"
                     value={noteSemester}
                     onChange={(e) => setNoteSemester(Number(e.target.value))}
@@ -3153,7 +3158,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                   <label className="form-label" style={{ fontSize: '0.75rem' }}>
                     5. Dynamic Subject (From University Syllabus & Curriculum)
                   </label>
-                  <select
+                  <select data-liquid-glass="thin"
                     className="form-select"
                     value={effectiveNoteSubjectId}
                     onChange={(e) => setNoteSubjectId(e.target.value)}
@@ -3176,7 +3181,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                   <label className="form-label" style={{ fontSize: '0.75rem' }}>
                     6. Syllabus Unit Classification
                   </label>
-                  <select
+                  <select data-liquid-glass="thin"
                     className="form-select"
                     value={noteUnit}
                     onChange={(e) => setNoteUnit(e.target.value)}
@@ -3202,7 +3207,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '0.75rem', marginBottom: '1rem' }}>
               <div className="form-group" style={{ marginBottom: 0 }}>
                 <label className="form-label">Topic / Practical Name</label>
-                <input
+                <input data-liquid-glass="thin"
                   className="form-input"
                   placeholder="e.g., Electric Arc & Oxy-Acetylene Gas Welding"
                   value={noteTopic}
@@ -3212,7 +3217,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
 
               <div className="form-group" style={{ marginBottom: 0 }}>
                 <label className="form-label">Note Document Title</label>
-                <input
+                <input data-liquid-glass="thin"
                   className="form-input"
                   placeholder="e.g., Welding Shop Practical Notes & Safety Workbook"
                   value={noteTitle}
@@ -3224,7 +3229,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
 
             <div className="form-group">
               <label className="form-label">Description / Topics Covered</label>
-              <textarea
+              <textarea data-liquid-glass="thin"
                 className="form-input"
                 rows={3}
                 placeholder="Brief summary of concepts, formulas, and diagrams included..."
@@ -3265,7 +3270,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                 <Upload size={32} color={noteFile ? '#10b981' : 'var(--text-tertiary)'} style={{ margin: '0 auto 8px' }} />
                 {noteFile ? (
                   <div>
-                    <div style={{ fontWeight: 700, fontSize: '0.9375rem', color: '#10b981' }}>{noteFile.name}</div>
+                    <div style={{ fontWeight: 700, fontSize: '0.9375rem', color: 'var(--lg-green)' }}>{noteFile.name}</div>
                     <div style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)', marginTop: 4 }}>
                       {(noteFile.size / (1024 * 1024)).toFixed(2)} MB · Ready to upload
                     </div>
@@ -3303,7 +3308,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
               </div>
             )}
 
-            <button
+            <button data-liquid-glass="thin"
               type="submit"
               className="btn btn-primary"
               disabled={noteUploading || !noteFile}
@@ -3336,7 +3341,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
 
       {/* ──────────────── TAB 3: UPLOAD EBOOK (PDF + THUMBNAIL · 250MB) ──────────────── */}
       {activeTab === 'upload_ebook' && (
-        <div className="glass-card" style={{ padding: '2rem', maxWidth: 840, margin: '0 auto' }}>
+        <div data-liquid-glass="regular" className="glass-card" style={{ padding: '2rem', maxWidth: 840, margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '0.5rem' }}>
             <div>
               <h2 style={{ fontSize: '1.25rem', fontWeight: 800, display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -3347,8 +3352,8 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
               </p>
             </div>
             <div style={{ display: 'flex', gap: 6 }}>
-              <span className="badge badge-yellow" style={{ fontSize: '0.6875rem' }}>🖼 Thumbnail + PDF</span>
-              <span className="badge badge-indigo" style={{ fontSize: '0.6875rem' }}>⚡ Up to 500 MB (Direct R2)</span>
+              <span data-liquid-glass="thin" className="badge badge-yellow" style={{ fontSize: '0.6875rem' }}>🖼 Thumbnail + PDF</span>
+              <span data-liquid-glass="thin" className="badge badge-indigo" style={{ fontSize: '0.6875rem' }}>⚡ Up to 500 MB (Direct R2)</span>
             </div>
           </div>
 
@@ -3362,7 +3367,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                 borderRadius: 'var(--radius-md)',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#ef4444', fontWeight: 700, fontSize: '0.9375rem', marginBottom: 6 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--lg-rose)', fontWeight: 700, fontSize: '0.9375rem', marginBottom: 6 }}>
                 <AlertTriangle size={18} /> Cloudflare R2 CORS Configuration Required
               </div>
               <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: 8 }}>
@@ -3393,7 +3398,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
   }
 ]`}
                 </pre>
-                <button
+                <button data-liquid-glass="thin"
                   type="button"
                   onClick={() => {
                     navigator.clipboard.writeText(`[\n  {\n    "AllowedOrigins": ["*"],\n    "AllowedMethods": ["GET", "PUT", "POST", "HEAD"],\n    "AllowedHeaders": ["*"],\n    "ExposeHeaders": ["ETag", "Content-Range", "Accept-Ranges", "Content-Length"],\n    "MaxAgeSeconds": 3600\n  }\n]`)
@@ -3458,7 +3463,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
             />
             {bookFieldErrors.mappings && (
               <div style={{
-                color: '#ef4444',
+                color: 'var(--lg-rose)',
                 fontSize: '0.75rem',
                 padding: '0.5rem 0.75rem',
                 background: 'rgba(239, 68, 68, 0.06)',
@@ -3475,9 +3480,9 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
               <div className="form-group">
                 <label className="form-label" style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <span>Book Title *</span>
-                  {bookFieldErrors.title && <span style={{ color: '#ef4444', fontSize: '0.6875rem' }}>{bookFieldErrors.title}</span>}
+                  {bookFieldErrors.title && <span style={{ color: 'var(--lg-rose)', fontSize: '0.6875rem' }}>{bookFieldErrors.title}</span>}
                 </label>
-                <input
+                <input data-liquid-glass="thin"
                   className="form-input"
                   style={bookFieldErrors.title ? { borderColor: '#ef4444', background: 'rgba(239, 68, 68, 0.04)' } : undefined}
                   placeholder="e.g., Higher Engineering Mathematics"
@@ -3492,7 +3497,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
 
               <div className="form-group">
                 <label className="form-label">Subtitle (Optional)</label>
-                <input
+                <input data-liquid-glass="thin"
                   className="form-input"
                   placeholder="e.g., Theory, Solved Problems & Applications"
                   value={bookSubtitle}
@@ -3503,9 +3508,9 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
               <div className="form-group">
                 <label className="form-label" style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <span>Author(s) *</span>
-                  {bookFieldErrors.author && <span style={{ color: '#ef4444', fontSize: '0.6875rem' }}>{bookFieldErrors.author}</span>}
+                  {bookFieldErrors.author && <span style={{ color: 'var(--lg-rose)', fontSize: '0.6875rem' }}>{bookFieldErrors.author}</span>}
                 </label>
-                <input
+                <input data-liquid-glass="thin"
                   className="form-input"
                   style={bookFieldErrors.author ? { borderColor: '#ef4444', background: 'rgba(239, 68, 68, 0.04)' } : undefined}
                   placeholder="e.g., Dr. B.S. Grewal"
@@ -3520,7 +3525,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
 
               <div className="form-group">
                 <label className="form-label">Publisher / Press</label>
-                <input
+                <input data-liquid-glass="thin"
                   className="form-input"
                   placeholder="e.g., Khanna Publishers"
                   value={bookPublisher}
@@ -3530,7 +3535,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
 
               <div className="form-group">
                 <label className="form-label">Edition</label>
-                <input
+                <input data-liquid-glass="thin"
                   className="form-input"
                   placeholder="e.g., 44th Edition"
                   value={bookEdition}
@@ -3542,9 +3547,9 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                 <div className="form-group">
                   <label className="form-label" style={{ display: 'flex', justifyContent: 'space-between' }}>
                     <span>Year</span>
-                    {bookFieldErrors.year && <span style={{ color: '#ef4444', fontSize: '0.6875rem' }}>Invalid</span>}
+                    {bookFieldErrors.year && <span style={{ color: 'var(--lg-rose)', fontSize: '0.6875rem' }}>Invalid</span>}
                   </label>
-                  <input
+                  <input data-liquid-glass="thin"
                     type="number"
                     className="form-input"
                     style={bookFieldErrors.year ? { borderColor: '#ef4444', background: 'rgba(239, 68, 68, 0.04)' } : undefined}
@@ -3555,15 +3560,15 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                     }}
                   />
                   {bookFieldErrors.year && (
-                    <div style={{ color: '#ef4444', fontSize: '0.6875rem', marginTop: 2 }}>{bookFieldErrors.year}</div>
+                    <div style={{ color: 'var(--lg-rose)', fontSize: '0.6875rem', marginTop: 2 }}>{bookFieldErrors.year}</div>
                   )}
                 </div>
                 <div className="form-group">
                   <label className="form-label" style={{ display: 'flex', justifyContent: 'space-between' }}>
                     <span>Est. Pages</span>
-                    {bookFieldErrors.pages && <span style={{ color: '#ef4444', fontSize: '0.6875rem' }}>Invalid</span>}
+                    {bookFieldErrors.pages && <span style={{ color: 'var(--lg-rose)', fontSize: '0.6875rem' }}>Invalid</span>}
                   </label>
-                  <input
+                  <input data-liquid-glass="thin"
                     type="number"
                     className="form-input"
                     style={bookFieldErrors.pages ? { borderColor: '#ef4444', background: 'rgba(239, 68, 68, 0.04)' } : undefined}
@@ -3574,7 +3579,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                     }}
                   />
                   {bookFieldErrors.pages && (
-                    <div style={{ color: '#ef4444', fontSize: '0.6875rem', marginTop: 2 }}>{bookFieldErrors.pages}</div>
+                    <div style={{ color: 'var(--lg-rose)', fontSize: '0.6875rem', marginTop: 2 }}>{bookFieldErrors.pages}</div>
                   )}
                 </div>
               </div>
@@ -3583,7 +3588,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
             {/* Description */}
             <div className="form-group">
               <label className="form-label">Description / Summary</label>
-              <textarea
+              <textarea data-liquid-glass="thin"
                 className="form-input"
                 rows={2}
                 placeholder="Overview of topics and relevance to HBTU curriculum..."
@@ -3639,7 +3644,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                           margin: '0 auto 6px',
                         }}
                       />
-                      <div style={{ fontSize: '0.6875rem', color: '#10b981', fontWeight: 600 }}>Click to change thumbnail</div>
+                      <div style={{ fontSize: '0.6875rem', color: 'var(--lg-green)', fontWeight: 600 }}>Click to change thumbnail</div>
                     </div>
                   ) : (
                     <div>
@@ -3657,7 +3662,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                   <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                     <BookOpen size={14} color="#10b981" /> eBook PDF File (Cloudflare R2 Direct) *
                   </span>
-                  <span style={{ fontSize: '0.6875rem', color: '#10b981', fontWeight: 600 }}>Supports up to 500 MB (Multipart &gt; 100 MB)</span>
+                  <span style={{ fontSize: '0.6875rem', color: 'var(--lg-green)', fontWeight: 600 }}>Supports up to 500 MB (Multipart &gt; 100 MB)</span>
                 </label>
                 <div
                   style={{
@@ -3695,7 +3700,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                   <Upload size={32} color={bookFieldErrors.pdf ? '#ef4444' : bookPdfFile ? '#10b981' : 'var(--text-tertiary)'} style={{ margin: '0 auto 8px' }} />
                   {bookPdfFile ? (
                     <div>
-                      <div style={{ fontWeight: 700, fontSize: '0.875rem', color: '#10b981' }}>{bookPdfFile.name}</div>
+                      <div style={{ fontWeight: 700, fontSize: '0.875rem', color: 'var(--lg-green)' }}>{bookPdfFile.name}</div>
                       <div style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)', marginTop: 4 }}>
                         {(bookPdfFile.size / (1024 * 1024)).toFixed(2)} MB · Attached for Direct Cloudflare R2 Upload
                       </div>
@@ -3712,7 +3717,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                   )}
                 </div>
                 {bookFieldErrors.pdf && (
-                  <div style={{ color: '#ef4444', fontSize: '0.75rem', marginTop: 4, textAlign: 'center' }}>
+                  <div style={{ color: 'var(--lg-rose)', fontSize: '0.75rem', marginTop: 4, textAlign: 'center' }}>
                     {bookFieldErrors.pdf}
                   </div>
                 )}
@@ -3736,10 +3741,10 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                     {bookStatusText || 'Uploading directly to Cloudflare R2...'}
                   </span>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <span style={{ fontWeight: 700, color: '#10b981', fontSize: '0.875rem' }}>{bookProgress}%</span>
+                    <span style={{ fontWeight: 700, color: 'var(--lg-green)', fontSize: '0.875rem' }}>{bookProgress}%</span>
 
                     {/* Pause / Resume Button */}
-                    <button
+                    <button data-liquid-glass="thin"
                       type="button"
                       onClick={handleTogglePauseBookUpload}
                       style={{
@@ -3761,13 +3766,13 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                     </button>
 
                     {/* Cancel Button */}
-                    <button
+                    <button data-liquid-glass="thin"
                       type="button"
                       onClick={handleCancelBookUpload}
                       style={{
                         background: 'transparent',
                         border: '1px solid #ef4444',
-                        color: '#ef4444',
+                        color: 'var(--lg-rose)',
                         padding: '4px 10px',
                         borderRadius: 6,
                         fontSize: '0.6875rem',
@@ -3813,7 +3818,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
               </div>
             )}
 
-            <button
+            <button data-liquid-glass="thin"
               type="submit"
               className="btn btn-primary"
               disabled={bookUploading}
@@ -3850,12 +3855,12 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
       {activeTab === 'manage_content' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
           {/* Notes Management */}
-          <div className="glass-card" style={{ padding: '1.5rem' }}>
+          <div data-liquid-glass="regular" className="glass-card" style={{ padding: '1.5rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
               <h2 style={{ fontSize: '1.125rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6 }}>
                 <FileText size={18} color="#10b981" /> Published Study Resources ({centralizedResources.length || uploadedNotes.length})
               </h2>
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => setActiveTab('upload_notes')}
                 className="btn btn-secondary"
@@ -3898,7 +3903,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                           </td>
                           <td style={{ padding: '0.6rem 0.5rem', minWidth: 160 }}>
                             <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                              <span className="badge badge-maroon" style={{ fontSize: '0.625rem', width: 'fit-content' }}>
+                              <span data-liquid-glass="thin" className="badge badge-maroon" style={{ fontSize: '0.625rem', width: 'fit-content' }}>
                                 {res.subjectCode}
                               </span>
                               <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
@@ -3909,14 +3914,14 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                           <td style={{ padding: '0.6rem 0.5rem', minWidth: 160 }}>
                             <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
                               {branchCodes.map(bc => (
-                                <span key={bc} className="badge badge-blue" style={{ fontSize: '0.625rem' }}>
+                                <span data-liquid-glass="thin" key={bc} className="badge badge-blue" style={{ fontSize: '0.625rem' }}>
                                   {bc}
                                 </span>
                               ))}
                             </div>
                           </td>
                           <td style={{ padding: '0.6rem 0.5rem', textAlign: 'center', whiteSpace: 'nowrap' }}>
-                            <span className="badge badge-yellow" style={{ fontSize: '0.625rem' }}>
+                            <span data-liquid-glass="thin" className="badge badge-yellow" style={{ fontSize: '0.625rem' }}>
                               {years.length > 0 ? `Yr ${years.join(',')}` : ''} {semesters.length > 0 ? `Sem ${semesters.join(',')}` : ''}
                             </span>
                           </td>
@@ -3927,7 +3932,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                             {(res.fileSize / (1024 * 1024)).toFixed(1)} MB
                           </td>
                           <td style={{ padding: '0.6rem 0.5rem', textAlign: 'center' }}>
-                            <button
+                            <button data-liquid-glass="thin"
                               type="button"
                               onClick={() => handleToggleResourceStatus(res)}
                               className={`badge ${res.status === 'published' ? 'badge-green' : 'badge-neutral'}`}
@@ -3939,7 +3944,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                           </td>
                           <td style={{ padding: '0.6rem 0.5rem', textAlign: 'right' }}>
                             <div style={{ display: 'inline-flex', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-                              <button
+                              <button data-liquid-glass="thin"
                                 type="button"
                                 onClick={() => openFileUrl('notes', res.filePath)}
                                 className="btn btn-secondary"
@@ -3948,7 +3953,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                               >
                                 <ExternalLink size={12} /> View
                               </button>
-                              <button
+                              <button data-liquid-glass="thin"
                                 type="button"
                                 onClick={() => setManagingResource(res)}
                                 className="btn btn-secondary"
@@ -3957,11 +3962,11 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                               >
                                 <SlidersHorizontal size={11} /> Assignments
                               </button>
-                              <button
+                              <button data-liquid-glass="thin"
                                 type="button"
                                 onClick={() => handleDeleteResource(res.filePath)}
                                 className="btn btn-secondary"
-                                style={{ padding: '0.25rem 0.5rem', fontSize: '0.6875rem', color: '#e11d48' }}
+                                style={{ padding: '0.25rem 0.5rem', fontSize: '0.6875rem', color: 'var(--lg-rose)' }}
                                 title="Delete entire resource and file"
                               >
                                 <Trash2 size={12} />
@@ -3991,7 +3996,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                       <tr key={note.id} style={{ borderBottom: '1px solid var(--border-light)' }}>
                         <td style={{ padding: '0.6rem 0.5rem', fontWeight: 600 }}>{note.title}</td>
                         <td style={{ padding: '0.6rem 0.5rem' }}>
-                          <span className="badge badge-maroon" style={{ fontSize: '0.625rem' }}>
+                          <span data-liquid-glass="thin" className="badge badge-maroon" style={{ fontSize: '0.625rem' }}>
                             {note.subjects?.subject_code}
                           </span>
                         </td>
@@ -3999,11 +4004,11 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                           {(note.file_size / (1024 * 1024)).toFixed(1)} MB
                         </td>
                         <td style={{ padding: '0.6rem 0.5rem', textAlign: 'center' }}>
-                          <span className="badge badge-green" style={{ fontSize: '0.5625rem' }}>{note.status}</span>
+                          <span data-liquid-glass="thin" className="badge badge-green" style={{ fontSize: '0.5625rem' }}>{note.status}</span>
                         </td>
                         <td style={{ padding: '0.6rem 0.5rem', textAlign: 'right' }}>
                           <div style={{ display: 'inline-flex', gap: 6 }}>
-                            <button
+                            <button data-liquid-glass="thin"
                               type="button"
                               onClick={() => openFileUrl('notes', note.file_path)}
                               className="btn btn-secondary"
@@ -4011,11 +4016,11 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                             >
                               <ExternalLink size={12} /> View
                             </button>
-                            <button
+                            <button data-liquid-glass="thin"
                               type="button"
                               onClick={() => handleDeleteNote(note.id)}
                               className="btn btn-secondary"
-                              style={{ padding: '0.3rem 0.5rem', fontSize: '0.6875rem', color: '#e11d48' }}
+                              style={{ padding: '0.3rem 0.5rem', fontSize: '0.6875rem', color: 'var(--lg-rose)' }}
                             >
                               <Trash2 size={12} />
                             </button>
@@ -4032,12 +4037,12 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
           </div>
 
           {/* eBooks Management */}
-          <div className="glass-card" style={{ padding: '1.5rem' }}>
+          <div data-liquid-glass="regular" className="glass-card" style={{ padding: '1.5rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
               <h2 style={{ fontSize: '1.125rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6 }}>
                 <Library size={18} color="#f59e0b" /> Digital Library eBooks ({uploadedBooks.length})
               </h2>
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => setActiveTab('upload_ebook')}
                 className="btn btn-secondary"
@@ -4087,7 +4092,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                         height: 70,
                         borderRadius: 'var(--radius-sm)',
                         background: 'rgba(245, 158, 11, 0.1)',
-                        color: '#f59e0b',
+                        color: 'var(--lg-amber)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -4109,7 +4114,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
 
                         if (isGeneral) {
                           return (
-                            <span className="badge badge-neutral" style={{ fontSize: '0.5625rem', width: 'fit-content', marginBottom: 6, display: 'inline-flex', alignItems: 'center', gap: 3 }}>
+                            <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.5625rem', width: 'fit-content', marginBottom: 6, display: 'inline-flex', alignItems: 'center', gap: 3 }}>
                               <Globe size={9} /> General Library
                             </span>
                           )
@@ -4117,12 +4122,12 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                         return (
                           <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginBottom: 6 }}>
                             {branchCodes.length > 0 && (
-                              <span className="badge badge-maroon" style={{ fontSize: '0.5625rem' }}>
+                              <span data-liquid-glass="thin" className="badge badge-maroon" style={{ fontSize: '0.5625rem' }}>
                                 {branchCodes.join(', ')}
                               </span>
                             )}
                             {semesters.length > 0 && (
-                              <span className="badge badge-yellow" style={{ fontSize: '0.5625rem' }}>
+                              <span data-liquid-glass="thin" className="badge badge-yellow" style={{ fontSize: '0.5625rem' }}>
                                 {semesters.map((s) => `Sem ${s}`).join(', ')}
                               </span>
                             )}
@@ -4131,7 +4136,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                       })()}
 
                       <div style={{ marginTop: 'auto', display: 'flex', gap: 6, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
-                        <button
+                        <button data-liquid-glass="thin"
                           type="button"
                           onClick={() => {
                             setEditingBook(b)
@@ -4145,7 +4150,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                           <SlidersHorizontal size={11} /> Mappings
                         </button>
                         {b.ebook_file_path && (
-                          <button
+                          <button data-liquid-glass="thin"
                             type="button"
                             onClick={() => openFileUrl('ebooks', b.ebook_file_path!)}
                             className="btn btn-secondary"
@@ -4154,11 +4159,11 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                             <ExternalLink size={12} /> Read
                           </button>
                         )}
-                        <button
+                        <button data-liquid-glass="thin"
                           type="button"
                           onClick={() => handleDeleteBook(b.id)}
                           className="btn btn-secondary"
-                          style={{ padding: '0.25rem 0.5rem', fontSize: '0.6875rem', color: '#e11d48' }}
+                          style={{ padding: '0.25rem 0.5rem', fontSize: '0.6875rem', color: 'var(--lg-rose)' }}
                         >
                           <Trash2 size={12} />
                         </button>
@@ -4188,7 +4193,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
               }}
               onClick={() => setEditingBook(null)}
             >
-              <div
+              <div data-liquid-glass="thick"
                 style={{
                   width: '100%',
                   maxWidth: '860px',
@@ -4220,7 +4225,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                       {editingBook.title} &bull; by {editingBook.author}
                     </p>
                   </div>
-                  <button
+                  <button data-liquid-glass="thin"
                     type="button"
                     onClick={() => setEditingBook(null)}
                     className="btn btn-secondary"
@@ -4268,17 +4273,17 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                   justifyContent: 'space-between',
                   background: 'rgba(255, 255, 255, 0.02)',
                 }}>
-                  <button
+                  <button data-liquid-glass="thin"
                     type="button"
                     onClick={() => setEditingMappings([])}
                     className="btn btn-secondary"
-                    style={{ fontSize: '0.75rem', color: '#e11d48' }}
+                    style={{ fontSize: '0.75rem', color: 'var(--lg-rose)' }}
                   >
                     Clear All Mappings
                   </button>
 
                   <div style={{ display: 'flex', gap: 8 }}>
-                    <button
+                    <button data-liquid-glass="thin"
                       type="button"
                       onClick={() => setEditingBook(null)}
                       className="btn btn-secondary"
@@ -4286,7 +4291,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                     >
                       Cancel
                     </button>
-                    <button
+                    <button data-liquid-glass="thin"
                       type="button"
                       onClick={handleSaveEditedMappings}
                       disabled={editingSaving}
@@ -4323,7 +4328,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
               }}
               onClick={() => setManagingResource(null)}
             >
-              <div
+              <div data-liquid-glass="thick"
                 style={{
                   width: '100%',
                   maxWidth: '780px',
@@ -4355,7 +4360,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                       {managingResource.title} &bull; {managingResource.subjectCode} ({managingResource.subjectName})
                     </p>
                   </div>
-                  <button
+                  <button data-liquid-glass="thin"
                     type="button"
                     onClick={() => setManagingResource(null)}
                     className="btn btn-secondary"
@@ -4391,7 +4396,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                           }}
                         >
                           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                            <span className="badge badge-maroon" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
+                            <span data-liquid-glass="thin" className="badge badge-maroon" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
                               {b.branchCode}
                             </span>
                             <div>
@@ -4401,11 +4406,11 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                               </div>
                             </div>
                           </div>
-                          <button
+                          <button data-liquid-glass="thin"
                             type="button"
                             onClick={() => handleRemoveBranchAssignment(b.noteId)}
                             className="btn btn-secondary"
-                            style={{ padding: '0.3rem 0.6rem', fontSize: '0.6875rem', color: '#e11d48' }}
+                            style={{ padding: '0.3rem 0.6rem', fontSize: '0.6875rem', color: 'var(--lg-rose)' }}
                             title="Remove branch assignment without deleting the PDF"
                           >
                             <Trash2 size={12} /> Remove
@@ -4425,7 +4430,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                     </p>
 
                     <div style={{ display: 'flex', gap: 8 }}>
-                      <select
+                      <select data-liquid-glass="thin"
                         className="form-input"
                         style={{ flex: 1, fontSize: '0.8125rem' }}
                         value={addBranchSubjectId}
@@ -4440,7 +4445,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                             </option>
                           ))}
                       </select>
-                      <button
+                      <button data-liquid-glass="thin"
                         type="button"
                         onClick={() => handleAddBranchAssignment(managingResource.filePath, addBranchSubjectId)}
                         disabled={!addBranchSubjectId}
@@ -4462,14 +4467,14 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                     </p>
 
                     <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                      <input
+                      <input data-liquid-glass="thin"
                         type="file"
                         accept="application/pdf"
                         onChange={(e) => setReplaceFile(e.target.files?.[0] || null)}
                         className="form-input"
                         style={{ flex: 1, fontSize: '0.8125rem' }}
                       />
-                      <button
+                      <button data-liquid-glass="thin"
                         type="button"
                         onClick={() => replaceFile && handleReplacePdf(managingResource.filePath, replaceFile)}
                         disabled={!replaceFile || replaceUploading}
@@ -4497,7 +4502,7 @@ export function AdminClient({ stats, recentUsers, recentAudit, recentBooks = [] 
                   justifyContent: 'flex-end',
                   background: 'rgba(255, 255, 255, 0.02)',
                 }}>
-                  <button
+                  <button data-liquid-glass="thin"
                     type="button"
                     onClick={() => setManagingResource(null)}
                     className="btn btn-secondary"

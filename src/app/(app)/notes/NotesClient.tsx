@@ -454,7 +454,7 @@ export function NotesClient({
   return (
     <div>
       {/* ──────────────── 1. ACADEMIC CONTEXT BANNER ──────────────── */}
-      <div
+      <div data-liquid-glass="regular"
         className="glass-card"
         style={{
           padding: '1.25rem 1.5rem',
@@ -470,14 +470,14 @@ export function NotesClient({
       >
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-            <span className="badge badge-green" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
+            <span data-liquid-glass="thin" className="badge badge-green" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
               <GraduationCap size={13} style={{ display: 'inline', marginRight: 4 }} />
               HBTU Academic Curriculum
             </span>
-            <span className="badge badge-purple" style={{ fontSize: '0.6875rem', fontWeight: 600 }}>
+            <span data-liquid-glass="thin" className="badge badge-purple" style={{ fontSize: '0.6875rem', fontWeight: 600 }}>
               Dynamic Folder Explorer
             </span>
-            {isAdmin && <span className="badge badge-yellow" style={{ fontSize: '0.6875rem' }}>Admin Access</span>}
+            {isAdmin && <span data-liquid-glass="thin" className="badge badge-yellow" style={{ fontSize: '0.6875rem' }}>Admin Access</span>}
           </div>
 
           <h1
@@ -504,7 +504,7 @@ export function NotesClient({
                   {studentBranchName} ({studentBranchCode})
                 </span>
                 <ChevronRight size={14} style={{ color: 'var(--text-tertiary)' }} />
-                <span className="badge badge-purple" style={{ fontSize: '0.75rem' }}>
+                <span data-liquid-glass="thin" className="badge badge-purple" style={{ fontSize: '0.75rem' }}>
                   Year {studentYear} · Sem {studentSemester}
                 </span>
               </>
@@ -522,7 +522,7 @@ export function NotesClient({
         {/* Quick Branch Actions */}
         {studentBranch && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-            <button
+            <button data-liquid-glass="thin"
               type="button"
               onClick={handleJumpToMySemester}
               className="btn btn-primary"
@@ -540,7 +540,7 @@ export function NotesClient({
             </button>
 
             {selectedBranch?.id !== studentBranch.id && (
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={handleOpenMyBranch}
                 className="btn btn-secondary"
@@ -562,7 +562,7 @@ export function NotesClient({
       </div>
 
       {/* ──────────────── 2. UNIVERSAL SEARCH BAR ──────────────── */}
-      <div className="glass-card" style={{ padding: '0.85rem 1.25rem', marginBottom: '1.25rem' }}>
+      <div data-liquid-glass="regular" className="glass-card" style={{ padding: '0.85rem 1.25rem', marginBottom: '1.25rem' }}>
         <div style={{ position: 'relative', width: '100%' }}>
           <Search
             size={18}
@@ -574,7 +574,7 @@ export function NotesClient({
               color: 'var(--text-tertiary)',
             }}
           />
-          <input
+          <input data-liquid-glass="thin"
             type="text"
             className="form-input"
             style={{
@@ -613,7 +613,7 @@ export function NotesClient({
 
       {/* ──────────────── 3. SEARCH RESULTS MODE ──────────────── */}
       {debouncedSearch ? (
-        <div className="glass-card" style={{ padding: '1.5rem', marginBottom: '1.5rem' }}>
+        <div data-liquid-glass="regular" className="glass-card" style={{ padding: '1.5rem', marginBottom: '1.5rem' }}>
           <div
             style={{
               display: 'flex',
@@ -630,14 +630,14 @@ export function NotesClient({
                 Search Results for &quot;{debouncedSearch}&quot;
               </h2>
               {searching ? (
-                <span className="badge badge-yellow" style={{ fontSize: '0.6875rem' }}>Searching...</span>
+                <span data-liquid-glass="thin" className="badge badge-yellow" style={{ fontSize: '0.6875rem' }}>Searching...</span>
               ) : (
-                <span className="badge badge-purple" style={{ fontSize: '0.6875rem' }}>
+                <span data-liquid-glass="thin" className="badge badge-purple" style={{ fontSize: '0.6875rem' }}>
                   {searchResults.length} {searchResults.length === 1 ? 'note' : 'notes'} found
                 </span>
               )}
             </div>
-            <button
+            <button data-liquid-glass="thin"
               type="button"
               onClick={() => setSearchQuery('')}
               className="btn btn-secondary"
@@ -661,7 +661,7 @@ export function NotesClient({
                 const progObj = sub?.programs
 
                 return (
-                  <div
+                  <div data-liquid-glass="regular"
                     key={note.id}
                     className="glass-card"
                     style={{
@@ -730,7 +730,7 @@ export function NotesClient({
                       {/* Subject Badge */}
                       {sub && (
                         <div style={{ marginBottom: 10 }}>
-                          <span
+                          <span data-liquid-glass="thin"
                             className="badge badge-indigo"
                             style={{ fontSize: '0.6875rem', fontWeight: 600 }}
                           >
@@ -760,7 +760,7 @@ export function NotesClient({
                     </div>
 
                     <div style={{ display: 'flex', gap: 8, marginTop: 'auto' }}>
-                      <button
+                      <button data-liquid-glass="thin"
                         type="button"
                         onClick={() => openNoteReader(note)}
                         disabled={loadingNoteId === note.id}
@@ -780,7 +780,7 @@ export function NotesClient({
                       </button>
 
                       {sub && (
-                        <button
+                        <button data-liquid-glass="thin"
                           type="button"
                           onClick={() => handleJumpToNoteSubject(note)}
                           className="btn btn-secondary"
@@ -819,7 +819,7 @@ export function NotesClient({
 
       {/* ──────────────── 4. HIERARCHICAL FOLDER BREADCRUMB BAR ──────────────── */}
       {!debouncedSearch && (
-        <div
+        <div data-liquid-glass="regular"
           className="glass-card"
           style={{
             padding: '0.75rem 1.25rem',
@@ -834,7 +834,7 @@ export function NotesClient({
           {/* Breadcrumbs Trail */}
           <nav aria-label="Folder Navigation" style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
             {/* Root: Study Notes */}
-            <button
+            <button data-liquid-glass="thin"
               type="button"
               onClick={handleResetToRoot}
               style={{
@@ -860,7 +860,7 @@ export function NotesClient({
             {selectedBranch && (
               <>
                 <ChevronRight size={13} style={{ color: 'var(--text-tertiary)' }} />
-                <button
+                <button data-liquid-glass="thin"
                   type="button"
                   onClick={() => {
                     setSelectedYear(null)
@@ -892,7 +892,7 @@ export function NotesClient({
             {selectedYear && (
               <>
                 <ChevronRight size={13} style={{ color: 'var(--text-tertiary)' }} />
-                <button
+                <button data-liquid-glass="thin"
                   type="button"
                   onClick={() => {
                     setSelectedSemester(null)
@@ -923,7 +923,7 @@ export function NotesClient({
             {selectedSemester && (
               <>
                 <ChevronRight size={13} style={{ color: 'var(--text-tertiary)' }} />
-                <button
+                <button data-liquid-glass="thin"
                   type="button"
                   onClick={() => {
                     setSelectedSubject(null)
@@ -975,7 +975,7 @@ export function NotesClient({
 
           {/* Quick Back Button */}
           {selectedSubject ? (
-            <button
+            <button data-liquid-glass="thin"
               type="button"
               onClick={() => setSelectedSubject(null)}
               className="btn btn-secondary"
@@ -984,7 +984,7 @@ export function NotesClient({
               <ArrowLeft size={13} /> Back to Subjects
             </button>
           ) : selectedSemester ? (
-            <button
+            <button data-liquid-glass="thin"
               type="button"
               onClick={() => setSelectedSemester(null)}
               className="btn btn-secondary"
@@ -993,7 +993,7 @@ export function NotesClient({
               <ArrowLeft size={13} /> Back to Semesters
             </button>
           ) : selectedYear ? (
-            <button
+            <button data-liquid-glass="thin"
               type="button"
               onClick={() => setSelectedYear(null)}
               className="btn btn-secondary"
@@ -1002,7 +1002,7 @@ export function NotesClient({
               <ArrowLeft size={13} /> Back to Years
             </button>
           ) : selectedBranch ? (
-            <button
+            <button data-liquid-glass="thin"
               type="button"
               onClick={() => setSelectedBranch(null)}
               className="btn btn-secondary"
@@ -1030,7 +1030,7 @@ export function NotesClient({
                     Select a branch folder to explore its academic years, curriculum subjects, and verified study notes.
                   </p>
                 </div>
-                <span className="badge badge-neutral" style={{ fontSize: '0.75rem' }}>
+                <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.75rem' }}>
                   {branches.length} Branches Available
                 </span>
               </div>
@@ -1048,7 +1048,7 @@ export function NotesClient({
                   const stats = branchStats[b.id] || { subjectsCount: 0, notesCount: 0 }
 
                   return (
-                    <div
+                    <div data-liquid-glass="regular"
                       key={b.id}
                       onClick={() => {
                         setSelectedBranch(b)
@@ -1104,11 +1104,11 @@ export function NotesClient({
 
                           <div style={{ display: 'flex', gap: 6 }}>
                             {isMyBranch && (
-                              <span className="badge badge-purple" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
+                              <span data-liquid-glass="thin" className="badge badge-purple" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
                                 ⭐ My Branch
                               </span>
                             )}
-                            <span className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
+                            <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
                               {prog?.short_code || 'B.Tech'}
                             </span>
                           </div>
@@ -1137,7 +1137,7 @@ export function NotesClient({
                       >
                         <span>{stats.subjectsCount} Subjects</span>
                         {stats.notesCount > 0 ? (
-                          <span className="badge badge-green" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
+                          <span data-liquid-glass="thin" className="badge badge-green" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
                             <FileText size={11} style={{ display: 'inline', marginRight: 3 }} />
                             {stats.notesCount} {stats.notesCount === 1 ? 'Note' : 'Notes'}
                           </span>
@@ -1187,7 +1187,7 @@ export function NotesClient({
                   const semB = (yearNum - 1) * 2 + 2
 
                   return (
-                    <div
+                    <div data-liquid-glass="regular"
                       key={yearNum}
                       onClick={() => {
                         setSelectedYear(yearNum)
@@ -1233,7 +1233,7 @@ export function NotesClient({
                         </div>
 
                         {isCurrentYear && (
-                          <span className="badge badge-purple" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
+                          <span data-liquid-glass="thin" className="badge badge-purple" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
                             ⭐ Current Year
                           </span>
                         )}
@@ -1259,7 +1259,7 @@ export function NotesClient({
                       >
                         <span>{stats.subjectsCount} Subjects</span>
                         {stats.notesCount > 0 ? (
-                          <span className="badge badge-green" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
+                          <span data-liquid-glass="thin" className="badge badge-green" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
                             {stats.notesCount} {stats.notesCount === 1 ? 'Note' : 'Notes'}
                           </span>
                         ) : (
@@ -1306,7 +1306,7 @@ export function NotesClient({
                   }
 
                   return (
-                    <div
+                    <div data-liquid-glass="regular"
                       key={semNum}
                       onClick={() => {
                         setSelectedSemester(semNum)
@@ -1351,7 +1351,7 @@ export function NotesClient({
                         </div>
 
                         {isCurrentSemester && (
-                          <span className="badge badge-purple" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
+                          <span data-liquid-glass="thin" className="badge badge-purple" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
                             ⭐ Current Semester
                           </span>
                         )}
@@ -1377,7 +1377,7 @@ export function NotesClient({
                       >
                         <span>{stats.subjectsCount} Subjects</span>
                         {stats.notesCount > 0 ? (
-                          <span className="badge badge-green" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
+                          <span data-liquid-glass="thin" className="badge badge-green" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
                             {stats.notesCount} {stats.notesCount === 1 ? 'Note' : 'Notes'}
                           </span>
                         ) : (
@@ -1418,7 +1418,7 @@ export function NotesClient({
 
                 {/* Filter Subjects Input */}
                 <div style={{ minWidth: 240 }}>
-                  <input
+                  <input data-liquid-glass="thin"
                     type="text"
                     className="form-input"
                     style={{ height: 38, fontSize: '0.8125rem', padding: '0.4rem 0.75rem' }}
@@ -1448,7 +1448,7 @@ export function NotesClient({
                     const notesCount = s.notesCount || 0
 
                     return (
-                      <div
+                      <div data-liquid-glass="regular"
                         key={s.id}
                         onClick={() => setSelectedSubject(s)}
                         className="glass-card"
@@ -1492,12 +1492,12 @@ export function NotesClient({
 
                             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                               {s.category && (
-                                <span className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
+                                <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
                                   {s.category}
                                 </span>
                               )}
                               {typeof s.credits === 'number' && (
-                                <span className="badge badge-purple" style={{ fontSize: '0.6875rem', fontWeight: 600 }}>
+                                <span data-liquid-glass="thin" className="badge badge-purple" style={{ fontSize: '0.6875rem', fontWeight: 600 }}>
                                   {s.credits} Credits
                                 </span>
                               )}
@@ -1525,7 +1525,7 @@ export function NotesClient({
                           }}
                         >
                           {notesCount > 0 ? (
-                            <span className="badge badge-green" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
+                            <span data-liquid-glass="thin" className="badge badge-green" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
                               <FileText size={11} style={{ display: 'inline', marginRight: 3 }} />
                               {notesCount} {notesCount === 1 ? 'Note Available' : 'Notes Available'}
                             </span>
@@ -1542,7 +1542,7 @@ export function NotesClient({
                   })}
                 </div>
               ) : (
-                <div className="glass-card" style={{ textAlign: 'center', padding: '3rem 1rem' }}>
+                <div data-liquid-glass="regular" className="glass-card" style={{ textAlign: 'center', padding: '3rem 1rem' }}>
                   <BookOpen size={40} style={{ color: 'var(--text-tertiary)', marginBottom: '0.75rem' }} />
                   <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: 4 }}>
                     No subjects found for Semester {selectedSemester}
@@ -1559,7 +1559,7 @@ export function NotesClient({
           {selectedSubject && (
             <div>
               {/* Subject Header Card */}
-              <div
+              <div data-liquid-glass="regular"
                 className="glass-card"
                 style={{
                   padding: '1.5rem',
@@ -1571,21 +1571,21 @@ export function NotesClient({
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4, flexWrap: 'wrap' }}>
-                      <span className="badge badge-purple" style={{ fontSize: '0.75rem', fontWeight: 700 }}>
+                      <span data-liquid-glass="thin" className="badge badge-purple" style={{ fontSize: '0.75rem', fontWeight: 700 }}>
                         {selectedSubject.subject_code}
                       </span>
                       {selectedSubject.category && (
-                        <span className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
+                        <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
                           {selectedSubject.category}
                         </span>
                       )}
                       {typeof selectedSubject.credits === 'number' && (
-                        <span className="badge badge-indigo" style={{ fontSize: '0.6875rem' }}>
+                        <span data-liquid-glass="thin" className="badge badge-indigo" style={{ fontSize: '0.6875rem' }}>
                           {selectedSubject.credits} Credits
                         </span>
                       )}
                       {typeof selectedSubject.hours === 'number' && (
-                        <span className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
+                        <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
                           {selectedSubject.hours} Teaching Hours
                         </span>
                       )}
@@ -1602,7 +1602,7 @@ export function NotesClient({
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                    <Link
+                    <Link data-liquid-glass="thin"
                       href={`/syllabus?branch=${selectedBranch?.id || ''}&semester=${selectedSubject.semester_number}`}
                       className="btn btn-secondary"
                       style={{
@@ -1617,7 +1617,7 @@ export function NotesClient({
                       View Full Syllabus
                     </Link>
 
-                    <span className="badge badge-green" style={{ fontSize: '0.8125rem', fontWeight: 700, padding: '0.4rem 0.75rem' }}>
+                    <span data-liquid-glass="thin" className="badge badge-green" style={{ fontSize: '0.8125rem', fontWeight: 700, padding: '0.4rem 0.75rem' }}>
                       <FileCheck size={14} style={{ display: 'inline', marginRight: 4 }} />
                       {subjectNotes.length} {subjectNotes.length === 1 ? 'Note Available' : 'Notes Available'}
                     </span>
@@ -1640,7 +1640,7 @@ export function NotesClient({
                     const notesInUnit = groupedNotes.unitMap[uNum] || []
 
                     return (
-                      <div
+                      <div data-liquid-glass="regular"
                         key={uNum}
                         className="glass-card"
                         style={{
@@ -1703,7 +1703,7 @@ export function NotesClient({
                             </div>
                           </div>
 
-                          <span
+                          <span data-liquid-glass="thin"
                             className={notesInUnit.length > 0 ? 'badge badge-green' : 'badge badge-neutral'}
                             style={{ fontSize: '0.6875rem', fontWeight: 600 }}
                           >
@@ -1750,7 +1750,7 @@ export function NotesClient({
 
                   {/* Section: Other Resources, Lab Manuals & Question Banks */}
                   {groupedNotes.otherNotes.length > 0 && (
-                    <div
+                    <div data-liquid-glass="regular"
                       className="glass-card"
                       style={{
                         padding: '1.5rem',
@@ -1781,7 +1781,7 @@ export function NotesClient({
                               display: 'flex',
                               alignItems: 'center',
                               justifyContent: 'center',
-                              color: '#10b981',
+                              color: 'var(--lg-green)',
                             }}
                           >
                             <BookMarked size={18} />
@@ -1796,7 +1796,7 @@ export function NotesClient({
                           </div>
                         </div>
 
-                        <span className="badge badge-green" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
+                        <span data-liquid-glass="thin" className="badge badge-green" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
                           {groupedNotes.otherNotes.length} {groupedNotes.otherNotes.length === 1 ? 'Resource' : 'Resources'}
                         </span>
                       </div>
@@ -1860,7 +1860,7 @@ interface NoteCardProps {
 
 function NoteCard({ note, loading, onRead }: NoteCardProps) {
   return (
-    <div
+    <div data-liquid-glass="regular"
       className="glass-card"
       style={{
         padding: '1.25rem',
@@ -1883,7 +1883,7 @@ function NoteCard({ note, loading, onRead }: NoteCardProps) {
     >
       <div>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-          <span className="badge badge-green" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
+          <span data-liquid-glass="thin" className="badge badge-green" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
             📄 Verified PDF
           </span>
           <span style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)', display: 'flex', alignItems: 'center', gap: 4 }}>
@@ -1926,7 +1926,7 @@ function NoteCard({ note, loading, onRead }: NoteCardProps) {
           <Calendar size={12} /> {formatDate(note.created_at)}
         </span>
 
-        <button
+        <button data-liquid-glass="thin"
           type="button"
           onClick={onRead}
           disabled={loading}

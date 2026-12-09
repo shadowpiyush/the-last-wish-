@@ -278,7 +278,7 @@ const CalendarDayCell = React.memo(function CalendarDayCell({
   const singleRecord = isSingle ? dayRecords[0] : null
 
   return (
-    <button
+    <button data-liquid-glass="thin"
       type="button"
       role="gridcell"
       tabIndex={0}
@@ -1449,16 +1449,16 @@ export function AttendanceClient() {
           </div>
         </div>
       ) : error ? (
-        <div className="attendance-error-card glass-card">
+        <div data-liquid-glass="regular" className="attendance-error-card glass-card">
           <AlertTriangle size={32} color="#f87171" />
           <h3>Unable to Load Attendance</h3>
           <p>{error}</p>
-          <button type="button" onClick={() => void loadData()} className="btn-primary" style={{ marginTop: '1rem' }}>
+          <button data-liquid-glass="thin" type="button" onClick={() => void loadData()} className="btn-primary" style={{ marginTop: '1rem' }}>
             <RefreshCw size={15} /> Try Again
           </button>
         </div>
       ) : !summaryData || summaryData.subjects.length === 0 ? (
-        <div className="attendance-empty-profile glass-card">
+        <div data-liquid-glass="regular" className="attendance-empty-profile glass-card">
           <div className="empty-profile-icon">
             <Folder size={44} />
           </div>
@@ -1469,27 +1469,27 @@ export function AttendanceClient() {
               : "We couldn't detect your academic branch and semester. Please configure your profile to start tracking attendance."}
           </p>
           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', justifyContent: 'center', marginTop: '0.25rem' }}>
-            <span style={{ fontSize: '0.75rem', padding: '0.25rem 0.65rem', borderRadius: '999px', background: 'rgba(59, 130, 246, 0.15)', color: '#60a5fa', border: '1px solid rgba(59, 130, 246, 0.3)' }}>
+            <span style={{ fontSize: '0.75rem', padding: '0.25rem 0.65rem', borderRadius: '999px', background: 'rgba(59, 130, 246, 0.15)', color: 'var(--lg-blue)', border: '1px solid rgba(59, 130, 246, 0.3)' }}>
               Civil Engineering (CE)
             </span>
-            <span style={{ fontSize: '0.75rem', padding: '0.25rem 0.65rem', borderRadius: '999px', background: 'rgba(16, 185, 129, 0.15)', color: '#34d399', border: '1px solid rgba(16, 185, 129, 0.3)' }}>
+            <span style={{ fontSize: '0.75rem', padding: '0.25rem 0.65rem', borderRadius: '999px', background: 'rgba(16, 185, 129, 0.15)', color: 'var(--lg-green)', border: '1px solid rgba(16, 185, 129, 0.3)' }}>
               Chemical Engineering (CHE)
             </span>
-            <span style={{ fontSize: '0.75rem', padding: '0.25rem 0.65rem', borderRadius: '999px', background: 'rgba(245, 158, 11, 0.15)', color: '#fbbf24', border: '1px solid rgba(245, 158, 11, 0.3)' }}>
+            <span style={{ fontSize: '0.75rem', padding: '0.25rem 0.65rem', borderRadius: '999px', background: 'rgba(245, 158, 11, 0.15)', color: 'var(--lg-amber)', border: '1px solid rgba(245, 158, 11, 0.3)' }}>
               Biochemical Engineering (BC)
             </span>
-            <span style={{ fontSize: '0.75rem', padding: '0.25rem 0.65rem', borderRadius: '999px', background: 'rgba(168, 85, 247, 0.15)', color: '#c084fc', border: '1px solid rgba(168, 85, 247, 0.3)' }}>
+            <span style={{ fontSize: '0.75rem', padding: '0.25rem 0.65rem', borderRadius: '999px', background: 'rgba(168, 85, 247, 0.15)', color: 'var(--lg-accent)', border: '1px solid rgba(168, 85, 247, 0.3)' }}>
               BS-MS Sciences
             </span>
           </div>
           <div className="empty-profile-actions" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', justifyContent: 'center', marginTop: '0.75rem' }}>
-            <Link href="/profile" className="btn-primary" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+            <Link data-liquid-glass="thin" href="/profile" className="btn-primary" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
               <Edit3 size={15} /> Update Profile
             </Link>
-            <Link href="/curriculum" className="btn-secondary" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+            <Link data-liquid-glass="thin" href="/curriculum" className="btn-secondary" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
               <BookOpen size={15} /> View Curriculum
             </Link>
-            <button
+            <button data-liquid-glass="thin"
               type="button"
               onClick={() => void loadData()}
               className="btn-secondary"
@@ -1505,9 +1505,9 @@ export function AttendanceClient() {
         /* ======================================================== */
         <div className="attendance-folders-view">
           {/* FOLDERS OVERVIEW HEADER */}
-          <header className="folders-main-header glass-card">
+          <header data-liquid-glass="regular" className="folders-main-header glass-card">
             <div className="header-meta-left">
-              <div className="folder-hero-badge">
+              <div data-liquid-glass="thin" className="folder-hero-badge">
                 <FolderOpen size={18} className="hero-badge-icon" />
                 <span>
                   {summaryData.academicContext.programName || 'B.Tech'}
@@ -1547,7 +1547,7 @@ export function AttendanceClient() {
               </div>
 
               <div className="folders-header-actions">
-                <button
+                <button data-liquid-glass="thin"
                   type="button"
                   onClick={() => {
                     triggerHaptic(10)
@@ -1560,7 +1560,7 @@ export function AttendanceClient() {
                   <span>Target: {summaryData.target || 75}%</span>
                 </button>
 
-                <button
+                <button data-liquid-glass="thin"
                   type="button"
                   onClick={() => void loadData()}
                   className="icon-btn refresh-btn"
@@ -1574,8 +1574,8 @@ export function AttendanceClient() {
           </header>
 
           {/* SEARCH AND FILTER TOOLBAR */}
-          <div className="folders-toolbar glass-card">
-            <div className="folder-search-input-wrap">
+          <div data-liquid-glass="regular" className="folders-toolbar glass-card">
+            <div data-liquid-glass="thin" className="folder-search-input-wrap">
               <Search size={16} className="search-icon" />
               <input
                 type="text"
@@ -1586,7 +1586,7 @@ export function AttendanceClient() {
                 aria-label="Search assigned subjects"
               />
               {searchQuery && (
-                <button
+                <button data-liquid-glass="thin"
                   type="button"
                   onClick={() => setSearchQuery('')}
                   className="clear-search-btn"
@@ -1598,7 +1598,7 @@ export function AttendanceClient() {
             </div>
 
             <div className="folder-filter-pills" role="tablist" aria-label="Filter subjects by status">
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => {
                   triggerHaptic(5)
@@ -1608,7 +1608,7 @@ export function AttendanceClient() {
               >
                 All Subjects ({statusFilterCounts.all})
               </button>
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => {
                   triggerHaptic(5)
@@ -1619,7 +1619,7 @@ export function AttendanceClient() {
                 <span className="chip-dot safe" />
                 On Track ({statusFilterCounts.onTrack})
               </button>
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => {
                   triggerHaptic(5)
@@ -1630,7 +1630,7 @@ export function AttendanceClient() {
                 <span className="chip-dot warning" />
                 Needs Attention ({statusFilterCounts.needsAttention})
               </button>
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => {
                   triggerHaptic(5)
@@ -1655,7 +1655,7 @@ export function AttendanceClient() {
           </div>
 
           {filteredSubjects.length === 0 ? (
-            <div className="empty-folders-search glass-card">
+            <div data-liquid-glass="regular" className="empty-folders-search glass-card">
               <Folder size={36} className="empty-icon" />
               <h3>No subjects match your filter</h3>
               <p>
@@ -1663,7 +1663,7 @@ export function AttendanceClient() {
                   ? `No subjects match "${searchQuery}". Try a different search term or reset filters.`
                   : 'No subjects currently match this status filter.'}
               </p>
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => {
                   setSearchQuery('')
@@ -1681,7 +1681,7 @@ export function AttendanceClient() {
                 const hasRecords = sub.hasRecords && sub.liveConducted > 0
 
                 return (
-                  <div
+                  <div data-liquid-glass="regular"
                     key={sub.subjectId}
                     role="button"
                     tabIndex={0}
@@ -1696,7 +1696,7 @@ export function AttendanceClient() {
                     aria-label={`Open folder for ${sub.subjectName} (${sub.subjectCode}). Attendance: ${sub.formattedPercentage}. Status: ${sub.statusLabel}`}
                   >
                     {/* Top folder tab indicator */}
-                    <div className="folder-tab-badge">
+                    <div data-liquid-glass="thin" className="folder-tab-badge">
                       <span className="folder-tab-code">{sub.subjectCode}</span>
                     </div>
 
@@ -1713,7 +1713,7 @@ export function AttendanceClient() {
                         <Folder size={24} className="folder-icon-svg" />
                       </div>
 
-                      <div
+                      <div data-liquid-glass="thin"
                         className="folder-status-pill"
                         style={{
                           color: colors.text,
@@ -1735,7 +1735,7 @@ export function AttendanceClient() {
                         {sub.subjectName}
                       </h3>
                       <div className="folder-sub-tags">
-                        <span className="folder-code-chip">{sub.subjectCode}</span>
+                        <span data-liquid-glass="thin" className="folder-code-chip">{sub.subjectCode}</span>
                         {sub.credits ? (
                           <span className="folder-credit-chip">{sub.credits} Credits</span>
                         ) : null}
@@ -1786,9 +1786,9 @@ export function AttendanceClient() {
         /* ======================================================== */
         <div className="subject-workspace-view">
           {/* 1. LIQUID GLASS HEADER */}
-          <header className="attendance-header glass-card">
+          <header data-liquid-glass="regular" className="attendance-header glass-card">
             <div className="header-left">
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={handleBackToFolders}
                 className="icon-btn back-btn back-to-folders-btn"
@@ -1799,7 +1799,7 @@ export function AttendanceClient() {
                 <span className="back-btn-label">My Subjects</span>
               </button>
 
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={handleBackToFolders}
                 className="subject-info-btn"
@@ -1824,7 +1824,7 @@ export function AttendanceClient() {
             </div>
 
             <div className="header-actions">
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={handleBackToFolders}
                 className="glass-btn all-folders-action-btn"
@@ -1834,7 +1834,7 @@ export function AttendanceClient() {
                 <span className="export-btn-text">All Folders</span>
               </button>
 
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={handleExportCSV}
                 className="export-action-btn glass-btn"
@@ -1844,7 +1844,7 @@ export function AttendanceClient() {
                 <span className="export-btn-text">Export</span>
               </button>
 
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => setIsOptionsMenuOpen(true)}
                 className="icon-btn more-options-btn"
@@ -1858,8 +1858,8 @@ export function AttendanceClient() {
 
           {/* 2. SEGMENTED NAVIGATION CONTROL */}
           <nav className="segmented-nav-wrap" aria-label="Attendance Views">
-            <div className="segmented-nav glass-card" role="tablist">
-              <button
+            <div data-liquid-glass="regular" className="segmented-nav glass-card" role="tablist">
+              <button data-liquid-glass="thin"
                 type="button"
                 role="tab"
                 aria-selected={activeTab === 'calendar'}
@@ -1873,7 +1873,7 @@ export function AttendanceClient() {
                 <span>Calendar</span>
               </button>
 
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 role="tab"
                 aria-selected={activeTab === 'statistics'}
@@ -1887,7 +1887,7 @@ export function AttendanceClient() {
                 <span>Statistics</span>
               </button>
 
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 role="tab"
                 aria-selected={activeTab === 'tasks'}
@@ -1900,7 +1900,7 @@ export function AttendanceClient() {
                 <CheckSquare size={16} />
                 <span>Tasks</span>
                 {attendanceTasks.some((t) => !completedTaskIds[t.id] && !t.isAutoDone) && (
-                  <span className="tasks-active-badge" />
+                  <span data-liquid-glass="thin" className="tasks-active-badge" />
                 )}
               </button>
             </div>
@@ -1912,9 +1912,9 @@ export function AttendanceClient() {
             {activeTab === 'calendar' && (
               <section className="calendar-tab-section" aria-label="Monthly Attendance Calendar">
                 {/* CALENDAR CONTROLS & MONTH SELECTOR */}
-                <div className="calendar-controls glass-card">
+                <div data-liquid-glass="regular" className="calendar-controls glass-card">
                   <div className="month-selector">
-                    <button
+                    <button data-liquid-glass="thin"
                       type="button"
                       onClick={handlePrevMonth}
                       className="cal-nav-btn"
@@ -1928,7 +1928,7 @@ export function AttendanceClient() {
                       {formatMonthYearLabel(viewYear, viewMonth)}
                     </h2>
 
-                    <button
+                    <button data-liquid-glass="thin"
                       type="button"
                       onClick={handleNextMonth}
                       className="cal-nav-btn"
@@ -1940,7 +1940,7 @@ export function AttendanceClient() {
                   </div>
 
                   <div className="cal-right-actions">
-                    <button
+                    <button data-liquid-glass="thin"
                       type="button"
                       onClick={handleGoToToday}
                       className="today-pill-btn"
@@ -1949,7 +1949,7 @@ export function AttendanceClient() {
                       Today
                     </button>
 
-                    <button
+                    <button data-liquid-glass="thin"
                       type="button"
                       onClick={() => setIsGestureGuideOpen(true)}
                       className="guide-help-btn"
@@ -1977,7 +1977,7 @@ export function AttendanceClient() {
                 </div>
 
                 {/* MONTHLY CALENDAR GRID */}
-                <div className="calendar-grid-card glass-card" role="grid" aria-label="Attendance Calendar">
+                <div data-liquid-glass="regular" className="calendar-grid-card glass-card" role="grid" aria-label="Attendance Calendar">
                   {/* WEEKDAY HEADER ROW */}
                   <div className="cal-weekdays-row" role="row">
                     {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((dayName) => (
@@ -2006,17 +2006,17 @@ export function AttendanceClient() {
                 </div>
 
                 {/* SELECTED DATE DETAILS & QUICK ACTIONS (COMPACT PANEL) */}
-                <div className="day-detail-panel glass-card">
+                <div data-liquid-glass="regular" className="day-detail-panel glass-card">
                   <div className="day-detail-header">
                     <div className="detail-date-box">
                       <CalendarIcon size={16} className="text-accent" />
                       <h3 className="detail-date-title">{formatDateDisplay(selectedDate)}</h3>
                       {selectedDate === new Date().toISOString().split('T')[0] && (
-                        <span className="today-badge">Today</span>
+                        <span data-liquid-glass="thin" className="today-badge">Today</span>
                       )}
                     </div>
 
-                    <button
+                    <button data-liquid-glass="thin"
                       type="button"
                       onClick={() => openAddPeriodModal(selectedDate)}
                       className="add-period-btn glass-btn"
@@ -2030,21 +2030,21 @@ export function AttendanceClient() {
                     <div className="no-records-day-box">
                       <p className="no-records-text">No attendance recorded for this date.</p>
                       <div className="quick-add-buttons">
-                        <button
+                        <button data-liquid-glass="thin"
                           type="button"
                           onClick={() => handleQuickMark(selectedDate, 'present')}
                           className="quick-action-pill present"
                         >
                           <Check size={13} /> Mark Present (P1)
                         </button>
-                        <button
+                        <button data-liquid-glass="thin"
                           type="button"
                           onClick={() => handleQuickMark(selectedDate, 'absent')}
                           className="quick-action-pill absent"
                         >
                           <X size={13} /> Mark Absent (P1)
                         </button>
-                        <button
+                        <button data-liquid-glass="thin"
                           type="button"
                           onClick={() => handleQuickMark(selectedDate, 'no_class')}
                           className="quick-action-pill no-class"
@@ -2058,7 +2058,7 @@ export function AttendanceClient() {
                       {selectedDateRecords.map((r) => (
                         <div key={r.id} className="period-card-row">
                           <div className="period-info">
-                            <span className="period-badge">Period {r.class_number}</span>
+                            <span data-liquid-glass="thin" className="period-badge">Period {r.class_number}</span>
                             <span className={`status-pill status-${r.status}`}>
                               {r.status === 'present' ? '✓ Present' : r.status === 'absent' ? '✕ Absent' : '— No Class'}
                             </span>
@@ -2067,7 +2067,7 @@ export function AttendanceClient() {
 
                           <div className="period-actions">
                             {/* Fast status toggle buttons */}
-                            <button
+                            <button data-liquid-glass="thin"
                               type="button"
                               onClick={() => void handleUpdateRecordStatus(r, 'present')}
                               className={`status-quick-btn present ${r.status === 'present' ? 'active' : ''}`}
@@ -2077,7 +2077,7 @@ export function AttendanceClient() {
                               <Check size={13} />
                             </button>
 
-                            <button
+                            <button data-liquid-glass="thin"
                               type="button"
                               onClick={() => void handleUpdateRecordStatus(r, 'absent')}
                               className={`status-quick-btn absent ${r.status === 'absent' ? 'active' : ''}`}
@@ -2087,7 +2087,7 @@ export function AttendanceClient() {
                               <X size={13} />
                             </button>
 
-                            <button
+                            <button data-liquid-glass="thin"
                               type="button"
                               onClick={() => void handleUpdateRecordStatus(r, 'no_class')}
                               className={`status-quick-btn no-class ${r.status === 'no_class' ? 'active' : ''}`}
@@ -2097,7 +2097,7 @@ export function AttendanceClient() {
                               <Minus size={13} />
                             </button>
 
-                            <button
+                            <button data-liquid-glass="thin"
                               type="button"
                               onClick={() => openEditPeriodModal(r)}
                               className="icon-sub-btn edit"
@@ -2107,7 +2107,7 @@ export function AttendanceClient() {
                               <Edit3 size={13} />
                             </button>
 
-                            <button
+                            <button data-liquid-glass="thin"
                               type="button"
                               onClick={() => openDeleteConfirmModal(r)}
                               className="icon-sub-btn delete"
@@ -2132,25 +2132,25 @@ export function AttendanceClient() {
               <section className="statistics-tab-section" aria-label="Attendance Statistics and Analytics">
                 {/* 1. TOP SUMMARY METRIC CARDS */}
                 <div className="stats-metric-grid">
-                  <div className="stat-card glass-card">
+                  <div data-liquid-glass="regular" className="stat-card glass-card">
                     <span className="stat-label">Conducted Classes</span>
                     <span className="stat-val">{liveSubjectMetrics?.total || 0}</span>
                     <span className="stat-sub">Excluding No-Class</span>
                   </div>
 
-                  <div className="stat-card glass-card present-border">
+                  <div data-liquid-glass="regular" className="stat-card glass-card present-border">
                     <span className="stat-label">Present</span>
                     <span className="stat-val text-emerald">{liveSubjectMetrics?.attended || 0}</span>
                     <span className="stat-sub">Attended lectures</span>
                   </div>
 
-                  <div className="stat-card glass-card absent-border">
+                  <div data-liquid-glass="regular" className="stat-card glass-card absent-border">
                     <span className="stat-label">Absent</span>
                     <span className="stat-val text-rose">{liveSubjectMetrics?.missed || 0}</span>
                     <span className="stat-sub">Missed classes</span>
                   </div>
 
-                  <div className="stat-card glass-card">
+                  <div data-liquid-glass="regular" className="stat-card glass-card">
                     <span className="stat-label">No Class</span>
                     <span className="stat-val text-muted">{liveSubjectMetrics?.noClass || 0}</span>
                     <span className="stat-sub">Excluded from %</span>
@@ -2159,7 +2159,7 @@ export function AttendanceClient() {
 
                 {/* 2. TARGET ANALYSIS & HEADROOM BANNER */}
                 {liveSubjectMetrics && (
-                  <div className="target-analysis-banner glass-card">
+                  <div data-liquid-glass="regular" className="target-analysis-banner glass-card">
                     <div className="target-banner-top">
                       <div className="target-icon-wrap">
                         <Target size={22} className="text-accent" />
@@ -2232,7 +2232,7 @@ export function AttendanceClient() {
                 )}
 
                 {/* 3. MONTHLY ATTENDANCE BREAKDOWN */}
-                <div className="monthly-stats-section glass-card">
+                <div data-liquid-glass="regular" className="monthly-stats-section glass-card">
                   <div className="section-title-row">
                     <h3 className="section-title">Monthly Attendance Performance</h3>
                     <span className="section-subtitle">Tap a month for period breakdown</span>
@@ -2243,7 +2243,7 @@ export function AttendanceClient() {
                   ) : (
                     <div className="monthly-cards-grid">
                       {liveMonthlySummaries.map((m) => (
-                        <button
+                        <button data-liquid-glass="regular"
                           key={m.yearMonth}
                           type="button"
                           onClick={() => {
@@ -2285,7 +2285,7 @@ export function AttendanceClient() {
                 </div>
 
                 {/* 4. SUBJECT-WISE COMPARISON */}
-                <div className="subjects-comparison-section glass-card">
+                <div data-liquid-glass="regular" className="subjects-comparison-section glass-card">
                   <div className="section-title-row">
                     <h3 className="section-title">Subject-Wise Attendance Comparison</h3>
                     <span className="section-subtitle">Click any subject to open in calendar</span>
@@ -2332,7 +2332,7 @@ export function AttendanceClient() {
                                 </strong>
                               </td>
                               <td>
-                                <span
+                                <span data-liquid-glass="thin"
                                   className="status-badge"
                                   style={{
                                     color: colors.text,
@@ -2358,7 +2358,7 @@ export function AttendanceClient() {
             {/* ======================================================== */}
             {activeTab === 'tasks' && (
               <section className="tasks-tab-section" aria-label="Attendance Action Tasks">
-                <div className="tasks-header-card glass-card">
+                <div data-liquid-glass="regular" className="tasks-header-card glass-card">
                   <div className="tasks-header-left">
                     <CheckSquare size={22} className="text-accent" />
                     <div>
@@ -2386,12 +2386,12 @@ export function AttendanceClient() {
                   {attendanceTasks.map((task) => {
                     const isDone = !!completedTaskIds[task.id] || task.isAutoDone
                     return (
-                      <div
+                      <div data-liquid-glass="regular"
                         key={task.id}
                         className={`task-item-card glass-card ${isDone ? 'is-completed' : ''}`}
                         onClick={() => toggleTask(task.id)}
                       >
-                        <button
+                        <button data-liquid-glass="thin"
                           type="button"
                           className={`task-checkbox ${isDone ? 'checked' : ''}`}
                           aria-label={`Toggle task: ${task.title}`}
@@ -2406,7 +2406,7 @@ export function AttendanceClient() {
                         <div className="task-content">
                           <div className="task-top-row">
                             <h4 className="task-name">{task.title}</h4>
-                            <span className={`task-badge badge-${task.badgeType}`}>
+                            <span data-liquid-glass="thin" className={`task-badge badge-${task.badgeType}`}>
                               {task.badge}
                             </span>
                           </div>
@@ -2426,10 +2426,10 @@ export function AttendanceClient() {
       {/* UNDO TOAST NOTIFICATION (5 SECONDS) */}
       {/* ======================================================== */}
       {undoAction && undoToastMessage && (
-        <aside className="undo-toast-wrap" aria-live="polite">
-          <div className="undo-toast glass-card">
+        <aside data-liquid-glass="regular" className="undo-toast-wrap" aria-live="polite">
+          <div data-liquid-glass="regular" className="undo-toast glass-card">
             <span className="undo-message-text">{undoToastMessage}</span>
-            <button type="button" onClick={triggerUndo} className="undo-action-btn">
+            <button data-liquid-glass="thin" type="button" onClick={triggerUndo} className="undo-action-btn">
               <Undo2 size={14} />
               <span>Undo</span>
             </button>
@@ -2439,8 +2439,8 @@ export function AttendanceClient() {
 
       {/* GENERAL TOAST MESSAGE */}
       {toastMessage && (
-        <aside className="general-toast-wrap" aria-live="polite">
-          <div className={`general-toast glass-card toast-${toastMessage.type}`}>
+        <aside data-liquid-glass="regular" className="general-toast-wrap" aria-live="polite">
+          <div data-liquid-glass="regular" className={`general-toast glass-card toast-${toastMessage.type}`}>
             <span>{toastMessage.text}</span>
           </div>
         </aside>
@@ -2451,7 +2451,7 @@ export function AttendanceClient() {
       {/* ======================================================== */}
       {isDayDetailOpen && (
         <div className="modal-backdrop" onClick={() => setIsDayDetailOpen(false)}>
-          <div
+          <div data-liquid-glass="thick"
             className="bottom-sheet glass-card"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
@@ -2464,7 +2464,7 @@ export function AttendanceClient() {
                 <h3 className="modal-title">{formatDateDisplay(selectedDate)}</h3>
                 <p className="modal-subtitle">{activeSubject?.subjectName} attendance</p>
               </div>
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => setIsDayDetailOpen(false)}
                 className="icon-btn close-btn"
@@ -2476,7 +2476,7 @@ export function AttendanceClient() {
 
             <div className="day-sheet-actions">
               <div className="sheet-quick-buttons">
-                <button
+                <button data-liquid-glass="thin"
                   type="button"
                   onClick={() => {
                     setIsDayDetailOpen(false)
@@ -2488,7 +2488,7 @@ export function AttendanceClient() {
                   <span>Mark Present</span>
                 </button>
 
-                <button
+                <button data-liquid-glass="thin"
                   type="button"
                   onClick={() => {
                     setIsDayDetailOpen(false)
@@ -2500,7 +2500,7 @@ export function AttendanceClient() {
                   <span>Mark Absent</span>
                 </button>
 
-                <button
+                <button data-liquid-glass="thin"
                   type="button"
                   onClick={() => {
                     setIsDayDetailOpen(false)
@@ -2516,7 +2516,7 @@ export function AttendanceClient() {
               <div className="sheet-periods-list">
                 <div className="sheet-section-title-row">
                   <h4 className="sheet-section-title">Periods on this date</h4>
-                  <button
+                  <button data-liquid-glass="thin"
                     type="button"
                     onClick={() => {
                       setIsDayDetailOpen(false)
@@ -2534,7 +2534,7 @@ export function AttendanceClient() {
                   selectedDateRecords.map((r) => (
                     <div key={r.id} className="sheet-period-item">
                       <div className="sheet-period-left">
-                        <span className="sheet-p-badge">Period {r.class_number}</span>
+                        <span data-liquid-glass="thin" className="sheet-p-badge">Period {r.class_number}</span>
                         <span className={`status-pill status-${r.status}`}>
                           {r.status === 'present' ? '✓ Present' : r.status === 'absent' ? '✕ Absent' : '— No Class'}
                         </span>
@@ -2542,7 +2542,7 @@ export function AttendanceClient() {
                       </div>
 
                       <div className="sheet-period-right">
-                        <button
+                        <button data-liquid-glass="thin"
                           type="button"
                           onClick={() => {
                             setIsDayDetailOpen(false)
@@ -2553,7 +2553,7 @@ export function AttendanceClient() {
                         >
                           <Edit3 size={14} />
                         </button>
-                        <button
+                        <button data-liquid-glass="thin"
                           type="button"
                           onClick={() => {
                             setIsDayDetailOpen(false)
@@ -2579,7 +2579,7 @@ export function AttendanceClient() {
       {/* ======================================================== */}
       {isAddPeriodOpen && (
         <div className="modal-backdrop" onClick={() => setIsAddPeriodOpen(false)}>
-          <div
+          <div data-liquid-glass="thick"
             className="modal-dialog glass-card"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
@@ -2593,7 +2593,7 @@ export function AttendanceClient() {
                   {activeSubject?.subjectName} • {formatDateDisplay(formDate)}
                 </p>
               </div>
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => setIsAddPeriodOpen(false)}
                 className="icon-btn close-btn"
@@ -2613,7 +2613,7 @@ export function AttendanceClient() {
 
               <div className="form-group">
                 <label htmlFor="add-period-num">Period Number (1–10)</label>
-                <input
+                <input data-liquid-glass="thin"
                   id="add-period-num"
                   type="number"
                   min="1"
@@ -2628,7 +2628,7 @@ export function AttendanceClient() {
               <div className="form-group">
                 <label>Attendance Status</label>
                 <div className="status-radio-group">
-                  <button
+                  <button data-liquid-glass="thin"
                     type="button"
                     onClick={() => setFormStatus('present')}
                     className={`radio-tile present ${formStatus === 'present' ? 'active' : ''}`}
@@ -2637,7 +2637,7 @@ export function AttendanceClient() {
                     <span>Present</span>
                   </button>
 
-                  <button
+                  <button data-liquid-glass="thin"
                     type="button"
                     onClick={() => setFormStatus('absent')}
                     className={`radio-tile absent ${formStatus === 'absent' ? 'active' : ''}`}
@@ -2646,7 +2646,7 @@ export function AttendanceClient() {
                     <span>Absent</span>
                   </button>
 
-                  <button
+                  <button data-liquid-glass="thin"
                     type="button"
                     onClick={() => setFormStatus('no_class')}
                     className={`radio-tile no-class ${formStatus === 'no_class' ? 'active' : ''}`}
@@ -2659,7 +2659,7 @@ export function AttendanceClient() {
 
               <div className="form-group">
                 <label htmlFor="add-period-notes">Notes (Optional)</label>
-                <input
+                <input data-liquid-glass="thin"
                   id="add-period-notes"
                   type="text"
                   maxLength={200}
@@ -2671,7 +2671,7 @@ export function AttendanceClient() {
               </div>
 
               <div className="modal-buttons-row">
-                <button
+                <button data-liquid-glass="thin"
                   type="button"
                   onClick={() => setIsAddPeriodOpen(false)}
                   className="btn-secondary"
@@ -2679,7 +2679,7 @@ export function AttendanceClient() {
                 >
                   Cancel
                 </button>
-                <button type="submit" className="btn-primary" disabled={formSubmitting}>
+                <button data-liquid-glass="thin" type="submit" className="btn-primary" disabled={formSubmitting}>
                   {formSubmitting ? 'Saving...' : 'Add Period'}
                 </button>
               </div>
@@ -2693,7 +2693,7 @@ export function AttendanceClient() {
       {/* ======================================================== */}
       {isEditPeriodOpen && editingRecord && (
         <div className="modal-backdrop" onClick={() => setIsEditPeriodOpen(false)}>
-          <div
+          <div data-liquid-glass="thick"
             className="modal-dialog glass-card"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
@@ -2705,7 +2705,7 @@ export function AttendanceClient() {
                 <h3 className="modal-title">Edit Period {editingRecord.class_number}</h3>
                 <p className="modal-subtitle">{formatDateDisplay(editingRecord.date)}</p>
               </div>
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => setIsEditPeriodOpen(false)}
                 className="icon-btn close-btn"
@@ -2725,7 +2725,7 @@ export function AttendanceClient() {
 
               <div className="form-group">
                 <label htmlFor="edit-period-num">Period Number</label>
-                <input
+                <input data-liquid-glass="thin"
                   id="edit-period-num"
                   type="number"
                   min="1"
@@ -2740,7 +2740,7 @@ export function AttendanceClient() {
               <div className="form-group">
                 <label>Attendance Status</label>
                 <div className="status-radio-group">
-                  <button
+                  <button data-liquid-glass="thin"
                     type="button"
                     onClick={() => setFormStatus('present')}
                     className={`radio-tile present ${formStatus === 'present' ? 'active' : ''}`}
@@ -2749,7 +2749,7 @@ export function AttendanceClient() {
                     <span>Present</span>
                   </button>
 
-                  <button
+                  <button data-liquid-glass="thin"
                     type="button"
                     onClick={() => setFormStatus('absent')}
                     className={`radio-tile absent ${formStatus === 'absent' ? 'active' : ''}`}
@@ -2758,7 +2758,7 @@ export function AttendanceClient() {
                     <span>Absent</span>
                   </button>
 
-                  <button
+                  <button data-liquid-glass="thin"
                     type="button"
                     onClick={() => setFormStatus('no_class')}
                     className={`radio-tile no-class ${formStatus === 'no_class' ? 'active' : ''}`}
@@ -2771,7 +2771,7 @@ export function AttendanceClient() {
 
               <div className="form-group">
                 <label htmlFor="edit-period-notes">Notes</label>
-                <input
+                <input data-liquid-glass="thin"
                   id="edit-period-notes"
                   type="text"
                   maxLength={200}
@@ -2783,7 +2783,7 @@ export function AttendanceClient() {
               </div>
 
               <div className="modal-buttons-row">
-                <button
+                <button data-liquid-glass="thin"
                   type="button"
                   onClick={() => setIsEditPeriodOpen(false)}
                   className="btn-secondary"
@@ -2791,7 +2791,7 @@ export function AttendanceClient() {
                 >
                   Cancel
                 </button>
-                <button type="submit" className="btn-primary" disabled={formSubmitting}>
+                <button data-liquid-glass="thin" type="submit" className="btn-primary" disabled={formSubmitting}>
                   {formSubmitting ? 'Saving...' : 'Save Changes'}
                 </button>
               </div>
@@ -2805,7 +2805,7 @@ export function AttendanceClient() {
       {/* ======================================================== */}
       {isDeleteConfirmOpen && deletingRecord && (
         <div className="modal-backdrop" onClick={() => setIsDeleteConfirmOpen(false)}>
-          <div
+          <div data-liquid-glass="thick"
             className="modal-dialog glass-card"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
@@ -2820,7 +2820,7 @@ export function AttendanceClient() {
                   {formatDateDisplay(deletingRecord.date)}?
                 </p>
               </div>
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => setIsDeleteConfirmOpen(false)}
                 className="icon-btn close-btn"
@@ -2838,14 +2838,14 @@ export function AttendanceClient() {
             </div>
 
             <div className="modal-buttons-row">
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => setIsDeleteConfirmOpen(false)}
                 className="btn-secondary"
               >
                 Cancel
               </button>
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={handleDeletePeriodConfirm}
                 className="btn-danger"
@@ -2862,7 +2862,7 @@ export function AttendanceClient() {
       {/* ======================================================== */}
       {isSubjectSwitcherOpen && (
         <div className="modal-backdrop" onClick={() => setIsSubjectSwitcherOpen(false)}>
-          <div
+          <div data-liquid-glass="thick"
             className="modal-dialog glass-card"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
@@ -2874,7 +2874,7 @@ export function AttendanceClient() {
                 <h3 className="modal-title">Switch Subject Folder</h3>
                 <p className="modal-subtitle">Choose an assigned subject workspace</p>
               </div>
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => setIsSubjectSwitcherOpen(false)}
                 className="icon-btn close-btn"
@@ -2889,7 +2889,7 @@ export function AttendanceClient() {
                 const isSelected = sub.subjectId === activeSubject?.subjectId
                 const colors = getStatusColor(sub.status)
                 return (
-                  <button
+                  <button data-liquid-glass="regular"
                     key={sub.subjectId}
                     type="button"
                     onClick={() => {
@@ -2927,7 +2927,7 @@ export function AttendanceClient() {
             </div>
 
             <div className="modal-footer-action">
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => {
                   handleBackToFolders()
@@ -2948,7 +2948,7 @@ export function AttendanceClient() {
       {/* ======================================================== */}
       {isTargetModalOpen && (
         <div className="modal-backdrop" onClick={() => setIsTargetModalOpen(false)}>
-          <div
+          <div data-liquid-glass="thick"
             className="modal-dialog glass-card"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
@@ -2960,7 +2960,7 @@ export function AttendanceClient() {
                 <h3 className="modal-title">Attendance Target Goal</h3>
                 <p className="modal-subtitle">Configure minimum target percentage (e.g. 75%)</p>
               </div>
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => setIsTargetModalOpen(false)}
                 className="icon-btn close-btn"
@@ -2991,7 +2991,7 @@ export function AttendanceClient() {
               </div>
 
               <div className="modal-buttons-row">
-                <button
+                <button data-liquid-glass="thin"
                   type="button"
                   onClick={() => setIsTargetModalOpen(false)}
                   className="btn-secondary"
@@ -2999,7 +2999,7 @@ export function AttendanceClient() {
                 >
                   Cancel
                 </button>
-                <button type="submit" className="btn-primary" disabled={targetSubmitting}>
+                <button data-liquid-glass="thin" type="submit" className="btn-primary" disabled={targetSubmitting}>
                   {targetSubmitting ? 'Saving...' : 'Save Target'}
                 </button>
               </div>
@@ -3013,7 +3013,7 @@ export function AttendanceClient() {
       {/* ======================================================== */}
       {isGestureGuideOpen && (
         <div className="modal-backdrop" onClick={() => setIsGestureGuideOpen(false)}>
-          <div
+          <div data-liquid-glass="thick"
             className="modal-dialog glass-card"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
@@ -3025,7 +3025,7 @@ export function AttendanceClient() {
                 <h3 className="modal-title">Interaction & Gesture Guide</h3>
                 <p className="modal-subtitle">Fast attendance workflows for mobile & desktop</p>
               </div>
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => setIsGestureGuideOpen(false)}
                 className="icon-btn close-btn"
@@ -3037,35 +3037,35 @@ export function AttendanceClient() {
 
             <div className="guide-content-list">
               <div className="guide-item">
-                <div className="guide-badge green">Single Tap / Click</div>
+                <div data-liquid-glass="thin" className="guide-badge green">Single Tap / Click</div>
                 <div className="guide-desc">
                   <strong>Mark Present (P)</strong>: Marks Period 1 as Present, or toggles existing single period.
                 </div>
               </div>
 
               <div className="guide-item">
-                <div className="guide-badge red">Double Tap / Double Click</div>
+                <div data-liquid-glass="thin" className="guide-badge red">Double Tap / Double Click</div>
                 <div className="guide-desc">
                   <strong>Mark Absent (A)</strong>: Marks Period 1 as Absent with fine-tuned disambiguation.
                 </div>
               </div>
 
               <div className="guide-item">
-                <div className="guide-badge gray">Long Press / Right-Click</div>
+                <div data-liquid-glass="thin" className="guide-badge gray">Long Press / Right-Click</div>
                 <div className="guide-desc">
                   <strong>Open Day Options Sheet</strong>: Manage multiple periods, add notes, or mark No Class.
                 </div>
               </div>
 
               <div className="guide-item">
-                <div className="guide-badge blue">Multiple Periods</div>
+                <div data-liquid-glass="thin" className="guide-badge blue">Multiple Periods</div>
                 <div className="guide-desc">
                   Dates with multiple class periods show a multi-period dot indicator. Tapping opens the Day Detail Panel.
                 </div>
               </div>
 
               <div className="guide-item">
-                <div className="guide-badge amber">Scroll Safety</div>
+                <div data-liquid-glass="thin" className="guide-badge amber">Scroll Safety</div>
                 <div className="guide-desc">
                   Swiping or dragging across the calendar cancels taps automatically so scrolling never marks attendance accidentally.
                 </div>
@@ -3073,7 +3073,7 @@ export function AttendanceClient() {
             </div>
 
             <div className="modal-buttons-row">
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => setIsGestureGuideOpen(false)}
                 className="btn-primary"
@@ -3091,7 +3091,7 @@ export function AttendanceClient() {
       {/* ======================================================== */}
       {isOptionsMenuOpen && (
         <div className="modal-backdrop" onClick={() => setIsOptionsMenuOpen(false)}>
-          <div
+          <div data-liquid-glass="thick"
             className="bottom-sheet glass-card"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
@@ -3101,7 +3101,7 @@ export function AttendanceClient() {
             <div className="bottom-sheet-handle" />
             <div className="modal-header">
               <h3 className="modal-title">Attendance Options</h3>
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => setIsOptionsMenuOpen(false)}
                 className="icon-btn close-btn"
@@ -3112,7 +3112,7 @@ export function AttendanceClient() {
             </div>
 
             <div className="options-menu-list">
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => {
                   setIsOptionsMenuOpen(false)
@@ -3124,7 +3124,7 @@ export function AttendanceClient() {
                 <span>Switch Subject</span>
               </button>
 
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => {
                   setIsOptionsMenuOpen(false)
@@ -3136,7 +3136,7 @@ export function AttendanceClient() {
                 <span>Change Target Attendance ({summaryData?.target || 75}%)</span>
               </button>
 
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => {
                   setIsOptionsMenuOpen(false)
@@ -3148,7 +3148,7 @@ export function AttendanceClient() {
                 <span>Add Period for {formatShortDate(selectedDate)}</span>
               </button>
 
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => {
                   setIsOptionsMenuOpen(false)
@@ -3160,7 +3160,7 @@ export function AttendanceClient() {
                 <span>Export Attendance (CSV)</span>
               </button>
 
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => {
                   setIsOptionsMenuOpen(false)
@@ -3172,7 +3172,7 @@ export function AttendanceClient() {
                 <span>Gestures & Shortcuts Guide</span>
               </button>
 
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => {
                   setIsOptionsMenuOpen(false)
@@ -3193,7 +3193,7 @@ export function AttendanceClient() {
       {/* ======================================================== */}
       {selectedMonthModal && (
         <div className="modal-backdrop" onClick={() => setSelectedMonthModal(null)}>
-          <div
+          <div data-liquid-glass="thick"
             className="modal-dialog glass-card"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
@@ -3207,7 +3207,7 @@ export function AttendanceClient() {
                   {selectedMonthModal.formattedPercentage} Attendance
                 </p>
               </div>
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => setSelectedMonthModal(null)}
                 className="icon-btn close-btn"
@@ -3237,7 +3237,7 @@ export function AttendanceClient() {
             </div>
 
             <div className="modal-buttons-row">
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => setSelectedMonthModal(null)}
                 className="btn-primary"

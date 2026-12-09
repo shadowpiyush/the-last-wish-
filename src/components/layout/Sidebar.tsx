@@ -28,6 +28,7 @@ const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/attendance', label: 'Attendance Tracker', icon: ClipboardCheck },
   { href: '/syllabus', label: 'Syllabus', icon: BookOpen },
+  { href: '/syllabus/tracker', label: 'Syllabus Progress Tracker', icon: ClipboardCheck },
   { href: '/curriculum', label: 'Curriculum Roadmap', icon: GraduationCap },
   { href: '/notes', label: 'Study Notes', icon: FileText },
   { href: '/pyq', label: 'Previous Year Papers', icon: FileCheck },
@@ -59,7 +60,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
         />
       )}
 
-      <aside className={`app-sidebar ${isOpen ? 'open' : ''}`}>
+      <aside data-liquid-glass="thick" className={`app-sidebar ${isOpen ? 'open' : ''}`}>
         <div
           className="sidebar-header"
           style={{ justifyContent: 'space-between', padding: '1.25rem 1.25rem' }}
@@ -109,7 +110,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
               </div>
             </div>
           </div>
-          <button
+          <button data-liquid-glass="thin"
             onClick={onClose}
             className="btn btn-ghost btn-icon"
             style={{ display: 'none' }}
@@ -125,7 +126,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
             const Icon = item.icon
             const isActive = pathname === item.href
             return (
-              <Link
+              <Link data-liquid-glass="thin"
                 key={item.href}
                 href={item.href}
                 onClick={handleNavClick}
@@ -141,7 +142,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
           <div className="nav-section-title" style={{ marginTop: '0.75rem' }}>
             Personal & Safety
           </div>
-          <Link
+          <Link data-liquid-glass="thin"
             href="/profile"
             onClick={handleNavClick}
             className={`nav-item ${pathname === '/profile' ? 'active' : ''}`}
@@ -150,7 +151,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
             <span>Profile & Security</span>
           </Link>
 
-          <Link
+          <Link data-liquid-glass="thin"
             href="/compliance"
             onClick={handleNavClick}
             className={`nav-item ${pathname === '/compliance' ? 'active' : ''}`}
@@ -171,7 +172,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
               >
                 Administration
               </div>
-              <Link
+              <Link data-liquid-glass="thin"
                 href="/admin"
                 onClick={handleNavClick}
                 className={`nav-item ${pathname.startsWith('/admin') ? 'active' : ''}`}
@@ -190,7 +191,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
         </div>
 
         <div className="sidebar-footer">
-          <div style={{
+          <div data-liquid-glass="regular" style={{
             padding: '0.875rem',
             borderRadius: 'var(--radius-md)',
             background: 'var(--bg-card)',

@@ -414,7 +414,7 @@ export function FastPdfViewer({
       }}
       onContextMenu={(e) => e.preventDefault()}
     >
-      <div
+      <div data-liquid-glass="thick"
         className="glass-card"
         style={{
           width: '100%',
@@ -426,12 +426,12 @@ export function FastPdfViewer({
           overflow: 'hidden',
           boxShadow: '0 25px 65px rgba(0, 0, 0, 0.4)',
           border: '1px solid rgba(255, 255, 255, 0.85)',
-          background: '#ffffff',
+          background: 'var(--lg-solid)',
           position: 'relative',
         }}
       >
         {/* ──────────────── 1. CONTROL HEADER TOOLBAR ──────────────── */}
-        <div
+        <div data-liquid-glass="thick"
           style={{
             padding: '0.65rem 1.15rem',
             borderBottom: '1px solid var(--border-light)',
@@ -440,7 +440,7 @@ export function FastPdfViewer({
             justifyContent: 'space-between',
             flexWrap: 'wrap',
             gap: '0.5rem',
-            backgroundColor: 'rgba(244, 244, 255, 0.95)',
+            backgroundColor: 'var(--lg-solid)',
             backdropFilter: 'blur(10px)',
             userSelect: 'none',
           }}
@@ -491,11 +491,11 @@ export function FastPdfViewer({
                   <span>{formatFileSize(fileSize)}</span>
                 ) : null}
                 <span>·</span>
-                <span style={{ color: '#10b981', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 2 }}>
+                <span style={{ color: 'var(--lg-green)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 2 }}>
                   <Lock size={10} /> Online Only
                 </span>
                 <span>·</span>
-                <span className="badge badge-purple" style={{ fontSize: '0.625rem', padding: '0.15rem 0.4rem' }}>
+                <span data-liquid-glass="thin" className="badge badge-purple" style={{ fontSize: '0.625rem', padding: '0.15rem 0.4rem' }}>
                   ⚡ Range Streamed
                 </span>
               </div>
@@ -510,13 +510,13 @@ export function FastPdfViewer({
                 display: 'flex',
                 alignItems: 'center',
                 gap: 4,
-                background: 'rgba(255, 255, 255, 0.85)',
+                background: 'var(--bg-secondary)',
                 padding: '0.2rem 0.4rem',
                 borderRadius: 'var(--radius-md)',
                 border: '1px solid var(--border-light)',
               }}
             >
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={handlePrevPage}
                 disabled={currentPage <= 1 || docLoading}
@@ -540,7 +540,7 @@ export function FastPdfViewer({
                     fontWeight: 700,
                     borderRadius: 'var(--radius-sm)',
                     border: '1px solid var(--border-medium)',
-                    background: '#fff',
+                    background: 'var(--bg-input)',
                     padding: 0,
                   }}
                 />
@@ -549,7 +549,7 @@ export function FastPdfViewer({
                 </span>
               </form>
 
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={handleNextPage}
                 disabled={currentPage >= totalPages || docLoading}
@@ -567,13 +567,13 @@ export function FastPdfViewer({
                 display: 'flex',
                 alignItems: 'center',
                 gap: 4,
-                background: 'rgba(255, 255, 255, 0.85)',
+                background: 'var(--bg-secondary)',
                 padding: '0.2rem 0.4rem',
                 borderRadius: 'var(--radius-md)',
                 border: '1px solid var(--border-light)',
               }}
             >
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={handleZoomOut}
                 className="btn btn-secondary"
@@ -583,7 +583,7 @@ export function FastPdfViewer({
                 <ZoomOut size={14} />
               </button>
 
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={handleToggleFitWidth}
                 className={`btn ${fitMode === 'width' ? 'btn-primary' : 'btn-secondary'}`}
@@ -593,7 +593,7 @@ export function FastPdfViewer({
                 Fit Width
               </button>
 
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={handleZoomIn}
                 className="btn btn-secondary"
@@ -607,7 +607,7 @@ export function FastPdfViewer({
 
           {/* Right Actions: Search, Fullscreen, Close */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <button
+            <button data-liquid-glass="thin"
               type="button"
               onClick={() => setSearchOpen((prev) => !prev)}
               className={`btn ${searchOpen ? 'btn-primary' : 'btn-secondary'}`}
@@ -617,7 +617,7 @@ export function FastPdfViewer({
               <Search size={14} />
             </button>
 
-            <button
+            <button data-liquid-glass="thin"
               type="button"
               onClick={() => setIsFullscreen((prev) => !prev)}
               className="btn btn-secondary"
@@ -627,7 +627,7 @@ export function FastPdfViewer({
               {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
             </button>
 
-            <button
+            <button data-liquid-glass="thin"
               type="button"
               onClick={onClose}
               style={{
@@ -653,7 +653,7 @@ export function FastPdfViewer({
           <div
             style={{
               padding: '0.5rem 1.15rem',
-              background: '#f8fafc',
+              background: 'var(--lg-solid)',
               borderBottom: '1px solid var(--border-light)',
               display: 'flex',
               alignItems: 'center',
@@ -664,7 +664,7 @@ export function FastPdfViewer({
           >
             <form onSubmit={handleSearchSubmit} style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 1 }}>
               <Search size={15} color="var(--color-accent)" />
-              <input
+              <input data-liquid-glass="thin"
                 type="text"
                 className="form-input"
                 style={{ height: 32, fontSize: '0.8125rem', maxWidth: 320 }}
@@ -673,7 +673,7 @@ export function FastPdfViewer({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 autoFocus
               />
-              <button
+              <button data-liquid-glass="thin"
                 type="submit"
                 disabled={isSearchingText}
                 className="btn btn-primary"
@@ -687,7 +687,7 @@ export function FastPdfViewer({
                   <span>
                     Match {currentMatchIdx + 1} of {searchMatches.length} (Page {searchMatches[currentMatchIdx]})
                   </span>
-                  <button
+                  <button data-liquid-glass="thin"
                     type="button"
                     onClick={handlePrevMatch}
                     className="btn btn-secondary"
@@ -695,7 +695,7 @@ export function FastPdfViewer({
                   >
                     ↑ Prev
                   </button>
-                  <button
+                  <button data-liquid-glass="thin"
                     type="button"
                     onClick={handleNextMatch}
                     className="btn btn-secondary"
@@ -711,7 +711,7 @@ export function FastPdfViewer({
               )}
             </form>
 
-            <button
+            <button data-liquid-glass="thin"
               type="button"
               onClick={() => setSearchOpen(false)}
               style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: 'var(--text-tertiary)' }}
@@ -728,7 +728,7 @@ export function FastPdfViewer({
             flex: 1,
             overflowY: 'auto',
             overflowX: 'auto',
-            backgroundColor: '#e2e8f0',
+            backgroundColor: 'var(--bg-primary)',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -744,7 +744,7 @@ export function FastPdfViewer({
                 width: 600,
                 maxWidth: '90%',
                 height: 780,
-                background: '#ffffff',
+                background: 'var(--lg-solid)',
                 borderRadius: 'var(--radius-md)',
                 boxShadow: '0 8px 30px rgba(0,0,0,0.12)',
                 display: 'flex',
@@ -755,7 +755,7 @@ export function FastPdfViewer({
                 padding: '2rem',
               }}
             >
-              <div
+              <div data-liquid-glass="thin"
                 style={{
                   width: 56,
                   height: 56,
@@ -782,7 +782,7 @@ export function FastPdfViewer({
 
           {/* Error Notification with Resilient Retry and Classification */}
           {errorMsg && !useNativeFallback && (
-            <div
+            <div data-liquid-glass="regular"
               className="glass-card"
               style={{
                 maxWidth: 480,
@@ -790,7 +790,7 @@ export function FastPdfViewer({
                 textAlign: 'center',
                 borderRadius: 'var(--radius-lg)',
                 border: '1px solid rgba(239, 68, 68, 0.35)',
-                background: '#ffffff',
+                background: 'var(--lg-solid)',
                 boxShadow: '0 20px 45px rgba(0, 0, 0, 0.12)',
               }}
             >
@@ -818,7 +818,7 @@ export function FastPdfViewer({
                 {errorDetails?.hint || 'Click below to reconnect the streaming session.'}
               </p>
               <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
-                <button
+                <button data-liquid-glass="thin"
                   type="button"
                   onClick={handleRetry}
                   disabled={isRetrying}
@@ -835,7 +835,7 @@ export function FastPdfViewer({
                     </>
                   )}
                 </button>
-                <button
+                <button data-liquid-glass="thin"
                   type="button"
                   onClick={() => setUseNativeFallback(true)}
                   className="btn btn-secondary"
@@ -843,7 +843,7 @@ export function FastPdfViewer({
                 >
                   Switch to Native Reader
                 </button>
-                <button
+                <button data-liquid-glass="thin"
                   type="button"
                   onClick={onClose}
                   className="btn btn-neutral"
@@ -861,7 +861,7 @@ export function FastPdfViewer({
               style={{
                 width: '100%',
                 height: 'calc(100vh - 160px)',
-                background: '#ffffff',
+                background: 'var(--lg-solid)',
                 borderRadius: 'var(--radius-md)',
                 overflow: 'hidden',
                 boxShadow: '0 12px 35px rgba(0, 0, 0, 0.18)',
@@ -878,7 +878,7 @@ export function FastPdfViewer({
                   <p style={{ color: 'var(--text-secondary)', marginBottom: 12 }}>
                     Inline PDF preview is not supported by your browser.
                   </p>
-                  <button
+                  <button data-liquid-glass="thin"
                     type="button"
                     onClick={() => setUseNativeFallback(false)}
                     className="btn btn-secondary"
@@ -937,7 +937,7 @@ export function FastPdfViewer({
         <div
           style={{
             padding: '0.45rem 1.15rem',
-            background: '#ffffff',
+            background: 'var(--lg-solid)',
             borderTop: '1px solid var(--border-light)',
             display: 'flex',
             alignItems: 'center',
@@ -952,7 +952,7 @@ export function FastPdfViewer({
             <span>·</span>
             <span>Scale: {Math.round(scale * 100)}%</span>
             <span>·</span>
-            <span style={{ color: '#10b981', fontWeight: 600 }}>Zero Full-Download Required</span>
+            <span style={{ color: 'var(--lg-green)', fontWeight: 600 }}>Zero Full-Download Required</span>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>

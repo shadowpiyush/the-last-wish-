@@ -1,0 +1,402 @@
+{
+  "version": 1,
+  "courses": [
+    {
+      "code": "SM",
+      "name": "Statistical Methods",
+      "units": [
+        {
+          "id": "SM-1",
+          "title": "UNIT-I: Sampling Distributions",
+          "topics": [
+            {
+              "id": "SM-1-1",
+              "title": "Exact Sampling Distributions Chi-square/Student's-t/F",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "SM-1-2",
+              "title": "Correlation & Absolute Distributions",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "SM-1-3",
+              "title": "Moments/Skewness/Kurtosis",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "SM-1-4",
+              "title": "Statistical Inference Overview",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "SM-1-5",
+              "title": "Sampling Distributions of Sample Mean/Proportion/Differences",
+              "sourceType": "self-study",
+              "completed": false
+            },
+            {
+              "id": "SM-1-6",
+              "title": "Frequency Distribution/Mean/Variance/Moments for Grouped Data",
+              "sourceType": "self-study",
+              "completed": false
+            },
+            {
+              "id": "SM-1-7",
+              "title": "Sampling Theory for Regression & Sample-Covariance Matrix",
+              "sourceType": "self-study",
+              "completed": false
+            }
+          ]
+        },
+        {
+          "id": "SM-2",
+          "title": "UNIT-II: Parameter Estimation",
+          "topics": [
+            {
+              "id": "SM-2-1",
+              "title": "Fitting of Theoretical Distributions Binomial & Poisson",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "SM-2-2",
+              "title": "Estimators & Properties Unbiasedness/Consistency/Efficiency/Sufficiency",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "SM-2-3",
+              "title": "Point Estimation & MLE",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "SM-2-4",
+              "title": "Interval Estimation Confidence Intervals",
+              "sourceType": "self-study",
+              "completed": false
+            }
+          ]
+        },
+        {
+          "id": "SM-3",
+          "title": "UNIT-III: Hypothesis Tests and Significance",
+          "topics": [
+            {
+              "id": "SM-3-1",
+              "title": "Statistical Hypotheses Type I & II Errors",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "SM-3-2",
+              "title": "Large-Sample Tests",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "SM-3-3",
+              "title": "Small-Sample Tests t-test/F-test/Chi-square",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "SM-3-4",
+              "title": "Independence of Attributes & Goodness-of-Fit",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "SM-3-5",
+              "title": "Explicit Framing of One-Tailed vs Two-Tailed Tests",
+              "sourceType": "self-study",
+              "completed": false
+            }
+          ]
+        },
+        {
+          "id": "SM-4",
+          "title": "UNIT-IV: Non-Parametric Tests",
+          "topics": [
+            {
+              "id": "SM-4-1",
+              "title": "Sign Test",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "SM-4-2",
+              "title": "Wilcoxon Signed-Rank Test",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "SM-4-3",
+              "title": "Mann-Whitney U Test",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "SM-4-4",
+              "title": "Kruskal-Wallis Test",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "SM-4-5",
+              "title": "Run Test for Randomness",
+              "sourceType": "self-study",
+              "completed": false
+            },
+            {
+              "id": "SM-4-6",
+              "title": "Spearman Rank Correlation",
+              "sourceType": "self-study",
+              "completed": false
+            }
+          ]
+        },
+        {
+          "id": "SM-5",
+          "title": "UNIT-V: ANOVA & Design of Experiments",
+          "topics": [
+            {
+              "id": "SM-5-1",
+              "title": "One-Way ANOVA",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "SM-5-2",
+              "title": "Two-Way ANOVA",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "SM-5-3",
+              "title": "Completely Randomized Design",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "SM-5-4",
+              "title": "Randomized Block Design",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "SM-5-5",
+              "title": "Latin Square Design",
+              "sourceType": "self-study",
+              "completed": false
+            },
+            {
+              "id": "SM-5-6",
+              "title": "Factorial Experiments",
+              "sourceType": "self-study",
+              "completed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PRP",
+      "name": "Probability & Random Processes",
+      "units": [
+        {
+          "id": "PRP-1",
+          "title": "UNIT-I: Basic Principles of Probability",
+          "topics": [
+            {
+              "id": "PRP-1-1",
+              "title": "Sample Spaces/Events/Axioms",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "PRP-1-2",
+              "title": "Conditional Probability/Independence/Bayes Rule",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "PRP-1-3",
+              "title": "Random Variables/PDF/PMF/CDF/MGF",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "PRP-1-4",
+              "title": "Probabilistic Modelling & Total Probability Theorem",
+              "sourceType": "self-study",
+              "completed": false
+            }
+          ]
+        },
+        {
+          "id": "PRP-2",
+          "title": "UNIT-II: Discrete Random Variables",
+          "topics": [
+            {
+              "id": "PRP-2-1",
+              "title": "Basic Concepts/PMF/Expectation/MGF/CF",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "PRP-2-2",
+              "title": "Common Discrete Distributions Binomial/Poisson",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "PRP-2-3",
+              "title": "Bivariate Discrete Random Variables & Marginal/Conditional Distributions",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "PRP-2-4",
+              "title": "Cumulative Mass Function CMF",
+              "sourceType": "self-study",
+              "completed": false
+            },
+            {
+              "id": "PRP-2-5",
+              "title": "Multiple Discrete Random Variables/Conditioning/Independence",
+              "sourceType": "self-study",
+              "completed": false
+            },
+            {
+              "id": "PRP-2-6",
+              "title": "Bivariate & Multivariate Binomial Process",
+              "sourceType": "self-study",
+              "completed": false
+            }
+          ]
+        },
+        {
+          "id": "PRP-3",
+          "title": "UNIT-III: Continuous Random Variables",
+          "topics": [
+            {
+              "id": "PRP-3-1",
+              "title": "Basic Concepts/PDF/Expectation/MGF",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "PRP-3-2",
+              "title": "Important Continuous Distributions Normal/Uniform/Exponential/Gamma/Beta/Cauchy/Laplace/Weibull/Log-Normal",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "PRP-3-3",
+              "title": "Bivariate Continuous Random Variables",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "PRP-3-4",
+              "title": "CDF & Functions/Transformations of Continuous RVs",
+              "sourceType": "self-study",
+              "completed": false
+            },
+            {
+              "id": "PRP-3-5",
+              "title": "Multiple Continuous RVs",
+              "sourceType": "self-study",
+              "completed": false
+            },
+            {
+              "id": "PRP-3-6",
+              "title": "Bivariate & Multivariate Gaussian Process",
+              "sourceType": "self-study",
+              "completed": false
+            }
+          ]
+        },
+        {
+          "id": "PRP-4",
+          "title": "UNIT-IV: Random Processes",
+          "topics": [
+            {
+              "id": "PRP-4-1",
+              "title": "Stochastic Processes & Classification",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "PRP-4-2",
+              "title": "Strict-Sense & Wide-Sense Stationary Processes",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "PRP-4-3",
+              "title": "Markov Process",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "PRP-4-4",
+              "title": "Autocorrelation/Cross-Correlation/Spectral Density",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "PRP-4-5",
+              "title": "Ergodicity",
+              "sourceType": "self-study",
+              "completed": false
+            },
+            {
+              "id": "PRP-4-6",
+              "title": "Bernoulli/Poisson Process & Merging/Splitting",
+              "sourceType": "self-study",
+              "completed": false
+            }
+          ]
+        },
+        {
+          "id": "PRP-5",
+          "title": "UNIT-V: Markov Chains",
+          "topics": [
+            {
+              "id": "PRP-5-1",
+              "title": "Discrete-Parameter Markov Chains & n-Step Transition Probabilities",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "PRP-5-2",
+              "title": "State Classification & Limiting Distributions",
+              "sourceType": "playlist",
+              "completed": false
+            },
+            {
+              "id": "PRP-5-3",
+              "title": "Continuous-Parameter Markov Chains & Chapman-Kolmogorov Equations",
+              "sourceType": "self-study",
+              "completed": false
+            },
+            {
+              "id": "PRP-5-4",
+              "title": "State Classification/Birth-Death Processes/Queueing Models",
+              "sourceType": "self-study",
+              "completed": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "todos": []
+}

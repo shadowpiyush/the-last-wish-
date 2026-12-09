@@ -200,7 +200,7 @@ export function LibraryClient({ initialBooks, programs = [], branches = [] }: Li
   return (
     <div>
       {/* Search & Academic Filters Bar */}
-      <div className="glass-card" style={{ padding: '1.25rem', marginBottom: '1.75rem' }}>
+      <div data-liquid-glass="regular" className="glass-card" style={{ padding: '1.25rem', marginBottom: '1.75rem' }}>
         {/* Top Search Input & Scope Buttons */}
         <div style={{
           display: 'grid',
@@ -211,7 +211,7 @@ export function LibraryClient({ initialBooks, programs = [], branches = [] }: Li
         }}>
           <div style={{ position: 'relative' }}>
             <Search size={16} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-tertiary)' }} />
-            <input
+            <input data-liquid-glass="thin"
               type="text"
               className="form-input"
               style={{ paddingLeft: 38 }}
@@ -222,9 +222,9 @@ export function LibraryClient({ initialBooks, programs = [], branches = [] }: Li
           </div>
 
           {/* Scope Filter Tabs */}
-          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+          <div data-lg-segments="" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
             <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-tertiary)', marginRight: 4 }}>Scope:</span>
-            <button
+            <button data-liquid-glass="thin"
               type="button"
               onClick={() => setScopeFilter('all')}
               className={`tab-item ${scopeFilter === 'all' ? 'tab-item-active' : ''}`}
@@ -232,7 +232,7 @@ export function LibraryClient({ initialBooks, programs = [], branches = [] }: Li
             >
               All Resources
             </button>
-            <button
+            <button data-liquid-glass="thin"
               type="button"
               onClick={() => setScopeFilter('course_only')}
               className={`tab-item ${scopeFilter === 'course_only' ? 'tab-item-active' : ''}`}
@@ -240,7 +240,7 @@ export function LibraryClient({ initialBooks, programs = [], branches = [] }: Li
             >
               <GraduationCap size={13} style={{ marginRight: 4 }} /> Course Mapped
             </button>
-            <button
+            <button data-liquid-glass="thin"
               type="button"
               onClick={() => setScopeFilter('general_only')}
               className={`tab-item ${scopeFilter === 'general_only' ? 'tab-item-active' : ''}`}
@@ -264,7 +264,7 @@ export function LibraryClient({ initialBooks, programs = [], branches = [] }: Li
             <label style={{ fontSize: '0.6875rem', fontWeight: 600, color: 'var(--text-tertiary)', display: 'block', marginBottom: 3 }}>
               Degree Program
             </label>
-            <select
+            <select data-liquid-glass="thin"
               className="form-select"
               value={selectedProgram}
               onChange={(e) => {
@@ -284,7 +284,7 @@ export function LibraryClient({ initialBooks, programs = [], branches = [] }: Li
             <label style={{ fontSize: '0.6875rem', fontWeight: 600, color: 'var(--text-tertiary)', display: 'block', marginBottom: 3 }}>
               Branch
             </label>
-            <select
+            <select data-liquid-glass="thin"
               className="form-select"
               value={selectedBranch}
               onChange={(e) => setSelectedBranch(e.target.value)}
@@ -301,7 +301,7 @@ export function LibraryClient({ initialBooks, programs = [], branches = [] }: Li
             <label style={{ fontSize: '0.6875rem', fontWeight: 600, color: 'var(--text-tertiary)', display: 'block', marginBottom: 3 }}>
               Semester
             </label>
-            <select
+            <select data-liquid-glass="thin"
               className="form-select"
               value={selectedSemester}
               onChange={(e) => setSelectedSemester(e.target.value)}
@@ -318,7 +318,7 @@ export function LibraryClient({ initialBooks, programs = [], branches = [] }: Li
             <label style={{ fontSize: '0.6875rem', fontWeight: 600, color: 'var(--text-tertiary)', display: 'block', marginBottom: 3 }}>
               Category
             </label>
-            <select
+            <select data-liquid-glass="thin"
               className="form-select"
               value={filterType}
               onChange={(e) => setFilterType(e.target.value)}
@@ -332,7 +332,7 @@ export function LibraryClient({ initialBooks, programs = [], branches = [] }: Li
 
           {(selectedProgram !== 'all' || selectedBranch !== 'all' || selectedSemester !== 'all' || filterType !== 'All' || scopeFilter !== 'all' || searchQuery) && (
             <div style={{ display: 'flex', alignItems: 'flex-end', height: '100%', paddingBottom: 2 }}>
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => {
                   setSelectedProgram('all')
@@ -376,7 +376,7 @@ export function LibraryClient({ initialBooks, programs = [], branches = [] }: Li
             )
 
             return (
-              <div
+              <div data-liquid-glass="regular"
                 key={book.id}
                 className="glass-card"
                 style={{
@@ -435,11 +435,11 @@ export function LibraryClient({ initialBooks, programs = [], branches = [] }: Li
                 {/* Book Details */}
                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4, flexWrap: 'wrap' }}>
-                    <span className="badge badge-indigo" style={{ fontSize: '0.625rem' }}>
+                    <span data-liquid-glass="thin" className="badge badge-indigo" style={{ fontSize: '0.625rem' }}>
                       {book.book_type || 'Textbook'}
                     </span>
                     {book.ebook_file_path && (
-                      <span className="badge badge-green" style={{ fontSize: '0.625rem', display: 'inline-flex', alignItems: 'center', gap: 3 }}>
+                      <span data-liquid-glass="thin" className="badge badge-green" style={{ fontSize: '0.625rem', display: 'inline-flex', alignItems: 'center', gap: 3 }}>
                         <CheckCircle2 size={10} /> Online eBook
                       </span>
                     )}
@@ -465,30 +465,30 @@ export function LibraryClient({ initialBooks, programs = [], branches = [] }: Li
                   {/* Academic Mapping Badges OR General Library Badge */}
                   <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginBottom: 8 }}>
                     {isGeneral ? (
-                      <span className="badge badge-neutral" style={{ fontSize: '0.625rem', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                      <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.625rem', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                         <Globe size={11} color="var(--text-tertiary)" /> General Library Resource
                       </span>
                     ) : (
                       <>
                         {distinctBranchCodes.length > 0 && (
-                          <span className="badge badge-maroon" style={{ fontSize: '0.5625rem' }}>
+                          <span data-liquid-glass="thin" className="badge badge-maroon" style={{ fontSize: '0.5625rem' }}>
                             {distinctBranchCodes.join(', ')}
                           </span>
                         )}
                         {distinctSemesters.length > 0 && (
-                          <span className="badge badge-yellow" style={{ fontSize: '0.5625rem' }}>
+                          <span data-liquid-glass="thin" className="badge badge-yellow" style={{ fontSize: '0.5625rem' }}>
                             {distinctSemesters.map((s) => `Sem ${s}`).join(', ')}
                           </span>
                         )}
                         {distinctSubjects.length > 0 && (
-                          <span className="badge badge-neutral" style={{ fontSize: '0.5625rem' }}>
+                          <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.5625rem' }}>
                             {distinctSubjects.join(', ')}
                           </span>
                         )}
                       </>
                     )}
                     {subject && !isGeneral && distinctSubjects.length === 0 && (
-                      <span className="badge badge-neutral" style={{ fontSize: '0.5625rem' }}>
+                      <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.5625rem' }}>
                         {subject.subject_code}
                       </span>
                     )}
@@ -498,7 +498,7 @@ export function LibraryClient({ initialBooks, programs = [], branches = [] }: Li
                     {book.edition && <span>{book.edition}</span>}
                     {book.publication_year && <span>• {book.publication_year}</span>}
                     {book.total_pages && (
-                      <span className="badge badge-neutral" style={{ fontSize: '0.625rem' }}>
+                      <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.625rem' }}>
                         {book.total_pages} pages
                       </span>
                     )}
@@ -507,7 +507,7 @@ export function LibraryClient({ initialBooks, programs = [], branches = [] }: Li
                   {/* Actions - Strictly Read Online; No Download Option */}
                   <div style={{ marginTop: 'auto', display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
                     {book.ebook_file_path ? (
-                      <button
+                      <button data-liquid-glass="thin"
                         type="button"
                         onClick={() => openBookReader(book)}
                         disabled={readingLoading === book.id}
@@ -531,7 +531,7 @@ export function LibraryClient({ initialBooks, programs = [], branches = [] }: Li
                         )}
                       </button>
                     ) : (
-                      <span className="badge badge-yellow" style={{ fontSize: '0.625rem' }}>
+                      <span data-liquid-glass="thin" className="badge badge-yellow" style={{ fontSize: '0.625rem' }}>
                         Physical Only
                       </span>
                     )}
@@ -542,7 +542,7 @@ export function LibraryClient({ initialBooks, programs = [], branches = [] }: Li
           })}
         </div>
       ) : (
-        <div className="glass-card" style={{ textAlign: 'center', padding: '4rem 2rem' }}>
+        <div data-liquid-glass="regular" className="glass-card" style={{ textAlign: 'center', padding: '4rem 2rem' }}>
           <Library size={44} color="var(--text-tertiary)" style={{ margin: '0 auto 1rem auto' }} />
           <h2 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.5rem' }}>
             {searchQuery ? 'No eBooks Found' : 'Digital Library Ready'}
@@ -553,7 +553,7 @@ export function LibraryClient({ initialBooks, programs = [], branches = [] }: Li
               : 'Textbooks, reference manuals, and eBooks up to 50MB with high-resolution thumbnails can be added via the Admin section.'}
           </p>
           {isAdmin && (
-            <Link href="/admin" className="btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <Link data-liquid-glass="thin" href="/admin" className="btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
               <Plus size={16} /> Open Admin Upload Center
             </Link>
           )}

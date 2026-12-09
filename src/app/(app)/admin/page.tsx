@@ -42,13 +42,13 @@ export default async function AdminPage() {
         <p style={{ color: 'var(--text-secondary)', marginBottom: '1.75rem', lineHeight: 1.6, fontSize: '0.9375rem' }}>
           You do not have administrative privileges to access the Admin Control Center.
           Your authenticated account ({authCheck.user.email}) is currently assigned the role:{' '}
-          <strong style={{ color: '#ef4444' }}>{authCheck.user.role}</strong>.
+          <strong style={{ color: 'var(--lg-rose)' }}>{authCheck.user.role}</strong>.
         </p>
         <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center' }}>
-          <a href="/dashboard" className="btn btn-primary" style={{ padding: '0.625rem 1.25rem', textDecoration: 'none' }}>
+          <a data-liquid-glass="thin" href="/dashboard" className="btn btn-primary" style={{ padding: '0.625rem 1.25rem', textDecoration: 'none' }}>
             Go to Student Dashboard
           </a>
-          <a href="/library" className="btn btn-secondary" style={{ padding: '0.625rem 1.25rem', textDecoration: 'none' }}>
+          <a data-liquid-glass="thin" href="/library" className="btn btn-secondary" style={{ padding: '0.625rem 1.25rem', textDecoration: 'none' }}>
             Browse Library
           </a>
         </div>
@@ -107,10 +107,10 @@ export default async function AdminPage() {
       {/* Header */}
       <div style={{ marginBottom: '2rem' }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
-          <span className="badge badge-indigo" style={{ padding: '0.3rem 0.75rem', fontWeight: 700 }}>
+          <span data-liquid-glass="thin" className="badge badge-indigo" style={{ padding: '0.3rem 0.75rem', fontWeight: 700 }}>
             🛡 Admin Access
           </span>
-          <span className="badge badge-neutral">Full Operations & Storage Management</span>
+          <span data-liquid-glass="thin" className="badge badge-neutral">Full Operations & Storage Management</span>
         </div>
         <h1 style={{
           fontSize: '2rem',

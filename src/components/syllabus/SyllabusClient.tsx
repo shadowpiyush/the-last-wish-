@@ -263,7 +263,7 @@ export function SyllabusClient({
   return (
     <div>
       {/* Program Category Quick Switch Tabs */}
-      <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.25rem', flexWrap: 'wrap' }}>
+      <div data-lg-segments="" style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.25rem', flexWrap: 'wrap' }}>
         {programs.map((p) => {
           const isSelected = selectedProgram === p.id
           let label = p.short_code
@@ -272,9 +272,10 @@ export function SyllabusClient({
           else if (p.short_code === 'B.Pharm') label = 'B.Pharm'
           else if (p.short_code === 'BBA') label = 'BBA'
           return (
-            <button
+            <button data-liquid-glass="thin"
               key={p.id}
               type="button"
+                  aria-pressed={isSelected}
               onClick={() => {
                 setSelectedProgram(p.id)
                 setSelectedSemester(1)
@@ -296,7 +297,7 @@ export function SyllabusClient({
       </div>
 
       {/* Filter bar */}
-      <div className="glass-card" style={{ padding: '1.25rem', marginBottom: '1.75rem' }}>
+      <div data-liquid-glass="regular" className="glass-card" style={{ padding: '1.25rem', marginBottom: '1.75rem' }}>
         <div
           style={{
             display: 'grid',
@@ -307,7 +308,7 @@ export function SyllabusClient({
         >
           <div className="form-group" style={{ marginBottom: 0 }}>
             <label className="form-label">Degree Program</label>
-            <select
+            <select data-liquid-glass="thin"
               className="form-select"
               value={selectedProgram}
               onChange={(e) => {
@@ -325,7 +326,7 @@ export function SyllabusClient({
 
           <div className="form-group" style={{ marginBottom: 0 }}>
             <label className="form-label">Branch / Department</label>
-            <select
+            <select data-liquid-glass="thin"
               className="form-select"
               value={selectedBranch}
               onChange={(e) => setSelectedBranch(e.target.value)}
@@ -340,7 +341,7 @@ export function SyllabusClient({
 
           <div className="form-group" style={{ marginBottom: 0 }}>
             <label className="form-label">Semester</label>
-            <select
+            <select data-liquid-glass="thin"
               className="form-select"
               value={selectedSemester}
               onChange={(e) => setSelectedSemester(Number(e.target.value))}
@@ -357,7 +358,7 @@ export function SyllabusClient({
 
       {/* Subject list + Syllabus detail */}
       {loading ? (
-        <div className="glass-card" style={{ padding: '3rem', textAlign: 'center' }}>
+        <div data-liquid-glass="regular" className="glass-card" style={{ padding: '3rem', textAlign: 'center' }}>
           <div className="skeleton" style={{ height: 28, width: '40%', margin: '0 auto 1rem auto' }} />
           <div className="skeleton" style={{ height: 80, width: '90%', margin: '0 auto' }} />
         </div>
@@ -373,7 +374,7 @@ export function SyllabusClient({
             }}
           >
             {subjects.map((s) => (
-              <button
+              <button data-liquid-glass="thin"
                 key={s.id}
                 onClick={() => setSelectedSubjectId(s.id)}
                 className={`btn ${selectedSubjectId === s.id ? 'btn-primary' : 'btn-secondary'}`}
@@ -400,7 +401,7 @@ export function SyllabusClient({
               {/* Left: Subject header + Units accordion */}
               <div>
                 {/* Subject overview card */}
-                <div
+                <div data-liquid-glass="regular"
                   className="glass-card"
                   style={{
                     padding: '1.75rem',
@@ -438,13 +439,13 @@ export function SyllabusClient({
                           marginBottom: 4,
                         }}
                       >
-                        <span
+                        <span data-liquid-glass="thin"
                           className="badge badge-maroon maroon-texture"
                           style={{ fontWeight: 700 }}
                         >
                           {syllabusDetail.subject.subject_code}
                         </span>
-                        <span className="badge badge-neutral">
+                        <span data-liquid-glass="thin" className="badge badge-neutral">
                           {syllabusDetail.subject.category}
                         </span>
                       </div>
@@ -458,6 +459,11 @@ export function SyllabusClient({
                       >
                         {syllabusDetail.subject.subject_name}
                       </h2>
+                      <Link data-liquid-glass="thin" className="btn btn-ghost" href={{ pathname: '/syllabus/tracker', query: {
+                        branch: selectedBranch, semester: selectedSemester, subject: syllabusDetail.subject.id,
+                      } }}>
+                        Track this subject →
+                      </Link>
                     </div>
                     <div
                       style={{
@@ -482,7 +488,7 @@ export function SyllabusClient({
                           style={{
                             fontSize: '1.125rem',
                             fontWeight: 700,
-                            color: '#9b1c31',
+                            color: 'var(--lg-rose)',
                           }}
                         >
                           {syllabusDetail.subject.credits}
@@ -526,8 +532,8 @@ export function SyllabusClient({
                   {syllabusDetail.units.map((unit) => {
                     const isExpanded = !!expandedUnits[unit.id]
                     return (
-                      <div key={unit.id} className="glass-card" style={{ padding: 0 }}>
-                        <button
+                      <div data-liquid-glass="regular" key={unit.id} className="glass-card" style={{ padding: 0 }}>
+                        <button data-liquid-glass="thin"
                           onClick={() => toggleUnit(unit.id)}
                           style={{
                             width: '100%',
@@ -558,7 +564,7 @@ export function SyllabusClient({
                                 height: 32,
                                 borderRadius: 'var(--radius-sm)',
                                 background: 'rgba(128, 0, 32, 0.12)',
-                                color: '#9b1c31',
+                                color: 'var(--lg-rose)',
                                 border: '1px solid rgba(155, 28, 49, 0.25)',
                                 fontWeight: 700,
                                 fontSize: '0.875rem',
@@ -617,7 +623,7 @@ export function SyllabusClient({
                               }}
                             >
                               {unit.topics.map((t) => (
-                                <div
+                                <div data-liquid-glass="regular"
                                   key={t.id}
                                   style={{
                                     background: 'var(--bg-card)',
@@ -664,7 +670,7 @@ export function SyllabusClient({
                 </h3>
 
                 {/* Related Notes */}
-                <div className="glass-card" style={{ padding: '1rem', marginBottom: '1rem' }}>
+                <div data-liquid-glass="regular" className="glass-card" style={{ padding: '1rem', marginBottom: '1rem' }}>
                   <div
                     style={{
                       display: 'flex',
@@ -707,7 +713,7 @@ export function SyllabusClient({
                 </div>
 
                 {/* Related PYQs */}
-                <div className="glass-card" style={{ padding: '1rem', marginBottom: '1rem' }}>
+                <div data-liquid-glass="regular" className="glass-card" style={{ padding: '1rem', marginBottom: '1rem' }}>
                   <div
                     style={{
                       display: 'flex',
@@ -750,7 +756,7 @@ export function SyllabusClient({
                 </div>
 
                 {/* Related Books */}
-                <div className="glass-card" style={{ padding: '1rem' }}>
+                <div data-liquid-glass="regular" className="glass-card" style={{ padding: '1rem' }}>
                   <div
                     style={{
                       display: 'flex',
@@ -779,7 +785,7 @@ export function SyllabusClient({
                           }}
                         >
                           <div style={{ fontWeight: 600 }}>{b.title}</div>
-                          <span
+                          <span data-liquid-glass="thin"
                             className={`badge ${b.ebook_status === 'available' ? 'badge-green' : 'badge-yellow'}`}
                             style={{ fontSize: '0.625rem', marginTop: 4, display: 'inline-block' }}
                           >
@@ -798,7 +804,7 @@ export function SyllabusClient({
             </div>
           ) : (
             /* Curriculum not available — Section 19 mandate */
-            <div className="glass-card" style={{ textAlign: 'center', padding: '4rem 2rem' }}>
+            <div data-liquid-glass="regular" className="glass-card" style={{ textAlign: 'center', padding: '4rem 2rem' }}>
               <BookOpen
                 size={40}
                 color="var(--text-tertiary)"
@@ -829,7 +835,7 @@ export function SyllabusClient({
           )}
         </>
       ) : (
-        <div className="glass-card" style={{ textAlign: 'center', padding: '4rem 2rem' }}>
+        <div data-liquid-glass="regular" className="glass-card" style={{ textAlign: 'center', padding: '4rem 2rem' }}>
           <BookOpen
             size={40}
             color="var(--text-tertiary)"

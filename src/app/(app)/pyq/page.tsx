@@ -52,7 +52,7 @@ export default async function PYQPage() {
     <div style={{ padding: '2rem 1.5rem' }}>
       <div style={{ marginBottom: '1.75rem' }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
-          <span className="badge badge-indigo" style={{ padding: '0.3rem 0.75rem', fontWeight: 700 }}>
+          <span data-liquid-glass="thin" className="badge badge-indigo" style={{ padding: '0.3rem 0.75rem', fontWeight: 700 }}>
             Question Papers
           </span>
         </div>
@@ -86,7 +86,7 @@ export default async function PYQPage() {
             }
 
             return (
-              <div
+              <div data-liquid-glass="regular"
                 key={pyq.id}
                 className="glass-card"
                 style={{
@@ -97,7 +97,7 @@ export default async function PYQPage() {
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '0.5rem' }}>
-                  <span
+                  <span data-liquid-glass="thin"
                     className="badge"
                     style={{
                       backgroundColor: `${typeColors[pyq.exam_type] || '#4f46e5'}20`,
@@ -117,14 +117,14 @@ export default async function PYQPage() {
                     {pyq.title}
                   </h3>
                   {subject && (
-                    <span className="badge badge-neutral" style={{ fontSize: '0.75rem' }}>
+                    <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.75rem' }}>
                       {subject.subject_code} · {subject.subject_name}
                     </span>
                   )}
                 </div>
 
                 <div style={{ marginTop: 'auto', paddingTop: '0.5rem', display: 'flex', gap: '0.5rem' }}>
-                  <a
+                  <a data-liquid-glass="thin"
                     href={`/api/storage/stream?bucket=pyqs&path=${encodeURIComponent(pyq.file_path)}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -145,7 +145,7 @@ export default async function PYQPage() {
           })}
         </div>
       ) : (
-        <div className="glass-card" style={{ textAlign: 'center', padding: '3.5rem 1.5rem' }}>
+        <div data-liquid-glass="regular" className="glass-card" style={{ textAlign: 'center', padding: '3.5rem 1.5rem' }}>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.9375rem', margin: 0 }}>
             No question papers found for the selected criteria. Papers are being scanned and uploaded by departments.
           </p>

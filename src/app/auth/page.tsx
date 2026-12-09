@@ -275,7 +275,7 @@ function AuthPageInner() {
   if (authLoading || redirecting || Boolean(user && !authLoading)) {
     return (
       <div className="auth-page-wrapper">
-        <div className="glass-card auth-loading-card">
+        <div data-liquid-glass="regular" className="glass-card auth-loading-card">
           <div className="auth-loading-icon">
             <Loader2 size={28} className="animate-spin" />
           </div>
@@ -335,12 +335,12 @@ function AuthPageInner() {
         </div>
 
         {/* Auth card */}
-        <div className="glass-card auth-card">
+        <div data-liquid-glass="regular" className="glass-card auth-card">
           {/* Tab switcher (credentials vs register) */}
           {(step === 'credentials' || step === 'register') && (
             <div className="auth-tab-bar">
               {(['credentials', 'register'] as const).map((t) => (
-                <button
+                <button data-liquid-glass="thin"
                   key={t}
                   onClick={() => { setStep(t); setError(''); setSuccessMessage('') }}
                   className={`auth-tab ${step === t ? 'auth-tab-active' : ''}`}
@@ -375,7 +375,7 @@ function AuthPageInner() {
                 <label className="form-label" htmlFor="login-email">Email Address</label>
                 <div style={{ position: 'relative' }}>
                   <Mail size={16} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-tertiary)' }} />
-                  <input
+                  <input data-liquid-glass="thin"
                     id="login-email"
                     type="email"
                     className="form-input"
@@ -394,7 +394,7 @@ function AuthPageInner() {
                 <label className="form-label" htmlFor="login-password">Password</label>
                 <div style={{ position: 'relative' }}>
                   <Lock size={16} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-tertiary)' }} />
-                  <input
+                  <input data-liquid-glass="thin"
                     id="login-password"
                     type={showPassword ? 'text' : 'password'}
                     className="form-input"
@@ -416,7 +416,7 @@ function AuthPageInner() {
                 </div>
               </div>
 
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={() => { setStep('forgot'); setError(''); setSuccessMessage('') }}
                 style={{ fontSize: '0.75rem', color: 'var(--color-accent)', fontWeight: 600, marginBottom: '1rem', display: 'block', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
@@ -424,7 +424,7 @@ function AuthPageInner() {
                 Forgot password?
               </button>
 
-              <button
+              <button data-liquid-glass="thin"
                 type="submit"
                 className="btn btn-primary auth-submit-btn"
                 disabled={loading}
@@ -444,7 +444,7 @@ function AuthPageInner() {
               </div>
 
               {/* Google OAuth — single unified button */}
-              <button
+              <button data-liquid-glass="thin"
                 type="button"
                 onClick={handleOAuth}
                 disabled={loading}
@@ -468,7 +468,7 @@ function AuthPageInner() {
                 <label className="form-label" htmlFor="reg-name">Full Name</label>
                 <div style={{ position: 'relative' }}>
                   <User size={16} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-tertiary)' }} />
-                  <input
+                  <input data-liquid-glass="thin"
                     id="reg-name"
                     type="text"
                     className="form-input"
@@ -488,7 +488,7 @@ function AuthPageInner() {
                 <label className="form-label" htmlFor="reg-email">Email Address</label>
                 <div style={{ position: 'relative' }}>
                   <Mail size={16} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-tertiary)' }} />
-                  <input
+                  <input data-liquid-glass="thin"
                     id="reg-email"
                     type="email"
                     className="form-input"
@@ -505,12 +505,12 @@ function AuthPageInner() {
 
               <div className="form-group">
                 <label className="form-label" htmlFor="reg-mobile" style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <span>Mobile Number <span style={{ color: '#ef4444' }}>*</span></span>
+                  <span>Mobile Number <span style={{ color: 'var(--lg-rose)' }}>*</span></span>
                   <span style={{ fontSize: '0.6875rem', color: 'var(--text-tertiary)' }}>10-digit Indian Mobile</span>
                 </label>
                 <div style={{ position: 'relative' }}>
                   <Phone size={16} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-tertiary)' }} />
-                  <input
+                  <input data-liquid-glass="thin"
                     id="reg-mobile"
                     type="tel"
                     className="form-input"
@@ -530,7 +530,7 @@ function AuthPageInner() {
                 <label className="form-label" htmlFor="reg-password">Password</label>
                 <div style={{ position: 'relative' }}>
                   <Lock size={16} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-tertiary)' }} />
-                  <input
+                  <input data-liquid-glass="thin"
                     id="reg-password"
                     type={showPassword ? 'text' : 'password'}
                     className="form-input"
@@ -572,7 +572,7 @@ function AuthPageInner() {
                 {academicOptionsError && (
                   <div role="status" style={{ marginBottom: '0.75rem', fontSize: '0.75rem', color: 'var(--color-danger)' }}>
                     {academicOptionsError}{' '}
-                    <button type="button" onClick={() => setAcademicLoadAttempt((attempt) => attempt + 1)} style={{ color: 'var(--color-accent)', textDecoration: 'underline' }}>
+                    <button data-liquid-glass="thin" type="button" onClick={() => setAcademicLoadAttempt((attempt) => attempt + 1)} style={{ color: 'var(--color-accent)', textDecoration: 'underline' }}>
                       Retry
                     </button>
                   </div>
@@ -580,7 +580,7 @@ function AuthPageInner() {
 
                 <div className="form-group" style={{ marginBottom: '0.75rem' }}>
                   <label className="form-label" htmlFor="reg-program" style={{ fontSize: '0.75rem' }}>Degree Program</label>
-                  <select
+                  <select data-liquid-glass="thin"
                     id="reg-program"
                     className="form-select"
                     value={regProgramId}
@@ -599,7 +599,7 @@ function AuthPageInner() {
 
                 <div className="form-group" style={{ marginBottom: '0.75rem' }}>
                   <label className="form-label" htmlFor="reg-branch" style={{ fontSize: '0.75rem' }}>Branch / Specialization</label>
-                  <select
+                  <select data-liquid-glass="thin"
                     id="reg-branch"
                     className="form-select"
                     value={regBranchId}
@@ -619,7 +619,7 @@ function AuthPageInner() {
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
                   <div className="form-group" style={{ marginBottom: 0 }}>
                     <label className="form-label" htmlFor="reg-year" style={{ fontSize: '0.75rem' }}>Year</label>
-                    <select
+                    <select data-liquid-glass="thin"
                       id="reg-year"
                       className="form-select"
                       value={regYear}
@@ -638,7 +638,7 @@ function AuthPageInner() {
 
                   <div className="form-group" style={{ marginBottom: 0 }}>
                     <label className="form-label" htmlFor="reg-semester" style={{ fontSize: '0.75rem' }}>Semester</label>
-                    <select
+                    <select data-liquid-glass="thin"
                       id="reg-semester"
                       className="form-select"
                       value={regSemester}
@@ -652,7 +652,7 @@ function AuthPageInner() {
                 </div>
               </div>
 
-              <button
+              <button data-liquid-glass="thin"
                 type="submit"
                 className="btn btn-primary auth-submit-btn"
                 disabled={loading || academicOptionsLoading || programsList.length === 0 || branchesList.length === 0}
@@ -680,7 +680,7 @@ function AuthPageInner() {
                   <p style={{ fontSize: '0.8125rem', color: 'var(--text-tertiary)', marginBottom: '1rem' }}>
                     If an account exists, password reset instructions have been sent.
                   </p>
-                  <button
+                  <button data-liquid-glass="thin"
                     type="button"
                     onClick={() => { setStep('credentials'); setForgotSent(false); setError('') }}
                     className="btn btn-secondary"
@@ -695,7 +695,7 @@ function AuthPageInner() {
                     <label className="form-label" htmlFor="forgot-email">Email Address</label>
                     <div style={{ position: 'relative' }}>
                       <Mail size={16} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-tertiary)' }} />
-                      <input
+                      <input data-liquid-glass="thin"
                         id="forgot-email"
                         type="email"
                         className="form-input"
@@ -708,14 +708,14 @@ function AuthPageInner() {
                       />
                     </div>
                   </div>
-                  <button
+                  <button data-liquid-glass="thin"
                     type="submit"
                     className="btn btn-primary auth-submit-btn"
                     disabled={loading}
                   >
                     {loading ? <Loader2 size={18} className="animate-spin" /> : 'Send Reset Link'}
                   </button>
-                  <button
+                  <button data-liquid-glass="thin"
                     type="button"
                     onClick={() => { setStep('credentials'); setError('') }}
                     className="auth-back-btn"

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-lg-system>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Syllabus Progress Tracker</title>
+    <link rel="stylesheet" href="./syllabus-tracker.css" />
+    <link rel="stylesheet" href="./liquid-glass.css" />
+    <script type="module" src="./liquid-glass.js"></script>
+    <script type="module" src="./syllabus-tracker.js"></script>
+  </head>
+  <body id="spt-root">
+    <header class="spt-command" data-liquid-glass="thick">
+      <div class="spt-brand">
+        <span class="spt-icon" aria-hidden="true">▤</span>
+        <div>
+          <h1>Syllabus Progress Tracker</h1>
+          <small id="subtitle"></small>
+        </div>
+      </div>
+      <div class="spt-actions">
+        <button data-liquid-glass="thin" id="playlist">Mark All Playlist Done</button
+        ><button data-liquid-glass="thin" id="export">Export .md</button
+        ><button data-liquid-glass="thin" id="reset">Reset</button>
+      </div>
+    </header>
+    <main>
+      <form id="catalog" hidden aria-label="Choose a syllabus">
+        <label>Branch<select data-liquid-glass="thin" name="branch" disabled></select></label>
+        <label>Semester<select data-liquid-glass="thin" name="semester" disabled></select></label>
+        <label>Subject<select data-liquid-glass="thin" name="subject" disabled></select></label>
+      </form>
+      <div id="connection" role="status">Loading syllabus…</div>
+      <button data-liquid-glass="thin" id="retry" hidden type="button">Retry</button>
+      <section id="semester-progress" hidden aria-labelledby="semester-heading" data-liquid-glass="regular">
+        <h2 id="semester-heading">Semester progress</h2>
+        <p id="semester-status" role="status"></p>
+        <button hidden type="button" id="semester-retry">Retry semester summary</button>
+        <div id="semester-overall"></div>
+        <ul id="semester-subjects" aria-label="Progress by subject"></ul>
+      </section>
+      <section id="metrics" aria-label="Live progress"></section>
+      <nav id="views" aria-label="Tracker views"></nav>
+      <section id="filters" aria-label="Topic filters">
+        <input
+          data-liquid-glass="thin" type="search"
+          id="search"
+          aria-label="Search topics and units"
+          placeholder="Search topics, units, tests..."
+        />
+        <div id="sources"></div>
+      </section>
+      <section id="courses" aria-label="Syllabus topics"></section>
+      <section data-liquid-glass="regular" hidden id="queue">
+        <header>
+          <div>
+            <h2>Study Action Items &amp; To-Do Queue</h2>
+            <p>
+              Track custom derivations, Python/R/SciPy scripts, past papers, or
+              topics pushed from your syllabus.
+            </p>
+          </div>
+          <strong id="summary"></strong>
+        </header>
+        <form id="composer">
+          <input
+            name="title"
+            required
+            maxlength="500"
+            aria-label="Task title"
+            placeholder="e.g., Solve 5 MLE derivations or SM Unit-1 Python lab..."
+          />
+          <select data-liquid-glass="thin" name="courseCode" aria-label="Course">
+            <option value="SM">Course: SM</option>
+            <option value="PRP">Course: PRP</option>
+            <option value="General">Course: General</option>
+          </select>
+          <select data-liquid-glass="thin" name="priority" aria-label="Priority">
+            <option value="Medium">Priority: Medium</option>
+            <option value="High">Priority: High</option>
+            <option value="Low">Priority: Low</option>
+          </select>
+          <input
+            type="date"
+            name="dueDate"
+            aria-label="Due date"
+            min="1000-01-01"
+            max="9999-12-31"
+          /><button data-liquid-glass="thin" id="submit">+ Add</button
+          ><button data-liquid-glass="thin" type="button" hidden id="cancel-edit">Cancel edit</button>
+        </form>
+        <div class="spt-dual">
+          <div id="task-status" aria-label="Task status"></div>
+          <div id="task-course" aria-label="Task course"></div>
+        </div>
+        <ul id="tasks"></ul>
+      </section>
+    </main>
+    <dialog data-liquid-glass="thick" id="confirm" aria-labelledby="reset-title">
+      <form method="dialog">
+        <h2 id="reset-title">Reset your tracker?</h2>
+        <p>This clears topic progress and removes all action items.</p>
+        <button data-liquid-glass="thin" autofocus value="cancel">Cancel</button>
+        <button data-liquid-glass="thin" value="reset" class="spt-danger">Reset tracker</button>
+      </form>
+    </dialog>
+  </body>
+</html>

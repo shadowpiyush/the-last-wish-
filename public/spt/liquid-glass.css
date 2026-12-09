@@ -1,0 +1,351 @@
+/* Native shared materials for the application document and the tracker iframe. */
+html[data-lg-system] {
+  --lg-canvas:
+    radial-gradient(ellipse at 12% 2%, #292952 0, transparent 43%),
+    radial-gradient(ellipse at 95% 55%, #10303f 0, transparent 46%),
+    linear-gradient(150deg, #070b14, #0f172a);
+  --lg-thin: rgba(255, 255, 255, 0.06);
+  --lg-regular: rgba(15, 21, 36, 0.56);
+  --lg-thick: rgba(10, 14, 24, 0.74);
+  --lg-solid: #192237;
+  --lg-ink: #f4f6ff;
+  --lg-secondary: #c8d4ea;
+  --lg-muted: #b7c4da;
+  --lg-accent: #c0bdff;
+  --lg-active: #403986;
+  --lg-rim: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 255, 255, 0.12) 38%,
+    rgba(255, 255, 255, 0.03) 65%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+  --lg-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.36),
+    0 12px 32px -8px rgba(0, 0, 0, 0.45);
+  --lg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --gradient-ambient: var(--lg-canvas);
+  --text-primary: var(--lg-ink);
+  --text-accent: var(--lg-accent);
+  --text-secondary: var(--lg-secondary);
+  --text-tertiary: var(--lg-muted);
+  --text-quaternary: var(--lg-muted);
+  --color-accent: var(--lg-accent);
+  --color-indigo: var(--lg-accent);
+  --color-accent-gradient: linear-gradient(120deg, #5445a8, #365791);
+  color-scheme: dark;
+}
+html[data-lg-system][data-theme='light'] {
+  --lg-canvas:
+    radial-gradient(ellipse at 10% 0%, #d5dcfc, transparent 52%),
+    radial-gradient(ellipse at 96% 60%, #cfebed, transparent 50%),
+    linear-gradient(145deg, #eef2fa, #dce4f0);
+  --lg-thin: rgba(255, 255, 255, 0.62);
+  --lg-regular: rgba(249, 251, 255, 0.74);
+  --lg-thick: rgba(243, 247, 255, 0.88);
+  --lg-solid: #f3f6fb;
+  --lg-ink: #19233b;
+  --lg-secondary: #344462;
+  --lg-muted: #465473;
+  --lg-accent: #44338e;
+  --lg-shadow: inset 0 1px 0.5px white, 0 10px 28px -12px #34466644;
+  color-scheme: light;
+}
+html[data-lg-system],
+html[data-lg-system] body,
+[data-lg-system] .ambient-background {
+  overflow-x: clip;
+}
+[data-lg-system] #spt-root {
+  background: var(--lg-canvas) fixed;
+  --spt-muted: var(--lg-muted);
+}
+[data-lg-system] .app-frame {
+  overflow: clip;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+[data-lg-system] .ambient-orb {
+  display: none;
+}
+[data-lg-system] .text-gradient {
+  background: none;
+  color: var(--lg-accent);
+  -webkit-text-fill-color: currentColor;
+}
+:where([data-lg-system] [data-liquid-glass]:not(dialog)) {
+  position: relative;
+}
+[data-lg-system] [data-liquid-glass] {
+  --lg-fill: var(--lg-thin);
+  --lg-optics: blur(18px) saturate(180%) brightness(1.08);
+  --lg-depth: inset 0 1px 0.5px rgba(255, 255, 255, 0.36);
+  background-color: var(--lg-solid);
+  box-shadow: var(--lg-depth);
+}
+[data-lg-system] [data-liquid-glass='regular'] {
+  --lg-fill: var(--lg-regular);
+  --lg-optics: blur(28px) saturate(195%) brightness(1.05);
+  --lg-depth: var(--lg-shadow);
+}
+[data-lg-system] [data-liquid-glass='thick'] {
+  --lg-fill: var(--lg-thick);
+  --lg-optics: blur(40px) saturate(210%) brightness(1.04);
+  --lg-depth: var(--lg-shadow);
+}
+/* An opaque baseline also works before the observer delivers its first entry. */
+[data-lg-system] [data-liquid-glass]:not([data-lg-visible]) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  [data-lg-system] [data-liquid-glass][data-lg-visible] {
+    background-color: var(--lg-fill);
+    -webkit-backdrop-filter: var(--lg-optics) !important;
+    backdrop-filter: var(--lg-optics) !important;
+  }
+  [data-lg-system]
+    :is(
+      [data-liquid-glass='regular'],
+      [data-liquid-glass='thick']
+    )[data-lg-visible] {
+    background: var(--lg-fill) !important;
+    box-shadow: var(--lg-depth);
+  }
+}
+@supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+  [data-lg-system] [data-liquid-glass][data-lg-visible]::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    padding: 1.25px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: var(--lg-rim);
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+}
+[data-lg-system] [data-lg-glint]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  pointer-events: none;
+  opacity: 1;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--lg-x) var(--lg-y),
+    rgba(255, 255, 255, 0.15),
+    transparent 70%
+  );
+}
+[data-lg-system]
+  :is(
+    .badge,
+    .tab-item,
+    .segmented-tab,
+    .auth-tab,
+    .filter-chip
+  )[data-liquid-glass] {
+  color: var(--lg-ink);
+}
+[data-lg-system]
+  :is(.btn-primary, .nav-item.active, .auth-submit-btn)[data-liquid-glass],
+[data-lg-system] #spt-root button[aria-pressed='true'] {
+  color: white;
+  background: var(--lg-active);
+}
+[data-lg-system] :where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--lg-accent);
+  outline-offset: 3px;
+}
+[data-lg-system] :where([data-lg-segments]) {
+  position: relative;
+  isolation: isolate;
+}
+[data-lg-system] [data-lg-segments][data-lg-indicator]::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 0;
+  width: var(--lg-w);
+  height: var(--lg-h);
+  border-radius: 999px;
+  transform: translate(var(--lg-left), var(--lg-top));
+  background: var(--lg-active);
+  box-shadow: inset 0 1px 1px #ffffff78;
+  transition:
+    transform 240ms var(--lg-ease),
+    width 240ms var(--lg-ease),
+    height 240ms var(--lg-ease);
+}
+[data-lg-system] [data-lg-segments] > button {
+  position: relative;
+  z-index: 1;
+}
+[data-lg-system]
+  [data-lg-segments][data-lg-indicator]
+  > :is(
+    .active,
+    .auth-tab-active,
+    .tab-item-active,
+    [aria-pressed='true'],
+    [aria-selected='true']
+  ) {
+  background: transparent !important;
+  color: white !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-lg-system]
+    :is(button, a, article, .interactive-card)[data-liquid-glass]:not(
+      :disabled
+    ):hover {
+    translate: 0 -1.5px;
+    scale: 1.006;
+    transition:
+      translate 180ms var(--lg-ease),
+      scale 180ms var(--lg-ease);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-lg-system] :is(button, a)[data-liquid-glass]:not(:disabled):active {
+    translate: 0;
+    scale: 0.985;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  [data-lg-system] [data-liquid-glass][data-lg-visible] {
+    background-color: var(--lg-solid) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  [data-lg-system] [data-lg-glint]::after {
+    display: none;
+  }
+  [data-lg-system]
+    :is(
+      .btn-primary,
+      .nav-item.active,
+      button[aria-pressed='true']
+    )[data-liquid-glass][data-lg-visible] {
+    background-color: var(--lg-active) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-lg-system] [data-liquid-glass],
+  [data-lg-system] [data-lg-segments]::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  [data-lg-system] [data-liquid-glass]:hover,
+  [data-lg-system] [data-liquid-glass]:active {
+    translate: none;
+    scale: none;
+  }
+}
+
+/* Semantic ink stays readable as a panel crosses either ambient light source. */
+html[data-lg-system] {
+  --lg-rose: #ffb6c4;
+  --lg-amber: #ffd389;
+  --lg-green: #8ce4c0;
+  --lg-blue: #b3d9ff;
+  --color-academic-crimson: var(--lg-rose);
+  --color-success: var(--lg-green);
+  --color-warning: var(--lg-amber);
+  --color-danger: var(--lg-rose);
+}
+html[data-lg-system][data-theme='light'] {
+  --lg-rose: #85213e;
+  --lg-amber: #734100;
+  --lg-green: #14583f;
+  --lg-blue: #184c83;
+}
+[data-lg-system] [data-liquid-glass].badge:is(.badge-yellow, .badge-amber) {
+  color: var(--lg-amber);
+}
+[data-lg-system] [data-liquid-glass].badge:is(.badge-green, .badge-emerald) {
+  color: var(--lg-green);
+}
+[data-lg-system] [data-liquid-glass].badge:is(.badge-blue, .badge-sky) {
+  color: var(--lg-blue);
+}
+[data-lg-system] [data-liquid-glass].badge-maroon {
+  color: var(--lg-rose);
+}
+[data-lg-system] #spt-root {
+  color-scheme: inherit;
+  color: var(--lg-ink);
+  --spt-card: var(--lg-solid);
+  --spt-input: var(--lg-solid);
+}
+[data-lg-system]
+  #spt-root
+  :is(#catalog select, .spt-metric h2, label:has(:checked) span) {
+  color: var(--lg-secondary);
+}
+[data-lg-system] #spt-root .spt-unit header {
+  background: var(--lg-regular);
+}
+[data-lg-system] #spt-root :is(.spt-high, #reset, .spt-danger) {
+  color: var(--lg-rose);
+}
+[data-lg-system] #spt-root .spt-green {
+  color: var(--lg-green);
+}
+[data-lg-system] #spt-root .spt-low {
+  color: var(--lg-blue);
+}
+[data-lg-system] #spt-root .spt-amber {
+  color: var(--lg-amber);
+}
+[data-lg-system][data-theme='light'] #spt-root button:hover {
+  background-color: #dce2f4;
+}
+[data-lg-system] #spt-root #playlist {
+  color: #bcf8dd;
+  background: #164c3b;
+}
+
+/* Disable inherited force-compositing when a card leaves the viewport. */
+[data-lg-system] .glass-card:not([data-lg-visible]) {
+  transform: none;
+  will-change: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-lg-system]
+    :is(.glass-card, .metric-card-modern, .btn)[data-liquid-glass]:is(
+      :hover,
+      :active
+    ) {
+    transform: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  [data-lg-system]
+    [data-lg-segments]
+    > button:is(
+      .active,
+      .auth-tab-active,
+      .tab-item-active,
+      [aria-selected='true'],
+      [aria-pressed='true']
+    )[data-lg-visible] {
+    background: var(--lg-active) !important;
+  }
+}

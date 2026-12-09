@@ -3,7 +3,7 @@ import { Shield, BookOpen } from 'lucide-react'
 
 export function Footer() {
   return (
-    <footer
+    <footer data-liquid-glass="thick"
       style={{
         borderTop: '1px solid var(--divider)',
         background: 'var(--bg-glass)',
@@ -48,7 +48,7 @@ export function Footer() {
             An independent, unofficial student study platform dedicated to providing curriculum
             roadmaps, verified study notes, exam papers, and academic tools.
           </p>
-          <div className="disclaimer-badge">
+          <div data-liquid-glass="thin" className="disclaimer-badge">
             Strictly unofficial. Not affiliated with, endorsed by, or sponsored by Harcourt Butler
             Technical University (HBTU).
           </div>

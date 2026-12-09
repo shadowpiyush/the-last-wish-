@@ -225,7 +225,7 @@ export function CurriculumClient({
   return (
     <div>
       {/* Program Quick-Switch Tabs */}
-      <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
+      <div data-lg-segments="" style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
         {programs.map((p) => {
           const isSelected = selectedProgram === p.id
           let label = p.short_code
@@ -235,9 +235,10 @@ export function CurriculumClient({
           else if (p.short_code === 'BBA') label = 'BBA'
 
           return (
-            <button
+            <button data-liquid-glass="thin"
               key={p.id}
               type="button"
+                  aria-pressed={isSelected}
               onClick={() => setSelectedProgram(p.id)}
               className={`btn ${isSelected ? 'maroon-texture' : 'btn-secondary'}`}
               style={{
@@ -261,7 +262,7 @@ export function CurriculumClient({
           <div style={{ fontSize: '0.6875rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--text-tertiary)', marginBottom: 6, letterSpacing: '0.05em' }}>
             Select Branch / Specialization:
           </div>
-          <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+          <div data-lg-segments="" style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
             {branches.map((b) => {
               const isSelected = selectedBranch === b.id
               const isOfficialCurriculum =
@@ -275,9 +276,10 @@ export function CurriculumClient({
                 b.code === 'BC'
 
               return (
-                <button
+                <button data-liquid-glass="thin"
                   key={b.id}
                   type="button"
+                  aria-pressed={isSelected}
                   onClick={() => setSelectedBranch(b.id)}
                   style={{
                     padding: '0.35rem 0.75rem',
@@ -304,12 +306,12 @@ export function CurriculumClient({
                 >
                   <span>[{b.code}] {b.name}</span>
                   {isOfficialCurriculum && (
-                    <span
+                    <span data-liquid-glass="thin"
                       style={{
                         fontSize: '0.625rem',
                         padding: '1px 5px',
                         borderRadius: 'var(--radius-full)',
-                        background: isSelected ? 'rgba(255, 255, 255, 0.25)' : 'rgba(118, 80, 245, 0.15)',
+                        background: isSelected ? 'var(--lg-active)' : 'rgba(118, 80, 245, 0.15)',
                         color: isSelected ? '#ffffff' : 'var(--color-accent)',
                         fontWeight: 700,
                       }}
@@ -336,7 +338,7 @@ export function CurriculumClient({
 
       {/* Official Curriculum Banner for CSE & AIML (NEP 2020) */}
       {isNep2020Branch && (
-        <div
+        <div data-liquid-glass="regular"
           className="glass-card"
           style={{
             padding: '1.25rem 1.5rem',
@@ -348,11 +350,11 @@ export function CurriculumClient({
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-                <span className="badge badge-indigo" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
+                <span data-liquid-glass="thin" className="badge badge-indigo" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
                   <Sparkles size={11} style={{ display: 'inline', marginRight: 3 }} />
                   Official HBTU NEP 2020 Curriculum
                 </span>
-                <span className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
+                <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
                   Academic Session: 2026-27
                 </span>
               </div>
@@ -364,7 +366,7 @@ export function CurriculumClient({
               </p>
             </div>
 
-            <button
+            <button data-liquid-glass="thin"
               type="button"
               onClick={() => setShowNepBreakdown(!showNepBreakdown)}
               className="btn btn-secondary"
@@ -415,14 +417,14 @@ export function CurriculumClient({
                         <td style={{ padding: '0.35rem 0.6rem', fontWeight: 600 }}>{row.name}</td>
                         <td style={{ padding: '0.35rem 0.6rem', textAlign: 'center' }}>{row.pct}</td>
                         <td style={{ padding: '0.35rem 0.6rem', textAlign: 'center' }}>{row.hours}</td>
-                        <td style={{ padding: '0.35rem 0.6rem', textAlign: 'center', fontWeight: 700, color: '#9b1c31' }}>{row.credits}</td>
+                        <td style={{ padding: '0.35rem 0.6rem', textAlign: 'center', fontWeight: 700, color: 'var(--lg-rose)' }}>{row.credits}</td>
                       </tr>
                     ))}
                     <tr style={{ background: 'rgba(79, 70, 229, 0.08)', fontWeight: 800 }}>
                       <td colSpan={2} style={{ padding: '0.5rem 0.6rem' }}>Total</td>
                       <td style={{ padding: '0.5rem 0.6rem', textAlign: 'center' }}>100.00%</td>
                       <td style={{ padding: '0.5rem 0.6rem', textAlign: 'center' }}>214</td>
-                      <td style={{ padding: '0.5rem 0.6rem', textAlign: 'center', color: '#9b1c31' }}>172</td>
+                      <td style={{ padding: '0.5rem 0.6rem', textAlign: 'center', color: 'var(--lg-rose)' }}>172</td>
                     </tr>
                   </tbody>
                 </table>
@@ -434,7 +436,7 @@ export function CurriculumClient({
 
       {/* Official Curriculum Banner for LFT (Session 2025-26) */}
       {isLftBranch && (
-        <div
+        <div data-liquid-glass="regular"
           className="glass-card"
           style={{
             padding: '1.25rem 1.5rem',
@@ -444,10 +446,10 @@ export function CurriculumClient({
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-            <span className="badge badge-maroon" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
+            <span data-liquid-glass="thin" className="badge badge-maroon" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
               Official Evaluation Scheme
             </span>
-            <span className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
+            <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
               Applicable from Session 2025-26
             </span>
           </div>
@@ -462,7 +464,7 @@ export function CurriculumClient({
 
       {/* Official Curriculum Banner for BBA (Session 2024-25) */}
       {isBbaProgram && (
-        <div
+        <div data-liquid-glass="regular"
           className="glass-card"
           style={{
             padding: '1.25rem 1.5rem',
@@ -474,11 +476,11 @@ export function CurriculumClient({
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-                <span className="badge badge-amber" style={{ fontSize: '0.6875rem', fontWeight: 700, background: 'rgba(245, 158, 11, 0.15)', color: '#d97706' }}>
+                <span data-liquid-glass="thin" className="badge badge-amber" style={{ fontSize: '0.6875rem', fontWeight: 700, background: 'rgba(245, 158, 11, 0.15)', color: 'var(--lg-amber)' }}>
                   <Sparkles size={11} style={{ display: 'inline', marginRight: 3 }} />
                   Official Study & Evaluation Scheme with Syllabus
                 </span>
-                <span className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
+                <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
                   Academic Session: 2024-25
                 </span>
               </div>
@@ -496,7 +498,7 @@ export function CurriculumClient({
             <div style={{ fontSize: '0.6875rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--text-tertiary)', marginBottom: 6, letterSpacing: '0.05em' }}>
               Filter by Specialization Track (Semesters V & VI):
             </div>
-            <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+            <div data-lg-segments="" style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
               {[
                 { id: 'ALL', label: 'All Subjects (Complete Overview)' },
                 { id: 'CORE', label: 'Core & Projects Only' },
@@ -507,9 +509,10 @@ export function CurriculumClient({
               ].map((trk) => {
                 const isSelected = bbaTrackFilter === trk.id
                 return (
-                  <button
+                  <button data-liquid-glass="thin"
                     key={trk.id}
                     type="button"
+                  aria-pressed={isSelected}
                     onClick={() => setBbaTrackFilter(trk.id as typeof bbaTrackFilter)}
                     style={{
                       padding: '0.3rem 0.65rem',
@@ -518,7 +521,7 @@ export function CurriculumClient({
                       borderRadius: 'var(--radius-full)',
                       border: isSelected ? '1px solid #d97706' : '1px solid var(--border-light)',
                       background: isSelected ? 'rgba(245, 158, 11, 0.15)' : 'var(--bg-card)',
-                      color: isSelected ? '#b45309' : 'var(--text-secondary)',
+                      color: isSelected ? 'var(--lg-amber)' : 'var(--text-secondary)',
                       cursor: 'pointer',
                       transition: 'all 0.15s ease',
                     }}
@@ -534,7 +537,7 @@ export function CurriculumClient({
 
       {/* Official Curriculum Banner for BS-MS (Mathematics and Data Science) */}
       {isBsmsMds && (
-        <div
+        <div data-liquid-glass="regular"
           className="glass-card"
           style={{
             padding: '1.25rem 1.5rem',
@@ -546,11 +549,11 @@ export function CurriculumClient({
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-                <span className="badge badge-sky" style={{ fontSize: '0.6875rem', fontWeight: 700, background: 'rgba(2, 132, 199, 0.15)', color: '#0284c7' }}>
+                <span data-liquid-glass="thin" className="badge badge-sky" style={{ fontSize: '0.6875rem', fontWeight: 700, background: 'rgba(2, 132, 199, 0.15)', color: 'var(--lg-blue)' }}>
                   <Sparkles size={11} style={{ display: 'inline', marginRight: 3 }} />
                   Official Study & Evaluation Scheme (HBTU)
                 </span>
-                <span className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
+                <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
                   With effect from Session 2023-2024
                 </span>
               </div>
@@ -562,7 +565,7 @@ export function CurriculumClient({
               </p>
             </div>
 
-            <button
+            <button data-liquid-glass="thin"
               type="button"
               onClick={() => setShowBsmsExitBreakdown(!showBsmsExitBreakdown)}
               className="btn btn-secondary"
@@ -609,8 +612,8 @@ export function CurriculumClient({
                         <td style={{ padding: '0.35rem 0.6rem', fontWeight: 600 }}>{row.period}</td>
                         <td style={{ padding: '0.35rem 0.6rem' }}>{row.title}</td>
                         <td style={{ padding: '0.35rem 0.6rem', textAlign: 'center' }}>{row.core}</td>
-                        <td style={{ padding: '0.35rem 0.6rem', textAlign: 'center', color: '#0284c7' }}>{row.exit}</td>
-                        <td style={{ padding: '0.35rem 0.6rem', textAlign: 'center', fontWeight: 700, color: '#9b1c31' }}>{row.total}</td>
+                        <td style={{ padding: '0.35rem 0.6rem', textAlign: 'center', color: 'var(--lg-blue)' }}>{row.exit}</td>
+                        <td style={{ padding: '0.35rem 0.6rem', textAlign: 'center', fontWeight: 700, color: 'var(--lg-rose)' }}>{row.total}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -623,7 +626,7 @@ export function CurriculumClient({
 
       {/* Official Curriculum Banner for Chemical Engineering (CHE) */}
       {isCheBranch && (
-        <div
+        <div data-liquid-glass="regular"
           className="glass-card"
           style={{
             padding: '1.25rem 1.5rem',
@@ -633,11 +636,11 @@ export function CurriculumClient({
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-            <span className="badge badge-emerald" style={{ fontSize: '0.6875rem', fontWeight: 700, background: 'rgba(5, 150, 105, 0.15)', color: '#059669' }}>
+            <span data-liquid-glass="thin" className="badge badge-emerald" style={{ fontSize: '0.6875rem', fontWeight: 700, background: 'rgba(5, 150, 105, 0.15)', color: 'var(--lg-green)' }}>
               <Sparkles size={11} style={{ display: 'inline', marginRight: 3 }} />
               Official Course Structure & Evaluation Scheme
             </span>
-            <span className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
+            <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
               Effective from Session 2022-23 for new entrants
             </span>
           </div>
@@ -652,7 +655,7 @@ export function CurriculumClient({
 
       {/* Official Curriculum Banner for Civil Engineering (CE) */}
       {isCeBranch && (
-        <div
+        <div data-liquid-glass="regular"
           className="glass-card"
           style={{
             padding: '1.25rem 1.5rem',
@@ -662,11 +665,11 @@ export function CurriculumClient({
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-            <span className="badge badge-blue" style={{ fontSize: '0.6875rem', fontWeight: 700, background: 'rgba(37, 99, 235, 0.15)', color: '#2563eb' }}>
+            <span data-liquid-glass="thin" className="badge badge-blue" style={{ fontSize: '0.6875rem', fontWeight: 700, background: 'rgba(37, 99, 235, 0.15)', color: 'var(--lg-blue)' }}>
               <Sparkles size={11} style={{ display: 'inline', marginRight: 3 }} />
               Official Scheme of Evaluation & Syllabus
             </span>
-            <span className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
+            <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
               Effective from Session 2022-23 / 2023-24 onwards
             </span>
           </div>
@@ -681,7 +684,7 @@ export function CurriculumClient({
 
       {/* Official Curriculum Banner for Biochemical Engineering (BC) */}
       {isBcBranch && (
-        <div
+        <div data-liquid-glass="regular"
           className="glass-card"
           style={{
             padding: '1.25rem 1.5rem',
@@ -691,11 +694,11 @@ export function CurriculumClient({
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-            <span className="badge badge-purple" style={{ fontSize: '0.6875rem', fontWeight: 700, background: 'rgba(124, 58, 237, 0.15)', color: '#7c3aed' }}>
+            <span data-liquid-glass="thin" className="badge badge-purple" style={{ fontSize: '0.6875rem', fontWeight: 700, background: 'rgba(124, 58, 237, 0.15)', color: 'var(--lg-accent)' }}>
               <Sparkles size={11} style={{ display: 'inline', marginRight: 3 }} />
               Official Course Structure & Evaluation Scheme
             </span>
-            <span className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
+            <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
               Effective from Session 2022-23 for new entrants
             </span>
           </div>
@@ -709,7 +712,7 @@ export function CurriculumClient({
       )}
 
       {/* Filter and Search Bar */}
-      <div className="glass-card" style={{ padding: '1.25rem', marginBottom: '1.75rem' }}>
+      <div data-liquid-glass="regular" className="glass-card" style={{ padding: '1.25rem', marginBottom: '1.75rem' }}>
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
@@ -720,7 +723,7 @@ export function CurriculumClient({
             <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
               <Filter size={13} /> Degree Program
             </label>
-            <select
+            <select data-liquid-glass="thin"
               className="form-select"
               value={selectedProgram}
               onChange={(e) => setSelectedProgram(e.target.value)}
@@ -735,7 +738,7 @@ export function CurriculumClient({
 
           <div className="form-group" style={{ marginBottom: 0 }}>
             <label className="form-label">Branch / Specialization</label>
-            <select
+            <select data-liquid-glass="thin"
               className="form-select"
               value={selectedBranch}
               onChange={(e) => setSelectedBranch(e.target.value)}
@@ -752,7 +755,7 @@ export function CurriculumClient({
             <label className="form-label">Search Subjects</label>
             <div style={{ position: 'relative' }}>
               <Search size={15} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-tertiary)' }} />
-              <input
+              <input data-liquid-glass="thin"
                 type="text"
                 className="form-input"
                 style={{ paddingLeft: 36, height: 38 }}
@@ -772,22 +775,22 @@ export function CurriculumClient({
         gap: '1rem',
         marginBottom: '2rem',
       }}>
-        <div className="glass-card" style={{ padding: '1rem', textAlign: 'center' }}>
+        <div data-liquid-glass="regular" className="glass-card" style={{ padding: '1rem', textAlign: 'center' }}>
           <BookOpen size={20} color="#4f46e5" style={{ margin: '0 auto 4px' }} />
           <div style={{ fontSize: '1.5rem', fontWeight: 800 }}>{filteredSubjects.length}</div>
           <div style={{ fontSize: '0.6875rem', color: 'var(--text-tertiary)' }}>Total Subjects</div>
         </div>
-        <div className="glass-card" style={{ padding: '1rem', textAlign: 'center' }}>
+        <div data-liquid-glass="regular" className="glass-card" style={{ padding: '1rem', textAlign: 'center' }}>
           <Award size={20} color="#e11d48" style={{ margin: '0 auto 4px' }} />
           <div style={{ fontSize: '1.5rem', fontWeight: 800 }}>{totalCredits}</div>
           <div style={{ fontSize: '0.6875rem', color: 'var(--text-tertiary)' }}>Total Credits</div>
         </div>
-        <div className="glass-card" style={{ padding: '1rem', textAlign: 'center' }}>
+        <div data-liquid-glass="regular" className="glass-card" style={{ padding: '1rem', textAlign: 'center' }}>
           <GraduationCap size={20} color="#10b981" style={{ margin: '0 auto 4px' }} />
           <div style={{ fontSize: '1.5rem', fontWeight: 800 }}>{totalSemesters}</div>
           <div style={{ fontSize: '0.6875rem', color: 'var(--text-tertiary)' }}>Semesters</div>
         </div>
-        <div className="glass-card" style={{ padding: '1rem', textAlign: 'center' }}>
+        <div data-liquid-glass="regular" className="glass-card" style={{ padding: '1rem', textAlign: 'center' }}>
           <Clock size={20} color="#f59e0b" style={{ margin: '0 auto 4px' }} />
           <div style={{ fontSize: '1.5rem', fontWeight: 800 }}>{totalHours}</div>
           <div style={{ fontSize: '0.6875rem', color: 'var(--text-tertiary)' }}>Total Hours</div>
@@ -796,7 +799,7 @@ export function CurriculumClient({
 
       {/* Loading state */}
       {loading ? (
-        <div className="glass-card" style={{ padding: '3rem', textAlign: 'center' }}>
+        <div data-liquid-glass="regular" className="glass-card" style={{ padding: '3rem', textAlign: 'center' }}>
           <div className="skeleton" style={{ height: 28, width: '40%', margin: '0 auto 1rem auto' }} />
           <div className="skeleton" style={{ height: 80, width: '90%', margin: '0 auto' }} />
         </div>
@@ -807,7 +810,7 @@ export function CurriculumClient({
             .map(([sem, semSubjects]) => {
               const semCredits = semSubjects.reduce((s, sub) => s + sub.credits, 0)
               return (
-                <div key={sem} className="glass-card" style={{ padding: '1.5rem' }}>
+                <div data-liquid-glass="regular" key={sem} className="glass-card" style={{ padding: '1.5rem' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                     <h2 style={{ fontSize: '1.125rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
                       <span style={{
@@ -815,7 +818,7 @@ export function CurriculumClient({
                         height: 28,
                         borderRadius: 'var(--radius-sm)',
                         background: 'rgba(79, 70, 229, 0.1)',
-                        color: '#4f46e5',
+                        color: 'var(--lg-accent)',
                         display: 'inline-flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -827,10 +830,10 @@ export function CurriculumClient({
                       Semester {sem}
                     </h2>
                     <div style={{ display: 'flex', gap: 6 }}>
-                      <span className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
+                      <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
                         {semSubjects.length} subjects · {semCredits} credits
                       </span>
-                      <span className="badge badge-maroon" style={{ fontSize: '0.6875rem' }}>
+                      <span data-liquid-glass="thin" className="badge badge-maroon" style={{ fontSize: '0.6875rem' }}>
                         {branchDisplayName}
                       </span>
                     </div>
@@ -855,7 +858,7 @@ export function CurriculumClient({
                           return (
                             <tr key={sub.id} style={{ borderBottom: '1px solid var(--border-light)' }}>
                               <td style={{ padding: '0.625rem 0.5rem', verticalAlign: 'top' }}>
-                                <span className="badge badge-maroon" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
+                                <span data-liquid-glass="thin" className="badge badge-maroon" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
                                   {sub.subject_code}
                                 </span>
                               </td>
@@ -881,7 +884,7 @@ export function CurriculumClient({
                                   </div>
                                 )}
                               </td>
-                              <td style={{ padding: '0.625rem 0.5rem', textAlign: 'center', fontWeight: 700, color: '#9b1c31', verticalAlign: 'top' }}>
+                              <td style={{ padding: '0.625rem 0.5rem', textAlign: 'center', fontWeight: 700, color: 'var(--lg-rose)', verticalAlign: 'top' }}>
                                 {sub.credits}
                               </td>
                               <td style={{ padding: '0.625rem 0.5rem', textAlign: 'center', verticalAlign: 'top' }}>
@@ -914,7 +917,7 @@ export function CurriculumClient({
             })}
         </div>
       ) : (
-        <div className="glass-card" style={{ textAlign: 'center', padding: '4rem 2rem' }}>
+        <div data-liquid-glass="regular" className="glass-card" style={{ textAlign: 'center', padding: '4rem 2rem' }}>
           <GraduationCap size={40} color="var(--text-tertiary)" style={{ margin: '0 auto 1rem auto' }} />
           <h2 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.5rem' }}>No Subjects Configured Yet</h2>
           <p style={{ fontSize: '0.875rem', color: 'var(--text-tertiary)' }}>

@@ -194,7 +194,7 @@ export default async function DashboardPage() {
       {/* =========================================================================
           1. WELCOME HERO SECTION (Soft Pastel Glass Overlay + Gradient Mesh)
           ========================================================================= */}
-      <section
+      <section data-liquid-glass="regular"
         className="hero-modern"
         style={{
           display: 'flex',
@@ -205,7 +205,7 @@ export default async function DashboardPage() {
       >
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
           <div>
-            <div
+            <div data-liquid-glass="thin"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -256,7 +256,7 @@ export default async function DashboardPage() {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-            <Link
+            <Link data-liquid-glass="thin"
               href="/notes"
               className="btn btn-primary"
               style={{ borderRadius: 'var(--radius-full)', padding: '0.65rem 1.35rem' }}
@@ -264,7 +264,7 @@ export default async function DashboardPage() {
               <FileText size={16} />
               <span>Study Notes</span>
             </Link>
-            <Link
+            <Link data-liquid-glass="thin"
               href="/attendance"
               className="btn btn-secondary"
               style={{ borderRadius: 'var(--radius-full)', padding: '0.65rem 1.35rem' }}
@@ -287,7 +287,7 @@ export default async function DashboardPage() {
         }}
       >
         {/* Stat 1: Enrolled Subjects */}
-        <div className="glass-card" style={{ display: 'flex', alignItems: 'center', gap: '1.15rem' }}>
+        <div data-liquid-glass="regular" className="glass-card" style={{ display: 'flex', alignItems: 'center', gap: '1.15rem' }}>
           <div
             style={{
               width: 52,
@@ -329,7 +329,7 @@ export default async function DashboardPage() {
         </div>
 
         {/* Stat 2: Attendance Score */}
-        <div className="glass-card" style={{ display: 'flex', alignItems: 'center', gap: '1.15rem' }}>
+        <div data-liquid-glass="regular" className="glass-card" style={{ display: 'flex', alignItems: 'center', gap: '1.15rem' }}>
           <div
             style={{
               width: 52,
@@ -362,7 +362,7 @@ export default async function DashboardPage() {
                   ? attendanceMetrics.formattedPercentage
                   : `${studentTarget}%`}
               </span>
-              <span
+              <span data-liquid-glass="thin"
                 className={`badge ${
                   !attendanceMetrics?.hasRecords
                     ? 'badge-blue'
@@ -391,7 +391,7 @@ export default async function DashboardPage() {
         </div>
 
         {/* Stat 3: Semester Credit Load */}
-        <div className="glass-card" style={{ display: 'flex', alignItems: 'center', gap: '1.15rem' }}>
+        <div data-liquid-glass="regular" className="glass-card" style={{ display: 'flex', alignItems: 'center', gap: '1.15rem' }}>
           <div
             style={{
               width: 52,
@@ -431,7 +431,7 @@ export default async function DashboardPage() {
         </div>
 
         {/* Stat 4: Verified Resources */}
-        <div className="glass-card" style={{ display: 'flex', alignItems: 'center', gap: '1.15rem' }}>
+        <div data-liquid-glass="regular" className="glass-card" style={{ display: 'flex', alignItems: 'center', gap: '1.15rem' }}>
           <div
             style={{
               width: 52,
@@ -442,7 +442,7 @@ export default async function DashboardPage() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#D44E9B',
+              color: 'var(--lg-rose)',
               flexShrink: 0,
               boxShadow: '0 4px 14px rgba(243, 169, 213, 0.25)',
             }}
@@ -482,7 +482,7 @@ export default async function DashboardPage() {
         }}
       >
         {/* Column Left: Enrolled Semester Subjects */}
-        <div className="glass-card" style={{ display: 'flex', flexDirection: 'column' }}>
+        <div data-liquid-glass="regular" className="glass-card" style={{ display: 'flex', flexDirection: 'column' }}>
           <div
             style={{
               display: 'flex',
@@ -518,7 +518,7 @@ export default async function DashboardPage() {
           {semesterSubjects.length > 0 ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               {semesterSubjects.map((sub) => (
-                <Link
+                <Link data-liquid-glass="regular"
                   key={sub.id}
                   href={`/notes?branch=${profile?.branch_id}&subject=${sub.id}`}
                   style={{
@@ -581,7 +581,7 @@ export default async function DashboardPage() {
               <p style={{ fontSize: '0.8125rem', margin: '4px 0 16px 0' }}>
                 Select your branch and semester in the syllabus section to view your courses.
               </p>
-              <Link href="/syllabus" className="btn btn-primary" style={{ fontSize: '0.8125rem' }}>
+              <Link data-liquid-glass="thin" href="/syllabus" className="btn btn-primary" style={{ fontSize: '0.8125rem' }}>
                 View Branch Syllabus
               </Link>
             </div>
@@ -589,7 +589,7 @@ export default async function DashboardPage() {
         </div>
 
         {/* Column Right: Attendance Visual Progress & Quick Status */}
-        <div className="glass-card" style={{ display: 'flex', flexDirection: 'column' }}>
+        <div data-liquid-glass="regular" className="glass-card" style={{ display: 'flex', flexDirection: 'column' }}>
           <div
             style={{
               display: 'flex',
@@ -715,7 +715,7 @@ export default async function DashboardPage() {
           </div>
 
           <div style={{ marginTop: 'auto', display: 'flex', gap: '0.75rem' }}>
-            <Link
+            <Link data-liquid-glass="thin"
               href="/attendance"
               className="btn btn-primary"
               style={{ flex: 1, fontSize: '0.8125rem', borderRadius: 'var(--radius-full)' }}
@@ -730,7 +730,7 @@ export default async function DashboardPage() {
       {/* =========================================================================
           4. ACADEMIC MODULES QUICK NAV (8 Pastel Glass Cards)
           ========================================================================= */}
-      <section className="glass-card">
+      <section data-liquid-glass="regular" className="glass-card">
         <div
           style={{
             display: 'flex',
@@ -757,7 +757,7 @@ export default async function DashboardPage() {
           {quickLinks.map((link) => {
             const Icon = link.icon
             return (
-              <Link
+              <Link data-liquid-glass="regular"
                 key={link.href}
                 href={link.href}
                 style={{
@@ -815,7 +815,7 @@ export default async function DashboardPage() {
         }}
       >
         {/* Academic Calendar Reminders */}
-        <div className="glass-card">
+        <div data-liquid-glass="regular" className="glass-card">
           <div
             style={{
               display: 'flex',
@@ -899,7 +899,7 @@ export default async function DashboardPage() {
         </div>
 
         {/* Recently Added Study Notes */}
-        <div className="glass-card">
+        <div data-liquid-glass="regular" className="glass-card">
           <div
             style={{
               display: 'flex',
@@ -919,7 +919,7 @@ export default async function DashboardPage() {
           {catalogStats.recentNotes && catalogStats.recentNotes.length > 0 ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               {catalogStats.recentNotes.map((note) => (
-                <Link
+                <Link data-liquid-glass="regular"
                   key={note.id}
                   href="/notes"
                   style={{

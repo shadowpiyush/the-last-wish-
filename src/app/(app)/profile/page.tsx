@@ -264,7 +264,7 @@ export default function ProfilePage() {
       </div>
 
       {/* Profile Card */}
-      <div className="glass-card" style={{ padding: '2rem', marginBottom: '1.5rem' }}>
+      <div data-liquid-glass="regular" className="glass-card" style={{ padding: '2rem', marginBottom: '1.5rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', marginBottom: '2rem', flexWrap: 'wrap' }}>
           <div style={{
             width: 72,
@@ -296,7 +296,7 @@ export default function ProfilePage() {
             ) : (
               (profile?.full_name || user.email || 'U').charAt(0).toUpperCase()
             )}
-            <button
+            <button data-liquid-glass="regular"
               type="button"
               onClick={() => avatarInputRef.current?.click()}
               aria-label="Choose a profile picture"
@@ -324,20 +324,20 @@ export default function ProfilePage() {
             </h2>
             <p style={{ fontSize: '0.8125rem', color: 'var(--text-tertiary)' }}>{user.email}</p>
             <div style={{ display: 'flex', gap: 6, marginTop: 8, flexWrap: 'wrap' }}>
-              <span className={`badge ${profile?.role === 'admin' ? 'badge-indigo' : 'badge-green'}`} style={{ fontSize: '0.625rem' }}>
+              <span data-liquid-glass="thin" className={`badge ${profile?.role === 'admin' ? 'badge-indigo' : 'badge-green'}`} style={{ fontSize: '0.625rem' }}>
                 {profile?.role === 'admin' ? '🛡 Admin' : '🎓 Student'}
               </span>
               {currentProgObj && (
-                <span className="badge badge-maroon" style={{ fontSize: '0.625rem' }}>
+                <span data-liquid-glass="thin" className="badge badge-maroon" style={{ fontSize: '0.625rem' }}>
                   {currentProgObj.short_code}
                 </span>
               )}
               {currentBranchObj && (
-                <span className="badge badge-neutral" style={{ fontSize: '0.625rem' }}>
+                <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.625rem' }}>
                   [{currentBranchObj.code}] {currentBranchObj.name}
                 </span>
               )}
-              <span className="badge badge-indigo" style={{ fontSize: '0.625rem' }}>
+              <span data-liquid-glass="thin" className="badge badge-indigo" style={{ fontSize: '0.625rem' }}>
                 Year {profile?.current_year || currentYear} · Sem {profile?.current_semester || currentSemester}
               </span>
             </div>
@@ -350,17 +350,17 @@ export default function ProfilePage() {
                 onChange={handleAvatarSelect}
                 style={{ display: 'none' }}
               />
-              <button type="button" className="btn btn-secondary" onClick={() => avatarInputRef.current?.click()} disabled={avatarUploading} style={{ fontSize: '0.75rem', padding: '0.45rem 0.7rem' }}>
+              <button data-liquid-glass="thin" type="button" className="btn btn-secondary" onClick={() => avatarInputRef.current?.click()} disabled={avatarUploading} style={{ fontSize: '0.75rem', padding: '0.45rem 0.7rem' }}>
                 <Camera size={14} /> {profile?.profile_picture_url || avatarPreviewUrl ? 'Change photo' : 'Upload photo'}
               </button>
               {avatarFile && (
-                <button type="button" className="btn btn-primary" onClick={handleAvatarUpload} disabled={avatarUploading} style={{ fontSize: '0.75rem', padding: '0.45rem 0.7rem' }}>
+                <button data-liquid-glass="thin" type="button" className="btn btn-primary" onClick={handleAvatarUpload} disabled={avatarUploading} style={{ fontSize: '0.75rem', padding: '0.45rem 0.7rem' }}>
                   {avatarUploading ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
                   {avatarUploading ? 'Uploading…' : 'Save photo'}
                 </button>
               )}
               {profile?.profile_picture_url && !avatarFile && (
-                <button type="button" className="btn btn-secondary" onClick={handleAvatarRemove} disabled={avatarUploading} style={{ fontSize: '0.75rem', padding: '0.45rem 0.7rem' }}>
+                <button data-liquid-glass="thin" type="button" className="btn btn-secondary" onClick={handleAvatarRemove} disabled={avatarUploading} style={{ fontSize: '0.75rem', padding: '0.45rem 0.7rem' }}>
                   {avatarUploading ? <Loader2 size={14} className="animate-spin" /> : <Trash2 size={14} />}
                   Remove
                 </button>
@@ -396,7 +396,7 @@ export default function ProfilePage() {
               <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                 <User size={13} /> Full Name
               </label>
-              <input
+              <input data-liquid-glass="thin"
                 className="form-input"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
@@ -409,7 +409,7 @@ export default function ProfilePage() {
               <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                 <Mail size={13} /> Email (Verified)
               </label>
-              <input
+              <input data-liquid-glass="thin"
                 className="form-input"
                 value={user.email || ''}
                 disabled
@@ -420,11 +420,11 @@ export default function ProfilePage() {
             <div className="form-group">
               <label className="form-label" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                  <Phone size={13} /> Mobile Number <span style={{ color: '#ef4444' }}>*</span>
+                  <Phone size={13} /> Mobile Number <span style={{ color: 'var(--lg-rose)' }}>*</span>
                 </span>
                 <span style={{ fontSize: '0.6875rem', color: 'var(--text-tertiary)' }}>10-digit Indian Mobile</span>
               </label>
-              <input
+              <input data-liquid-glass="thin"
                 type="tel"
                 className="form-input"
                 value={mobile}
@@ -438,7 +438,7 @@ export default function ProfilePage() {
               <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                 <GraduationCap size={13} /> Degree Program
               </label>
-              <select
+              <select data-liquid-glass="thin"
                 className="form-select"
                 value={programId}
                 onChange={(e) => handleProgramChange(e.target.value)}
@@ -453,7 +453,7 @@ export default function ProfilePage() {
 
             <div className="form-group">
               <label className="form-label">Branch / Specialization</label>
-              <select
+              <select data-liquid-glass="thin"
                 className="form-select"
                 value={branchId}
                 onChange={(e) => setBranchId(e.target.value)}
@@ -469,7 +469,7 @@ export default function ProfilePage() {
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
               <div className="form-group">
                 <label className="form-label">Academic Year</label>
-                <select
+                <select data-liquid-glass="thin"
                   className="form-select"
                   value={currentYear}
                   onChange={(e) => {
@@ -488,7 +488,7 @@ export default function ProfilePage() {
 
               <div className="form-group">
                 <label className="form-label">Semester</label>
-                <select
+                <select data-liquid-glass="thin"
                   className="form-select"
                   value={currentSemester}
                   onChange={(e) => setCurrentSemester(Number(e.target.value))}
@@ -500,7 +500,7 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          <button
+          <button data-liquid-glass="thin"
             type="submit"
             className="btn btn-primary"
             disabled={saving}
@@ -520,7 +520,7 @@ export default function ProfilePage() {
       </div>
 
       {/* Security Section */}
-      <div className="glass-card" style={{ padding: '2rem', marginBottom: '1.5rem' }}>
+      <div data-liquid-glass="regular" className="glass-card" style={{ padding: '2rem', marginBottom: '1.5rem' }}>
         <h3 style={{ fontSize: '1.125rem', fontWeight: 700, marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: 6 }}>
           <Shield size={18} color="var(--color-accent)" />
           Security Settings
@@ -546,7 +546,7 @@ export default function ProfilePage() {
               <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                 <Lock size={13} /> New Password
               </label>
-              <input
+              <input data-liquid-glass="thin"
                 className="form-input"
                 type="password"
                 value={newPassword}
@@ -560,7 +560,7 @@ export default function ProfilePage() {
               <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                 <Lock size={13} /> Confirm Password
               </label>
-              <input
+              <input data-liquid-glass="thin"
                 className="form-input"
                 type="password"
                 value={confirmPassword}
@@ -571,7 +571,7 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          <button
+          <button data-liquid-glass="thin"
             type="submit"
             className="btn btn-secondary"
             disabled={pwSaving}
@@ -588,7 +588,7 @@ export default function ProfilePage() {
       </div>
 
       {/* Sign Out */}
-      <button
+      <button data-liquid-glass="thin"
         type="button"
         onClick={handleSignOut}
         className="btn btn-secondary"
@@ -601,7 +601,7 @@ export default function ProfilePage() {
           alignItems: 'center',
           justifyContent: 'center',
           gap: 6,
-          color: '#e11d48',
+          color: 'var(--lg-rose)',
           borderColor: 'rgba(225, 29, 72, 0.3)',
         }}
       >

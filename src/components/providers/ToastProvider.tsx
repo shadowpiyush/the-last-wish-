@@ -41,12 +41,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div className="toast-container" aria-live="polite">
         {toasts.map((toast) => (
-          <div key={toast.id} className="toast" role="status">
+          <div data-liquid-glass="regular" key={toast.id} className="toast" role="status">
             {toast.type === 'success' && <CheckCircle2 size={18} color="var(--color-success)" />}
             {toast.type === 'error' && <AlertCircle size={18} color="var(--color-danger)" />}
             {toast.type === 'info' && <Info size={18} color="var(--color-accent)" />}
             <span style={{ flex: 1, fontSize: '0.875rem' }}>{toast.message}</span>
-            <button
+            <button data-liquid-glass="thin"
               onClick={() => removeToast(toast.id)}
               style={{ color: 'var(--text-tertiary)', padding: 2 }}
               aria-label="Close notification"

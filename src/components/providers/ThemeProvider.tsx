@@ -10,7 +10,7 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | null>(null)
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<string>('light')
+  const [theme, setTheme] = useState<string>('dark')
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
@@ -20,7 +20,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       if (saved) {
         setTheme(saved)
       } else {
-        setTheme('light')
+        setTheme('dark')
       }
     })
     return () => window.cancelAnimationFrame(frame)
