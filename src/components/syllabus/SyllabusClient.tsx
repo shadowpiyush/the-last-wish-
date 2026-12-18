@@ -360,12 +360,6 @@ export function SyllabusClient({
         </div>
       </div>
 
-      {branches.some(branch => branch.id === selectedBranch && branch.code === 'LFT') && (
-        <a className="btn btn-secondary" href="/api/storage/stream?bucket=notes&path=syllabi/lft/lt-syllabus-2026-03-23.pdf" target="_blank" rel="noopener noreferrer">
-          Full syllabus and curriculum (PDF)
-        </a>
-      )}
-
       <OfficialDocuments code={branchCode} semester={selectedSemester} />
       {/* Subject list + Syllabus detail */}
       {documentOnly(branchCode) ? null : loading ? (
@@ -529,7 +523,7 @@ export function SyllabusClient({
                   unit.unit_title === 'Advanced Topics and Contemporary Developments' ||
                   unit.description?.startsWith('Core theoretical framework, fundamental laws')
                 ) ? (
-                  <SubjectReference entry={official} semester={selectedSemester} subject={syllabusDetail.subject.subject_code} />
+                  <SubjectReference entry={official} subject={syllabusDetail.subject.subject_code} />
                 ) : <>
                 {/* Units & Topics Accordion */}
                 <h3
@@ -821,7 +815,7 @@ export function SyllabusClient({
                 </div>
               </div>
             </div>
-          ) : official?.pages.length ? null : (
+          ) : official ? null : (
             /* Curriculum not available — Section 19 mandate */
             <div data-liquid-glass="regular" className="glass-card" style={{ textAlign: 'center', padding: '4rem 2rem' }}>
               <BookOpen
@@ -853,7 +847,7 @@ export function SyllabusClient({
             </div>
           )}
         </>
-      ) : (
+      ) : official ? null : (
         <div data-liquid-glass="regular" className="glass-card" style={{ textAlign: 'center', padding: '4rem 2rem' }}>
           <BookOpen
             size={40}

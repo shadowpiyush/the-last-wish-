@@ -302,30 +302,6 @@ export function CurriculumClient({
                   }}
                 >
                   <span>[{b.code}] {b.name}</span>
-                  {isOfficialCurriculum && (
-                    <span data-liquid-glass="thin"
-                      style={{
-                        fontSize: '0.625rem',
-                        padding: '1px 5px',
-                        borderRadius: 'var(--radius-full)',
-                        background: isSelected ? 'var(--lg-active)' : 'rgba(118, 80, 245, 0.15)',
-                        color: isSelected ? '#ffffff' : 'var(--color-accent)',
-                        fontWeight: 700,
-                      }}
-                    >
-                      {b.code === 'LFT'
-                        ? '2025-26'
-                        : b.code === 'BBA'
-                        ? '2024-25'
-                        : b.code === 'MDS'
-                        ? '2023-24'
-                        : b.code === 'CE'
-                        ? '2022-23 / 23-24'
-                        : (b.code === 'CHE' || b.code === 'BC')
-                        ? '2022-23'
-                        : 'NEP 2020'}
-                    </span>
-                  )}
                 </button>
               )
             })}
@@ -350,9 +326,6 @@ export function CurriculumClient({
                 <span data-liquid-glass="thin" className="badge badge-indigo" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
                   <Sparkles size={11} style={{ display: 'inline', marginRight: 3 }} />
                   Official HBTU NEP 2020 Curriculum
-                </span>
-                <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
-                  Academic Session: 2026-27
                 </span>
               </div>
               <h2 style={{ fontSize: '1.125rem', fontWeight: 800, fontFamily: 'var(--font-display)', margin: 0 }}>
@@ -446,9 +419,6 @@ export function CurriculumClient({
             <span data-liquid-glass="thin" className="badge badge-maroon" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
               Official Evaluation Scheme
             </span>
-            <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
-              Applicable from Session 2025-26
-            </span>
           </div>
           <h2 style={{ fontSize: '1.125rem', fontWeight: 800, fontFamily: 'var(--font-display)', margin: 0 }}>
             Department of Leather and Fashion Technology
@@ -456,9 +426,6 @@ export function CurriculumClient({
           <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', marginTop: 4, marginBottom: 0 }}>
             B. Tech. Chemical Technology - Leather and Fashion Technology · Semester Wise Course Structure & Evaluation Scheme · Total: 180 Credits
           </p>
-          <a className="btn btn-secondary" href="/api/storage/stream?bucket=notes&path=syllabi/lft/lt-syllabus-2026-03-23.pdf#page=4" target="_blank" rel="noopener noreferrer">
-            Curriculum and evaluation scheme (PDF)
-          </a>
         </div>
       )}
 
@@ -479,9 +446,6 @@ export function CurriculumClient({
                 <span data-liquid-glass="thin" className="badge badge-amber" style={{ fontSize: '0.6875rem', fontWeight: 700, background: 'rgba(245, 158, 11, 0.15)', color: 'var(--lg-amber)' }}>
                   <Sparkles size={11} style={{ display: 'inline', marginRight: 3 }} />
                   Official Study & Evaluation Scheme with Syllabus
-                </span>
-                <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
-                  Academic Session: 2024-25
                 </span>
               </div>
               <h2 style={{ fontSize: '1.125rem', fontWeight: 800, fontFamily: 'var(--font-display)', margin: 0 }}>
@@ -552,9 +516,6 @@ export function CurriculumClient({
                 <span data-liquid-glass="thin" className="badge badge-sky" style={{ fontSize: '0.6875rem', fontWeight: 700, background: 'rgba(2, 132, 199, 0.15)', color: 'var(--lg-blue)' }}>
                   <Sparkles size={11} style={{ display: 'inline', marginRight: 3 }} />
                   Official Study & Evaluation Scheme (HBTU)
-                </span>
-                <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
-                  With effect from Session 2023-2024
                 </span>
               </div>
               <h2 style={{ fontSize: '1.125rem', fontWeight: 800, fontFamily: 'var(--font-display)', margin: 0 }}>
@@ -640,9 +601,6 @@ export function CurriculumClient({
               <Sparkles size={11} style={{ display: 'inline', marginRight: 3 }} />
               Official Course Structure & Evaluation Scheme
             </span>
-            <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
-              Effective from Session 2022-23 for new entrants
-            </span>
           </div>
           <h2 style={{ fontSize: '1.125rem', fontWeight: 800, fontFamily: 'var(--font-display)', margin: 0 }}>
             Department of Chemical Engineering · School of Chemical Technology
@@ -669,9 +627,6 @@ export function CurriculumClient({
               <Sparkles size={11} style={{ display: 'inline', marginRight: 3 }} />
               Official Scheme of Evaluation & Syllabus
             </span>
-            <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
-              Effective from Session 2022-23 / 2023-24 onwards
-            </span>
           </div>
           <h2 style={{ fontSize: '1.125rem', fontWeight: 800, fontFamily: 'var(--font-display)', margin: 0 }}>
             Department of Civil Engineering · School of Engineering
@@ -697,9 +652,6 @@ export function CurriculumClient({
             <span data-liquid-glass="thin" className="badge badge-purple" style={{ fontSize: '0.6875rem', fontWeight: 700, background: 'rgba(124, 58, 237, 0.15)', color: 'var(--lg-accent)' }}>
               <Sparkles size={11} style={{ display: 'inline', marginRight: 3 }} />
               Official Course Structure & Evaluation Scheme
-            </span>
-            <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
-              Effective from Session 2022-23 for new entrants
             </span>
           </div>
           <h2 style={{ fontSize: '1.125rem', fontWeight: 800, fontFamily: 'var(--font-display)', margin: 0 }}>

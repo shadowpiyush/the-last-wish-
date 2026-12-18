@@ -3,13 +3,13 @@ import { useEffect, useState } from 'react'
 import catalog from './hbtu.json'
 
 type Entry = (typeof catalog)[keyof typeof catalog]
-type Index = Record<string, { text: string; width: number; height: number }>
+type Table = { width: number; height: number; text: string }
+type Section = { page: number; title: string; text: string }
 
 export function officialEntry(code?: string): Entry | undefined {
   return code && Object.hasOwn(catalog, code) ? catalog[code as keyof typeof catalog] : undefined
 }
 
-// Other branches have semester tables in the PDFs but no complete subject import.
 export function documentOnly(code?: string) {
   return !!officialEntry(code)?.pages.length && !['CSE', 'AIML', 'CE', 'CHE', 'BC'].includes(code!)
 }
@@ -18,80 +18,134 @@ function normalize(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9]/g, '')
 }
 
+// The files contain extracted text, separate from the semester tables.
+const readings: Record<string, string> = {
+  'programming-2026': 'First-year programming',
+  'cse-syllabus-2026': 'Computer Science and Engineering',
+  'it-syllabus-2023': 'Information Technology · earlier scheme',
+  'bc-syllabus': 'Biochemical Engineering',
+  'ce-2023': 'Civil Engineering · semesters 3–8',
+  'ce-2022': 'Civil Engineering · earlier full programme',
+  'me-2026': 'Mechanical Engineering · semesters 1–2',
+  'me-2022': 'Mechanical Engineering · earlier full programme',
+  'et-syllabus': 'Electronics Engineering',
+  'che-2022': 'Chemical Engineering',
+  'ee-2022': 'Electrical Engineering',
+  'ft-2022': 'Food Technology',
+  'ot-2022': 'Oil Technology',
+  'pl-2022': 'Plastic Technology',
+  'pt-2022': 'Paint Technology',
+  pharmacy: 'Pharmacy Council of India · national syllabus reference',
+  leather: 'Leather and Fashion Technology',
+}
+
+function useExtract<T>(file: string) {
+  const [data, setData] = useState<T[] | null>()
+  useEffect(() => {
+    const controller = new AbortController()
+    fetch('/hbtu/inline/' + file + '.json', { signal: controller.signal })
+      .then(response => {
+        if (!response.ok) throw new Error('Unavailable')
+        return response.json()
+      })
+      .then(rows => { if (!controller.signal.aborted) setData(rows) })
+      .catch(() => { if (!controller.signal.aborted) setData(null) })
+    return () => controller.abort()
+  }, [file])
+  return data
+}
+
+function TextReader({ file, start }: { file: string; start?: number }) {
+  const rows = useExtract<Section>(file)
+  const [query, setQuery] = useState('')
+  const [selected, setSelected] = useState(start)
+  if (!rows) return <p role="status">{rows === null ? 'Could not load syllabus. Close and reopen to retry.' : 'Loading syllabus…'}</p>
+  const matches = query ? rows.filter(row => normalize(row.text).includes(normalize(query))) : rows
+  const index = Math.max(0, matches.findIndex(row => row.page === selected))
+  const current = matches[index]
+  return (
+    <div style={{ marginTop: '0.75rem' }}>
+      <input type="search" className="form-input" aria-label="Search syllabus" placeholder="Search course code, title or topic" value={query}
+        onChange={event => { setQuery(event.target.value); setSelected(undefined) }} />
+      {current ? <>
+        <select className="form-select" aria-label="Syllabus section" style={{ marginTop: '0.5rem' }}
+          value={current.page} onChange={event => setSelected(Number(event.target.value))}>
+          {matches.map(row => <option key={row.page} value={row.page}>{row.page} · {row.title}</option>)}
+        </select>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', margin: '0.75rem 0' }}>
+          <button type="button" className="btn btn-secondary" disabled={!index} onClick={() => setSelected(matches[index - 1].page)}>Previous</button>
+          <span>{index + 1} / {matches.length}</span>
+          <button type="button" className="btn btn-secondary" disabled={index === matches.length - 1} onClick={() => setSelected(matches[index + 1].page)}>Next</button>
+        </div>
+        <article style={{ whiteSpace: 'pre-line', overflowWrap: 'anywhere', lineHeight: 1.65 }}>{current.text}</article>
+      </> : <p>No matching syllabus text.</p>}
+    </div>
+  )
+}
+
+function Reading({ file, start, label }: { file: string; start?: number; label?: string }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <details style={{ marginTop: '0.75rem' }} onToggle={event => setOpen(event.currentTarget.open)}>
+      <summary style={{ cursor: 'pointer' }}>{label || (file === 'pharmacy' ? readings[file] : readings[file] + ' · Syllabus')}</summary>
+      {open && <TextReader file={file} start={start} />}
+    </details>
+  )
+}
+
+function Tables({ code, semester, search }: { code: string; semester?: number; search: string }) {
+  const tables = useExtract<Table>(code)
+  if (!tables) return <p role="status">{tables === null ? 'Could not load semester tables.' : 'Loading semester tables…'}</p>
+  const query = normalize(search)
+  const matches = tables.map((table, i) => ({ ...table, number: i + 1 }))
+    .filter(t => (!semester || t.number === semester) && (!query || normalize(t.text).includes(query)))
+  if (!matches.length) return <p>No matching semester tables.</p>
+  return matches.map(({ number, width, height }) => (
+    <details key={number} open={!!semester || !!query} style={{ marginTop: '0.75rem' }}>
+      <summary style={{ cursor: 'pointer' }}>Semester {number} · Curriculum and evaluation scheme</summary>
+      <div style={{ overflowX: 'auto' }}>
+        <Image unoptimized src={`/hbtu/inline/${code}-${number}.webp`} width={width} height={height}
+          alt={`${code} semester ${number} courses, credits and assessment marks`} style={{ width: '100%', minWidth: 680, height: 'auto' }} />
+      </div>
+    </details>
+  ))
+}
+
 export function OfficialDocuments({ code, semester, search = '' }: {
   code?: string
   semester?: number
   search?: string
 }) {
   const entry = officialEntry(code)
-  const [index, setIndex] = useState<Index>()
-  const hasPages = !!entry?.pages.length
-  useEffect(() => {
-    if (!hasPages || index) return
-    fetch('/hbtu/index.json').then(response => response.json()).then(setIndex).catch(() => {
-      // Direct PDF and university links remain usable without previews.
-    })
-  }, [hasPages, index])
-
-  if (!entry) return null
-  const query = normalize(search)
-  const matches = entry.pages.flatMap(({ file, page }, i) => {
-    if (semester && i + 1 !== semester) return []
-    const key = file + '-' + page
-    const preview = index?.[key]
-    if (query && preview && !normalize(preview.text).includes(query)) return []
-    return [{ file, page, key, preview, number: i + 1 }]
-  })
+  if (!code || (!entry && code !== 'LFT')) return null
+  const files = code === 'LFT' ? ['leather'] : code === 'PHARM' ? ['pharmacy']
+    : entry?.documents.map(doc => doc.file).filter(file => readings[file]) || []
   return (
-    <section className="glass-card" data-liquid-glass="regular" style={{ padding: '1.25rem', marginBottom: '1.5rem' }}>
+    <section key={code} className="glass-card" data-liquid-glass="regular" style={{ padding: '1.25rem', marginBottom: '1.5rem' }}>
       <h3 style={{ marginBottom: '0.75rem' }}>HBTU · {code}</h3>
       {code === 'BT' && <p>Common B.Tech. programming courses only. A Biotechnology-specific scheme has not been verified.</p>}
       {code === 'AIML' && <p>The curriculum covers all eight semesters. The detailed syllabus covers first-year programming only.</p>}
-      {code === 'CSE' && <p>For course codes, use the 2026–27 curriculum. The detailed PDF also contains older codes.</p>}
-      {entry.documents.map(doc => (
-        <div key={doc.file} style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', margin: '0.5rem 0' }}>
-          <a className="btn btn-secondary" href={`/hbtu/${doc.file}.pdf`} target="_blank" rel="noopener noreferrer">{doc.title} (PDF)</a>
-          <a href={doc.source} target="_blank" rel="noopener noreferrer">HBTU source</a>
-        </div>
-      ))}
-      {code === 'PHARM' && (
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
-          <a className="btn btn-secondary" href="/hbtu/pharm-2024.pdf#page=6" target="_blank" rel="noopener noreferrer">HBTU courses and credits (PDF)</a>
-          <a className="btn btn-secondary" href="https://pci.gov.in/documents/1277/Syllabus_B_Pharm_Y4DhvIW.pdf#page=29" target="_blank" rel="noopener noreferrer">PCI syllabus · 2016–17 national reference (PDF)</a>
-        </div>
-      )}
-      {hasPages && !matches.length && <p>No matching semester tables. Check the full PDF for scanned text.</p>}
-      {matches.map(({ file, page, key, preview, number }) => (
-        <details key={code + '-' + number} open={!!semester || !!query} style={{ marginTop: '0.75rem' }}>
-          <summary style={{ cursor: 'pointer' }}>Semester {number} · {entry.documents.find(doc => doc.file === file)?.title} · p. {page}</summary>
-          <a href={`/hbtu/${file}.pdf#page=${page}`} target="_blank" rel="noopener noreferrer">
-            Open evaluation scheme (PDF)
-            {preview && <Image unoptimized src={`/hbtu/${key}.webp`} alt={`${code} semester ${number} evaluation scheme, page ${page}`} width={preview.width} height={preview.height} style={{ width: '100%', height: 'auto' }} />}
-          </a>
-        </details>
-      ))}
+      {code === 'CSE' && <p>Use the semester tables for course codes. The detailed syllabus also contains older codes.</p>}
+      {files.map(file => <Reading key={file + semester} file={file} start={file === 'programming-2026' && semester === 2 ? 7 : undefined} />)}
+      {code === 'PHARM' && <details style={{ marginTop: '0.75rem' }}>
+        <summary style={{ cursor: 'pointer' }}>HBTU courses and credits</summary>
+        {[6, 7, 8, 9].map(n => <Image key={n} unoptimized src={`/hbtu/inline/credits-${n}.webp`} alt={`B.Pharm credit table ${n - 5}`}
+          width={1500} height={2100} style={{ width: '100%', height: 'auto' }} />)}
+      </details>}
+      {!!entry?.pages.length && <Tables code={code} semester={semester} search={search} />}
     </section>
   )
 }
 
-// Only link to a specific syllabus page where the document's course code matches.
 const subjectPages: Record<string, Record<string, number>> = {
   'programming-2026': { DCS101: 3, DCS201: 7 },
   'che-2022': { NCH201: 9, NCH202: 18, NCH303: 29, NCH309: 35, NCH302: 37, NCH304: 39, NCH402: 84 },
   'bc-syllabus': { NBE303: 17, NBE307: 21, NBE304: 24, NBE401: 32, NBE413: 44, NBE421: 53, NBE423: 54, OBE402: 62, NBE408: 64 },
 }
 
-export function SubjectReference({ entry, semester, subject }: { entry: Entry; semester: number; subject: string }) {
+export function SubjectReference({ entry, subject }: { entry: Entry; subject: string }) {
   const code = normalize(subject).toUpperCase()
   const document = entry.documents.find(doc => subjectPages[doc.file]?.[code])
-  const target = document
-    ? { file: document.file, page: subjectPages[document.file][code] }
-    : entry.pages[semester - 1]
-  if (!target) return null
-  return (
-    <a className="btn btn-secondary" target="_blank" rel="noopener noreferrer"
-      href={`/hbtu/${target.file}.pdf#page=${target.page}`}>
-      {document ? subject + ' syllabus' : 'Semester ' + semester + ' evaluation scheme'} (PDF)
-    </a>
-  )
+  if (!document) return <p>See the semester table above for {subject}.</p>
+  return <Reading key={code} file={document.file} start={subjectPages[document.file][code]} label={subject + ' syllabus'} />
 }
