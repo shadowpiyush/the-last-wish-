@@ -356,6 +356,12 @@ export function SyllabusClient({
         </div>
       </div>
 
+      {branches.some(branch => branch.id === selectedBranch && branch.code === 'LFT') && (
+        <a className="btn btn-secondary" href="/api/storage/stream?bucket=notes&path=syllabi/lft/lt-syllabus-2026-03-23.pdf" target="_blank" rel="noopener noreferrer">
+          Full syllabus and curriculum (PDF)
+        </a>
+      )}
+
       {/* Subject list + Syllabus detail */}
       {loading ? (
         <div data-liquid-glass="regular" className="glass-card" style={{ padding: '3rem', textAlign: 'center' }}>

@@ -457,8 +457,11 @@ export function CurriculumClient({
             Department of Leather and Fashion Technology
           </h2>
           <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', marginTop: 4, marginBottom: 0 }}>
-            B. Tech. Chemical Technology - Leather and Fashion Technology · Semester Wise Course Structure & Evaluation Scheme · Total: 178 Credits
+            B. Tech. Chemical Technology - Leather and Fashion Technology · Semester Wise Course Structure & Evaluation Scheme · Total: 180 Credits
           </p>
+          <a className="btn btn-secondary" href="/api/storage/stream?bucket=notes&path=syllabi/lft/lt-syllabus-2026-03-23.pdf#page=4" target="_blank" rel="noopener noreferrer">
+            Curriculum and evaluation scheme (PDF)
+          </a>
         </div>
       )}
 
