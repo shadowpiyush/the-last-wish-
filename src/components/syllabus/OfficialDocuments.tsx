@@ -54,6 +54,12 @@ export function OfficialDocuments({ code, semester, search = '' }: {
           <a href={doc.source} target="_blank" rel="noopener noreferrer">HBTU source</a>
         </div>
       ))}
+      {code === 'PHARM' && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+          <a className="btn btn-secondary" href="/hbtu/pharm-2024.pdf#page=6" target="_blank" rel="noopener noreferrer">HBTU courses and credits (PDF)</a>
+          <a className="btn btn-secondary" href="https://pci.gov.in/documents/1277/Syllabus_B_Pharm_Y4DhvIW.pdf#page=29" target="_blank" rel="noopener noreferrer">PCI syllabus · 2016–17 national reference (PDF)</a>
+        </div>
+      )}
       {hasPages && !matches.length && <p>No matching semester tables. Check the full PDF for scanned text.</p>}
       {matches.map(({ file, page, key, preview, number }) => (
         <details key={code + '-' + number} open={!!semester || !!query} style={{ marginTop: '0.75rem' }}>

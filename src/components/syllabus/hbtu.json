@@ -612,5 +612,48 @@
       }
     ],
     "pages": []
+  },
+  "PHARM": {
+    "documents": [
+      {
+        "file": "pharm-2024",
+        "title": "B.Pharm curriculum and evaluation scheme · 2024–25",
+        "source": "https://hbtu.ac.in/GO/Ordinances%20for%20B.Pharm._compressed.pdf"
+      }
+    ],
+    "pages": [
+      {
+        "file": "pharm-2024",
+        "page": 11
+      },
+      {
+        "file": "pharm-2024",
+        "page": 12
+      },
+      {
+        "file": "pharm-2024",
+        "page": 13
+      },
+      {
+        "file": "pharm-2024",
+        "page": 14
+      },
+      {
+        "file": "pharm-2024",
+        "page": 15
+      },
+      {
+        "file": "pharm-2024",
+        "page": 16
+      },
+      {
+        "file": "pharm-2024",
+        "page": 17
+      },
+      {
+        "file": "pharm-2024",
+        "page": 18
+      }
+    ]
   }
 }
