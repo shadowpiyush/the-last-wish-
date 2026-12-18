@@ -1,5 +1,6 @@
 'use client'
 
+import { OfficialDocuments, documentOnly, officialEntry } from '@/components/syllabus/OfficialDocuments'
 import { useState, useEffect } from 'react'
 import {
   GraduationCap,
@@ -266,14 +267,10 @@ export function CurriculumClient({
             {branches.map((b) => {
               const isSelected = selectedBranch === b.id
               const isOfficialCurriculum =
-                b.code === 'CSE' ||
-                b.code === 'AIML' ||
+                !!officialEntry(b.code)?.pages.length ||
                 b.code === 'LFT' ||
                 b.code === 'BBA' ||
-                b.code === 'MDS' ||
-                b.code === 'CHE' ||
-                b.code === 'CE' ||
-                b.code === 'BC'
+                b.code === 'MDS'
 
               return (
                 <button data-liquid-glass="thin"
@@ -771,6 +768,8 @@ export function CurriculumClient({
         </div>
       </div>
 
+      <OfficialDocuments code={currentBranch?.code} search={searchQuery} />
+      {!documentOnly(currentBranch?.code) && <>
       {/* Summary stats */}
       <div style={{
         display: 'grid',
@@ -928,6 +927,7 @@ export function CurriculumClient({
           </p>
         </div>
       )}
+      </>}
     </div>
   )
 }

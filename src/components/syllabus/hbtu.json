@@ -1,0 +1,616 @@
+{
+  "CSE": {
+    "documents": [
+      {
+        "file": "cse-2026",
+        "title": "Curriculum · 2026–27",
+        "source": "https://hbtu.ac.in/naac/CS/B.%20Tech.%20CSE%20%20Course%20C-06222026062954.pdf"
+      },
+      {
+        "file": "programming-2026",
+        "title": "First-year programming · 2026–27",
+        "source": "https://hbtu.ac.in/naac/CS/B.Tech.%201st%20Year%20Course%20C-06222026063347.pdf"
+      },
+      {
+        "file": "cse-syllabus-2026",
+        "title": "Detailed syllabus · 2026–27",
+        "source": "https://hbtu.ac.in/naac/CS/1_Structure%20%20&%20Syllabus%20of%20B.Tech.%20Computer%20Science%20&%20Engg.%20As%20per%20NEP%202020%20(11%20POs%20mapping)%20Effective%20from%20the%20session%202026-27_compressed.pdf"
+      }
+    ],
+    "pages": [
+      {
+        "file": "cse-2026",
+        "page": 3
+      },
+      {
+        "file": "cse-2026",
+        "page": 3
+      },
+      {
+        "file": "cse-2026",
+        "page": 4
+      },
+      {
+        "file": "cse-2026",
+        "page": 4
+      },
+      {
+        "file": "cse-2026",
+        "page": 5
+      },
+      {
+        "file": "cse-2026",
+        "page": 5
+      },
+      {
+        "file": "cse-2026",
+        "page": 6
+      },
+      {
+        "file": "cse-2026",
+        "page": 6
+      }
+    ]
+  },
+  "IT": {
+    "documents": [
+      {
+        "file": "it-2026",
+        "title": "Curriculum · 2026–27",
+        "source": "https://hbtu.ac.in/naac/CS/B.%20Tech.%20IT%20Course%20C-06222026062845.pdf"
+      },
+      {
+        "file": "programming-2026",
+        "title": "First-year programming · 2026–27",
+        "source": "https://hbtu.ac.in/naac/CS/B.Tech.%201st%20Year%20Course%20C-06222026063347.pdf"
+      },
+      {
+        "file": "it-syllabus-2023",
+        "title": "Earlier detailed syllabus · 2023–24",
+        "source": "https://hbtu.ac.in/wp-content/uploads/2024/10/B.Tech-IT-syllabus-23-24.pdf"
+      }
+    ],
+    "pages": [
+      {
+        "file": "it-2026",
+        "page": 3
+      },
+      {
+        "file": "it-2026",
+        "page": 3
+      },
+      {
+        "file": "it-2026",
+        "page": 4
+      },
+      {
+        "file": "it-2026",
+        "page": 4
+      },
+      {
+        "file": "it-2026",
+        "page": 5
+      },
+      {
+        "file": "it-2026",
+        "page": 5
+      },
+      {
+        "file": "it-2026",
+        "page": 6
+      },
+      {
+        "file": "it-2026",
+        "page": 6
+      }
+    ]
+  },
+  "AIML": {
+    "documents": [
+      {
+        "file": "aiml-2026",
+        "title": "Curriculum · 2026–27",
+        "source": "https://hbtu.ac.in/naac/CS/B.%20Tech.%20AI&ML%20%20Course%20C-06222026063102.pdf"
+      },
+      {
+        "file": "programming-2026",
+        "title": "First-year programming · 2026–27",
+        "source": "https://hbtu.ac.in/naac/CS/B.Tech.%201st%20Year%20Course%20C-06222026063347.pdf"
+      }
+    ],
+    "pages": [
+      {
+        "file": "aiml-2026",
+        "page": 3
+      },
+      {
+        "file": "aiml-2026",
+        "page": 3
+      },
+      {
+        "file": "aiml-2026",
+        "page": 4
+      },
+      {
+        "file": "aiml-2026",
+        "page": 4
+      },
+      {
+        "file": "aiml-2026",
+        "page": 5
+      },
+      {
+        "file": "aiml-2026",
+        "page": 5
+      },
+      {
+        "file": "aiml-2026",
+        "page": 6
+      },
+      {
+        "file": "aiml-2026",
+        "page": 6
+      }
+    ]
+  },
+  "BC": {
+    "documents": [
+      {
+        "file": "bc-curriculum",
+        "title": "Curriculum · 2022–23",
+        "source": "https://hbtu.ac.in/wp-content/uploads/2024/10/B.-Tech.-Biochemical-Engineering-Course-Structure-2022-2023.pdf"
+      },
+      {
+        "file": "bc-syllabus",
+        "title": "Detailed syllabus · 2022–23",
+        "source": "https://hbtu.ac.in/wp-content/uploads/2024/10/B.-Tech.-Biochemical-Engineering-Syllabus-2022-2023.pdf"
+      }
+    ],
+    "pages": [
+      {
+        "file": "bc-curriculum",
+        "page": 2
+      },
+      {
+        "file": "bc-curriculum",
+        "page": 3
+      },
+      {
+        "file": "bc-curriculum",
+        "page": 4
+      },
+      {
+        "file": "bc-curriculum",
+        "page": 5
+      },
+      {
+        "file": "bc-curriculum",
+        "page": 6
+      },
+      {
+        "file": "bc-curriculum",
+        "page": 7
+      },
+      {
+        "file": "bc-curriculum",
+        "page": 8
+      },
+      {
+        "file": "bc-curriculum",
+        "page": 9
+      }
+    ]
+  },
+  "CE": {
+    "documents": [
+      {
+        "file": "ce-2023",
+        "title": "Years 2–4 · 2023–24",
+        "source": "https://hbtu.ac.in/CE-Useful-resources/B.Tech._compressed.pdf"
+      },
+      {
+        "file": "ce-2022",
+        "title": "Full programme · 2022–23",
+        "source": "https://hbtu.ac.in/wp-content/uploads/2024/10/B.Tech_.-Course-Structure-and-Curriculum-2022-23.pdf"
+      }
+    ],
+    "pages": [
+      {
+        "file": "ce-2022",
+        "page": 2
+      },
+      {
+        "file": "ce-2022",
+        "page": 2
+      },
+      {
+        "file": "ce-2023",
+        "page": 3
+      },
+      {
+        "file": "ce-2023",
+        "page": 3
+      },
+      {
+        "file": "ce-2023",
+        "page": 4
+      },
+      {
+        "file": "ce-2023",
+        "page": 4
+      },
+      {
+        "file": "ce-2023",
+        "page": 5
+      },
+      {
+        "file": "ce-2023",
+        "page": 5
+      }
+    ]
+  },
+  "ME": {
+    "documents": [
+      {
+        "file": "me-2026",
+        "title": "First year · 2026–27",
+        "source": "https://hbtu.ac.in/syllabus/First%20year%202026-27_%20MED_syllabus_structure.pdf"
+      },
+      {
+        "file": "me-2022",
+        "title": "Full programme · 2022–23",
+        "source": "https://hbtu.ac.in/syllabus/2022-23-BTech_Structure_and_Syllabus_Stamped_modified%20Copy-MED.pdf"
+      }
+    ],
+    "pages": [
+      {
+        "file": "me-2026",
+        "page": 2
+      },
+      {
+        "file": "me-2026",
+        "page": 2
+      },
+      {
+        "file": "me-2022",
+        "page": 3
+      },
+      {
+        "file": "me-2022",
+        "page": 3
+      },
+      {
+        "file": "me-2022",
+        "page": 4
+      },
+      {
+        "file": "me-2022",
+        "page": 4
+      },
+      {
+        "file": "me-2022",
+        "page": 5
+      },
+      {
+        "file": "me-2022",
+        "page": 6
+      }
+    ]
+  },
+  "ET": {
+    "documents": [
+      {
+        "file": "et-curriculum",
+        "title": "Curriculum · 2022–23",
+        "source": "https://hbtu.ac.in/wp-content/uploads/2024/10/ET-Dept.-B.Tech_.-Course-Structure-NEP.pdf"
+      },
+      {
+        "file": "et-syllabus",
+        "title": "Detailed syllabus · 2022–23",
+        "source": "https://hbtu.ac.in/wp-content/uploads/2024/10/ET.-Dept.-B.Tech_.-Syllabus-NEP.pdf"
+      }
+    ],
+    "pages": [
+      {
+        "file": "et-curriculum",
+        "page": 6
+      },
+      {
+        "file": "et-curriculum",
+        "page": 6
+      },
+      {
+        "file": "et-curriculum",
+        "page": 7
+      },
+      {
+        "file": "et-curriculum",
+        "page": 7
+      },
+      {
+        "file": "et-curriculum",
+        "page": 8
+      },
+      {
+        "file": "et-curriculum",
+        "page": 8
+      },
+      {
+        "file": "et-curriculum",
+        "page": 9
+      },
+      {
+        "file": "et-curriculum",
+        "page": 9
+      }
+    ]
+  },
+  "CHE": {
+    "documents": [
+      {
+        "file": "che-2022",
+        "title": "Curriculum and syllabus · 2022–23",
+        "source": "https://hbtu.ac.in/wp-content/uploads/2024/10/CHE_B.Tech_2022-23_4-July.pdf"
+      }
+    ],
+    "pages": [
+      {
+        "file": "che-2022",
+        "page": 4
+      },
+      {
+        "file": "che-2022",
+        "page": 4
+      },
+      {
+        "file": "che-2022",
+        "page": 5
+      },
+      {
+        "file": "che-2022",
+        "page": 5
+      },
+      {
+        "file": "che-2022",
+        "page": 6
+      },
+      {
+        "file": "che-2022",
+        "page": 6
+      },
+      {
+        "file": "che-2022",
+        "page": 7
+      },
+      {
+        "file": "che-2022",
+        "page": 7
+      }
+    ]
+  },
+  "EE": {
+    "documents": [
+      {
+        "file": "ee-2022",
+        "title": "Curriculum and syllabus · 2022–23",
+        "source": "https://hbtu.ac.in/wp-content/uploads/2024/10/B-Tech-Course-Structure-Syllabi-EED-NEP2020.pdf"
+      }
+    ],
+    "pages": [
+      {
+        "file": "ee-2022",
+        "page": 2
+      },
+      {
+        "file": "ee-2022",
+        "page": 2
+      },
+      {
+        "file": "ee-2022",
+        "page": 3
+      },
+      {
+        "file": "ee-2022",
+        "page": 3
+      },
+      {
+        "file": "ee-2022",
+        "page": 4
+      },
+      {
+        "file": "ee-2022",
+        "page": 4
+      },
+      {
+        "file": "ee-2022",
+        "page": 5
+      },
+      {
+        "file": "ee-2022",
+        "page": 5
+      }
+    ]
+  },
+  "FT": {
+    "documents": [
+      {
+        "file": "ft-2022",
+        "title": "Curriculum and syllabus · 2022–23",
+        "source": "https://hbtu.ac.in/naac/FT/B.Tech.%20Course%20stucture%20and%20detailed%20syllabus%20(Effective%20from%202022-23).pdf"
+      }
+    ],
+    "pages": [
+      {
+        "file": "ft-2022",
+        "page": 6
+      },
+      {
+        "file": "ft-2022",
+        "page": 7
+      },
+      {
+        "file": "ft-2022",
+        "page": 8
+      },
+      {
+        "file": "ft-2022",
+        "page": 9
+      },
+      {
+        "file": "ft-2022",
+        "page": 10
+      },
+      {
+        "file": "ft-2022",
+        "page": 11
+      },
+      {
+        "file": "ft-2022",
+        "page": 12
+      },
+      {
+        "file": "ft-2022",
+        "page": 13
+      }
+    ]
+  },
+  "OT": {
+    "documents": [
+      {
+        "file": "ot-2022",
+        "title": "Curriculum and syllabus · 2022–23",
+        "source": "https://hbtu.ac.in/wp-content/uploads/2024/10/BoS_B.Tech_._OT_-2023-Syllabus.pdf"
+      }
+    ],
+    "pages": [
+      {
+        "file": "ot-2022",
+        "page": 4
+      },
+      {
+        "file": "ot-2022",
+        "page": 4
+      },
+      {
+        "file": "ot-2022",
+        "page": 5
+      },
+      {
+        "file": "ot-2022",
+        "page": 5
+      },
+      {
+        "file": "ot-2022",
+        "page": 6
+      },
+      {
+        "file": "ot-2022",
+        "page": 6
+      },
+      {
+        "file": "ot-2022",
+        "page": 7
+      },
+      {
+        "file": "ot-2022",
+        "page": 7
+      }
+    ]
+  },
+  "PL": {
+    "documents": [
+      {
+        "file": "pl-2022",
+        "title": "Curriculum and syllabus · 2022–23",
+        "source": "https://hbtu.ac.in/naac/PL/Final%20syllabus%20as%20per%20NEP%2030%2009%202025%20with%2011%20POs_compressed.pdf"
+      }
+    ],
+    "pages": [
+      {
+        "file": "pl-2022",
+        "page": 6
+      },
+      {
+        "file": "pl-2022",
+        "page": 6
+      },
+      {
+        "file": "pl-2022",
+        "page": 7
+      },
+      {
+        "file": "pl-2022",
+        "page": 7
+      },
+      {
+        "file": "pl-2022",
+        "page": 8
+      },
+      {
+        "file": "pl-2022",
+        "page": 8
+      },
+      {
+        "file": "pl-2022",
+        "page": 9
+      },
+      {
+        "file": "pl-2022",
+        "page": 9
+      }
+    ]
+  },
+  "PT": {
+    "documents": [
+      {
+        "file": "pt-2022",
+        "title": "Curriculum and syllabus · 2022–23",
+        "source": "https://hbtu.ac.in/wp-content/uploads/2024/10/Syllabus-B.tech-Paint-Tech.-2022-23.pdf"
+      }
+    ],
+    "pages": [
+      {
+        "file": "pt-2022",
+        "page": 4
+      },
+      {
+        "file": "pt-2022",
+        "page": 4
+      },
+      {
+        "file": "pt-2022",
+        "page": 5
+      },
+      {
+        "file": "pt-2022",
+        "page": 5
+      },
+      {
+        "file": "pt-2022",
+        "page": 6
+      },
+      {
+        "file": "pt-2022",
+        "page": 6
+      },
+      {
+        "file": "pt-2022",
+        "page": 7
+      },
+      {
+        "file": "pt-2022",
+        "page": 8
+      }
+    ]
+  },
+  "BT": {
+    "documents": [
+      {
+        "file": "programming-2026",
+        "title": "First-year programming · 2026–27",
+        "source": "https://hbtu.ac.in/naac/CS/B.Tech.%201st%20Year%20Course%20C-06222026063347.pdf"
+      }
+    ],
+    "pages": []
+  }
+}

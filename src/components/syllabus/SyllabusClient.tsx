@@ -1,5 +1,6 @@
 'use client'
 
+import { SubjectReference, OfficialDocuments, documentOnly, officialEntry } from '@/components/syllabus/OfficialDocuments'
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import Link from 'next/link'
 import {
@@ -158,6 +159,9 @@ export function SyllabusClient({
       })
     })
   }, [selectedBranch, selectedSemester, supabase])
+
+  const branchCode = branches.find(b => b.id === selectedBranch)?.code
+  const official = officialEntry(branchCode)
 
   // Fetch syllabus detail when subject changes
   const fetchSyllabus = useCallback(
@@ -362,8 +366,9 @@ export function SyllabusClient({
         </a>
       )}
 
+      <OfficialDocuments code={branchCode} semester={selectedSemester} />
       {/* Subject list + Syllabus detail */}
-      {loading ? (
+      {documentOnly(branchCode) ? null : loading ? (
         <div data-liquid-glass="regular" className="glass-card" style={{ padding: '3rem', textAlign: 'center' }}>
           <div className="skeleton" style={{ height: 28, width: '40%', margin: '0 auto 1rem auto' }} />
           <div className="skeleton" style={{ height: 80, width: '90%', margin: '0 auto' }} />
@@ -519,6 +524,13 @@ export function SyllabusClient({
                   </div>
                 </div>
 
+                {official && syllabusDetail.units.some(unit =>
+                  unit.unit_title.startsWith('Foundations and Principles of ') ||
+                  unit.unit_title === 'Advanced Topics and Contemporary Developments' ||
+                  unit.description?.startsWith('Core theoretical framework, fundamental laws')
+                ) ? (
+                  <SubjectReference entry={official} semester={selectedSemester} subject={syllabusDetail.subject.subject_code} />
+                ) : <>
                 {/* Units & Topics Accordion */}
                 <h3
                   style={{
@@ -667,6 +679,7 @@ export function SyllabusClient({
                     )
                   })}
                 </div>
+                </>}
               </div>
 
               {/* Right: Connected Resources */}
@@ -808,7 +821,7 @@ export function SyllabusClient({
                 </div>
               </div>
             </div>
-          ) : (
+          ) : official?.pages.length ? null : (
             /* Curriculum not available — Section 19 mandate */
             <div data-liquid-glass="regular" className="glass-card" style={{ textAlign: 'center', padding: '4rem 2rem' }}>
               <BookOpen
