@@ -128,7 +128,14 @@ const viewport = new IntersectionObserver((entries) => {
   }
 })
 
+// Some Android WebViews report a fine pointer for a touchscreen with a stylus.
+// Keep the existing glass finish but avoid restyling cards as they cross the viewport.
+const touchWithStylus = navigator.maxTouchPoints > 0 && matchMedia('(hover: none) and (pointer: fine)').matches
 function watch(node) {
+  if (touchWithStylus && node.matches(material) && !node.matches(segment)) {
+    node.toggleAttribute('data-lg-visible', true)
+    return
+  }
   if (!mounted.has(node)) {
     mounted.add(node)
     viewport.observe(node)

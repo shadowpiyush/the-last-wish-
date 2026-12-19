@@ -30,7 +30,6 @@ export function Header({ onOpenSearch, onToggleSidebar, onOpenCompliance }: Head
   const { theme, toggleTheme } = useTheme()
   const [menuOpen, setMenuOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
-  const [scrolled, setScrolled] = useState(false)
   const [failedAvatarSrc, setFailedAvatarSrc] = useState<string | null>(null)
   const router = useRouter()
   const pathname = usePathname()
@@ -62,15 +61,6 @@ export function Header({ onOpenSearch, onToggleSidebar, onOpenCompliance }: Head
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
 
-  // Listen to scroll to compress header
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 15)
-    }
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
   // Compute Initials fallback
   const getInitials = (name: string) => {
     if (!name) return 'H'
@@ -85,7 +75,7 @@ export function Header({ onOpenSearch, onToggleSidebar, onOpenCompliance }: Head
   const displayName = profile?.full_name || user?.email || 'User'
 
   return (
-    <header data-liquid-glass="thick" className={`app-header ${scrolled ? 'header-scrolled' : ''}`}>
+    <header data-liquid-glass="thick" className="app-header">
       <div className="header-left">
         <button data-liquid-glass="thin"
           onClick={onToggleSidebar}

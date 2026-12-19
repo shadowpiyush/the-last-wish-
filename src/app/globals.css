@@ -446,13 +446,6 @@ input, textarea, select {
   transition: all var(--duration-normal) var(--ease-spring);
 }
 
-.app-header.header-scrolled {
-  top: 6px;
-  height: 58px;
-  background: var(--bg-glass-scrolled);
-  box-shadow: inset 0 1px 1px 0 var(--glass-specular), 0 8px 30px rgba(118, 80, 245, 0.12);
-}
-
 @media (max-width: 1024px) {
   .app-header {
     width: 100%;
@@ -1826,6 +1819,17 @@ html[data-lg-system] section:has(> div > div > .brand-badge-icon) + section > di
   }
   html[data-lg-system] section:has(> div > div > .brand-badge-icon) + section { padding: 1rem .75rem 2rem !important; }
   html[data-lg-system] section:has(> div > div > .brand-badge-icon) .btn { padding: .7rem 1rem !important; }
+}
+@media (hover: none) and (pointer: fine) {
+  /* The opaque body canvas already covers this fixed copy on stylus devices. */
+  html[data-lg-system] { background-image: none; background-attachment: scroll; }
+}
+@media (pointer: coarse), (hover: none) {
+  /* The solid Notes button needs no blur. A zero radius preserves its text rasterization. */
+  html[data-lg-system] .notes-search .btn-secondary {
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
+  }
 }
 @media (pointer: coarse) {
   html[data-lg-system] :is(.btn,.nav-item,.form-input,.form-select,.auth-tab) { min-height: 48px; }
