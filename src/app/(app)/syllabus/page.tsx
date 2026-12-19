@@ -23,13 +23,6 @@ export default async function SyllabusPage() {
     getCachedBranches(),
   ])
 
-  const allPrograms = programs || []
-  const btechProgram = allPrograms.find((p) => p.short_code === 'B.Tech')
-  const defaultProgram = btechProgram?.id ?? allPrograms[0]?.id ?? ''
-
-  const branchList = (branches ?? []).filter((branch) => branch.program_id === defaultProgram)
-  const defaultBranch = branchList[0]?.id ?? ''
-
   return (
     <div style={{ padding: '2rem 1rem' }}>
       {/* Page header (rendered on server — great for SEO) */}
@@ -62,13 +55,7 @@ export default async function SyllabusPage() {
       </div>
 
       {/* Interactive client component */}
-      <SyllabusClient
-        initialPrograms={allPrograms}
-        initialBranches={branches ?? []}
-        defaultProgram={defaultProgram}
-        defaultBranch={defaultBranch}
-        defaultSemester={1}
-      />
+      <SyllabusClient initialPrograms={programs} initialBranches={branches} />
     </div>
   )
 }

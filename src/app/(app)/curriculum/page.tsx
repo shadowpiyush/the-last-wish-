@@ -2,7 +2,7 @@ export const dynamic = 'force-dynamic'
 
 import type { Metadata } from 'next'
 import { CurriculumClient } from './CurriculumClient'
-import { getCachedPrograms, getCachedBranches, getCachedSubjectsForBranch } from '@/lib/academic/cache'
+import { getCachedPrograms, getCachedBranches } from '@/lib/academic/cache'
 
 export const metadata: Metadata = {
   title: 'Curriculum Roadmap',
@@ -15,42 +15,6 @@ export default async function CurriculumPage() {
     getCachedPrograms(),
     getCachedBranches(),
   ])
-
-  const progs = programs || []
-  const btech = progs.find((p) => p.short_code === 'B.Tech') || progs[0]
-  const defaultProgramId = btech?.id || ''
-
-  const defaultBranches = (branches || []).filter((branch) => branch.program_id === defaultProgramId)
-  let defaultBranchId = ''
-  let initialSubjects: Array<{
-    id: string
-    subject_code: string
-    subject_name: string
-    credits: number
-    hours: number
-    category: string
-    semester_number: number
-    year_number: number
-  }> = []
-
-  if (defaultProgramId) {
-    const preferredBranch = defaultBranches.find((b) => b.code === 'CSE') || defaultBranches[0]
-    defaultBranchId = preferredBranch?.id || ''
-
-    if (defaultBranchId) {
-      const subs = await getCachedSubjectsForBranch(defaultBranchId)
-      initialSubjects = subs.map((s) => ({
-        id: s.id,
-        subject_code: s.subject_code,
-        subject_name: s.subject_name,
-        credits: s.credits ?? 3,
-        hours: s.hours ?? 40,
-        category: s.category ?? 'Core',
-        semester_number: s.semester_number,
-        year_number: s.year_number,
-      }))
-    }
-  }
 
   return (
     <div style={{ padding: '2rem 1.5rem' }}>
@@ -75,13 +39,7 @@ export default async function CurriculumPage() {
         </p>
       </div>
 
-      <CurriculumClient
-        initialPrograms={progs}
-        initialBranches={branches || []}
-        initialProgramId={defaultProgramId}
-        initialBranchId={defaultBranchId}
-        initialSubjects={initialSubjects}
-      />
+      <CurriculumClient initialPrograms={programs} initialBranches={branches} />
     </div>
   )
 }

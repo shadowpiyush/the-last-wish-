@@ -13,31 +13,7 @@ import {
   Layers,
 } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
-
-// ─── Types ────────────────────────────────────────────────────────────────────
-interface Program {
-  id: string
-  name: string
-  short_code: string
-  duration_years: number
-  total_semesters: number
-}
-
-interface Branch {
-  id: string
-  program_id: string
-  name: string
-  code: string
-}
-
-interface Subject {
-  id: string
-  subject_code: string
-  subject_name: string
-  credits: number
-  hours: number
-  category: string
-}
+import { useAcademicBranch, useBranchSubjects, type AcademicCatalog, type BranchSubject as Subject } from './useAcademicBranch'
 
 interface SyllabusTopic {
   id: string
@@ -88,84 +64,28 @@ interface SyllabusDetail {
   }
 }
 
-// ─── Props (initial SSR data passed from Server Component) ───────────────────
-interface SyllabusClientProps {
-  initialPrograms: Program[]
-  initialBranches?: Branch[]
-  defaultProgram: string
-  defaultBranch: string
-  defaultSemester: number
-}
-
-export function SyllabusClient({
-  initialPrograms,
-  initialBranches = [],
-  defaultProgram,
-  defaultBranch,
-  defaultSemester,
-}: SyllabusClientProps) {
+export function SyllabusClient(catalog: AcademicCatalog) {
   const supabase = useMemo(() => createClient(), [])
-
-  const [programs] = useState<Program[]>(initialPrograms)
-  const [branches, setBranches] = useState<Branch[]>(initialBranches)
-  const [selectedProgram, setSelectedProgram] = useState(defaultProgram)
-  const [selectedBranch, setSelectedBranch] = useState(defaultBranch)
-  const [selectedSemester, setSelectedSemester] = useState(defaultSemester)
-
-  const [subjects, setSubjects] = useState<Subject[]>([])
-  const [selectedSubjectId, setSelectedSubjectId] = useState<string | null>(null)
+  const { programs, branches, selectedProgram, selectedBranch, currentBranch, setSelectedProgram, setSelectedBranch } = useAcademicBranch(catalog)
+  const [selectedSemester, setSelectedSemester] = useState(1)
+  const { subjects: branchSubjects, loading } = useBranchSubjects(currentBranch)
+  const subjects = branchSubjects.filter(subject => subject.semester_number === selectedSemester)
+  const [chosenSubjectId, setSelectedSubjectId] = useState<string | null>(null)
+  const selectedSubject = subjects.find(subject => subject.id === chosenSubjectId) ?? subjects[0]
+  const selectedSubjectId = selectedSubject?.id
   const [syllabusDetail, setSyllabusDetail] = useState<SyllabusDetail | null>(null)
-  const [loading, setLoading] = useState(false)
   const [expandedUnits, setExpandedUnits] = useState<Record<string, boolean>>({})
 
   const currentProg = programs.find((p) => p.id === selectedProgram)
   const totalSems = currentProg?.total_semesters || 8
 
-  // Fetch branches when program changes
-  useEffect(() => {
-    if (!selectedProgram) return
-    supabase
-      .from('branches')
-      .select('*')
-      .eq('program_id', selectedProgram)
-      .order('name')
-      .then(({ data }: { data: Branch[] | null }) => {
-        const list = data || []
-        setBranches(list)
-        if (list.length > 0 && !list.some((b: Branch) => b.id === selectedBranch)) {
-          const preferred = list.find((b) => b.code === 'CSE') || list.find((b) => b.code === 'MDS') || list.find((b) => b.code === 'BBA') || list[0]
-          setSelectedBranch(preferred.id)
-        }
-      })
-  }, [selectedProgram, selectedBranch, supabase])
-
-  // Fetch subjects when branch/semester changes
-  useEffect(() => {
-    if (!selectedBranch || !selectedSemester) return
-    void Promise.resolve().then(() => {
-      setLoading(true)
-      setSyllabusDetail(null)
-      return supabase
-      .from('subjects')
-      .select('id, subject_code, subject_name, credits, hours, category')
-      .eq('branch_id', selectedBranch)
-      .eq('semester_number', selectedSemester)
-      .order('subject_code')
-      .then(({ data }: { data: Subject[] | null }) => {
-        const list = data || []
-        setSubjects(list)
-        setSelectedSubjectId(list[0]?.id ?? null)
-        setLoading(false)
-      })
-    })
-  }, [selectedBranch, selectedSemester, supabase])
-
-  const branchCode = branches.find(b => b.id === selectedBranch)?.code
+  const branchCode = currentBranch?.code
   const official = officialEntry(branchCode)
 
   // Fetch syllabus detail when subject changes
   const fetchSyllabus = useCallback(
-    async (subjectId: string) => {
+    async (subject: Subject, signal: AbortSignal) => {
+      const subjectId = subject.id
       // Fetch units
       const { data: units } = await supabase
         .from('syllabus_units')
@@ -175,6 +95,9 @@ export function SyllabusClient({
         `)
         .eq('subject_id', subjectId)
         .order('unit_number')
+        .abortSignal(signal)
+
+      if (signal.aborted) return
 
       if (!units || units.length === 0) {
         setSyllabusDetail(null)
@@ -187,42 +110,34 @@ export function SyllabusClient({
         topics: [...(u.syllabus_topics || [])].sort((a, b) => a.topic_order - b.topic_order),
       }))
 
-      // Fetch subject info
-      const { data: subject } = await supabase
-        .from('subjects')
-        .select('id, subject_code, subject_name, credits, hours, category')
-        .eq('id', subjectId)
-        .single()
-
-      // Fetch related notes (published only)
-      const { data: notes } = await supabase
-        .from('notes')
-        .select('id, title, view_count')
-        .eq('subject_id', subjectId)
-        .eq('status', 'published')
-        .limit(3)
-
-      // Fetch related PYQs
-      const { data: pyqs } = await supabase
-        .from('pyqs')
-        .select('id, title, exam_type, exam_year')
-        .eq('subject_id', subjectId)
-        .eq('status', 'published')
-        .order('exam_year', { ascending: false })
-        .limit(3)
-
-      // Fetch related books (direct subject_id or via ebook_academic_mappings)
-      const [{ data: directBooks }, { data: mappedBookRows }] = await Promise.all([
+      // The four resource lists are independent and belong to the same selection.
+      const [{ data: notes }, { data: pyqs }, { data: directBooks }, { data: mappedBookRows }] = await Promise.all([
+        supabase
+          .from('notes')
+          .select('id, title, view_count')
+          .eq('subject_id', subjectId)
+          .eq('status', 'published')
+          .limit(3)
+          .abortSignal(signal),
+        supabase
+          .from('pyqs')
+          .select('id, title, exam_type, exam_year')
+          .eq('subject_id', subjectId)
+          .eq('status', 'published')
+          .limit(3)
+          .abortSignal(signal),
         supabase
           .from('library_books')
           .select('id, title, ebook_status')
           .eq('subject_id', subjectId)
-          .limit(3),
+          .limit(3)
+          .abortSignal(signal),
         supabase
           .from('ebook_academic_mappings')
           .select('library_books (id, title, ebook_status)')
           .eq('subject_id', subjectId)
-          .limit(3),
+          .limit(3)
+          .abortSignal(signal),
       ])
 
       const combinedBooks: RelatedBook[] = [...(directBooks || [])]
@@ -235,7 +150,7 @@ export function SyllabusClient({
         }
       }
 
-      if (subject) {
+      if (!signal.aborted) {
         setSyllabusDetail({
           subject,
           units: formattedUnits,
@@ -255,10 +170,11 @@ export function SyllabusClient({
   )
 
   useEffect(() => {
-    if (selectedSubjectId) {
-      void Promise.resolve().then(() => fetchSyllabus(selectedSubjectId))
-    }
-  }, [selectedSubjectId, fetchSyllabus])
+    if (!selectedSubject) return
+    const controller = new AbortController()
+    void Promise.resolve().then(() => fetchSyllabus(selectedSubject, controller.signal))
+    return () => controller.abort()
+  }, [selectedSubject, fetchSyllabus])
 
   const toggleUnit = (unitId: string) => {
     setExpandedUnits((prev) => ({ ...prev, [unitId]: !prev[unitId] }))
@@ -395,7 +311,7 @@ export function SyllabusClient({
             ))}
           </div>
 
-          {syllabusDetail && syllabusDetail.subject ? (
+          {syllabusDetail && syllabusDetail.subject.id === selectedSubjectId ? (
             <div
               style={{
                 display: 'grid',

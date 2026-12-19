@@ -1,7 +1,7 @@
 'use client'
 
 import { OfficialDocuments, documentOnly, officialEntry } from '@/components/syllabus/OfficialDocuments'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import {
   GraduationCap,
   BookOpen,
@@ -15,41 +15,7 @@ import {
   Layers,
   Info,
 } from 'lucide-react'
-import { createClient } from '@/lib/supabase/client'
-
-interface Program {
-  id: string
-  name: string
-  short_code: string
-  total_semesters: number
-  duration_years: number
-}
-
-interface Branch {
-  id: string
-  program_id: string
-  name: string
-  code: string
-}
-
-interface Subject {
-  id: string
-  subject_code: string
-  subject_name: string
-  credits: number
-  hours: number
-  category: string
-  semester_number: number
-  year_number: number
-}
-
-interface CurriculumClientProps {
-  initialPrograms: Program[]
-  initialBranches: Branch[]
-  initialProgramId: string
-  initialBranchId: string
-  initialSubjects: Subject[]
-}
+import { useAcademicBranch, useBranchSubjects, type AcademicCatalog, type BranchSubject as Subject } from '@/components/syllabus/useAcademicBranch'
 
 // Category badge styling helper
 function getCategoryColor(category: string) {
@@ -110,67 +76,15 @@ function parseSubjectName(name: string) {
   return { mainTitle: name, options: [] }
 }
 
-export function CurriculumClient({
-  initialPrograms,
-  initialBranches,
-  initialProgramId,
-  initialBranchId,
-  initialSubjects,
-}: CurriculumClientProps) {
-  const supabase = createClient()
-
-  const [programs] = useState<Program[]>(initialPrograms)
-  const [selectedProgram, setSelectedProgram] = useState(initialProgramId)
-  const [branches, setBranches] = useState<Branch[]>(initialBranches)
-  const [selectedBranch, setSelectedBranch] = useState(initialBranchId)
-  const [subjects, setSubjects] = useState<Subject[]>(initialSubjects)
-  const [loading, setLoading] = useState(false)
+export function CurriculumClient(catalog: AcademicCatalog) {
+  const { programs, branches, selectedProgram, selectedBranch, currentBranch, setSelectedProgram, setSelectedBranch } = useAcademicBranch(catalog)
+  const { subjects, loading } = useBranchSubjects(currentBranch)
   const [searchQuery, setSearchQuery] = useState('')
   const [showNepBreakdown, setShowNepBreakdown] = useState(false)
   const [showBsmsExitBreakdown, setShowBsmsExitBreakdown] = useState(false)
   const [bbaTrackFilter, setBbaTrackFilter] = useState<'ALL' | 'CORE' | 'MARKETING' | 'FINANCE' | 'HR' | 'ANALYTICS'>('ALL')
 
-  // When selectedProgram changes, fetch its branches
-  useEffect(() => {
-    if (!selectedProgram) return
-    supabase
-      .from('branches')
-      .select('id, program_id, name, code')
-      .eq('program_id', selectedProgram)
-      .order('name')
-      .then(({ data }: { data: Branch[] | null }) => {
-        const list = data || []
-        setBranches(list)
-        if (list.length > 0 && !list.some((b: Branch) => b.id === selectedBranch)) {
-          // Prioritize CSE for B.Tech, MDS for BS-MS, or BBA for BBA
-          const preferred = list.find((b) => b.code === 'CSE') || list.find((b) => b.code === 'MDS') || list.find((b) => b.code === 'BBA') || list[0]
-          setSelectedBranch(preferred.id)
-        }
-      })
-  }, [selectedProgram]) // eslint-disable-line react-hooks/exhaustive-deps
-
-  // When selectedBranch changes, fetch subjects
-  useEffect(() => {
-    if (!selectedBranch) {
-      return
-    }
-    void Promise.resolve().then(() => {
-      setLoading(true)
-      return supabase
-      .from('subjects')
-      .select('id, subject_code, subject_name, credits, hours, category, semester_number, year_number')
-      .eq('branch_id', selectedBranch)
-      .order('semester_number')
-      .order('subject_code')
-      .then(({ data }: { data: Subject[] | null }) => {
-        setSubjects(data || [])
-        setLoading(false)
-      })
-    })
-  }, [selectedBranch]) // eslint-disable-line react-hooks/exhaustive-deps
-
   const currentProg = programs.find((p) => p.id === selectedProgram)
-  const currentBranch = branches.find((b) => b.id === selectedBranch)
   const branchDisplayName = currentBranch ? `[${currentBranch.code}] ${currentBranch.name}` : ''
 
   const isNep2020Branch = currentBranch?.code === 'CSE' || currentBranch?.code === 'AIML'
