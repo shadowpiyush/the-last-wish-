@@ -4,10 +4,8 @@ import type { Metadata } from 'next'
 import { createClient } from '@/lib/supabase/server'
 import {
   NotesClient,
-  type Note,
   type Branch,
   type Program,
-  type SubjectItem,
   type BranchStats,
 } from './NotesClient'
 import { getCachedPrograms, getCachedBranches } from '@/lib/academic/cache'
@@ -33,14 +31,7 @@ export default async function NotesPage() {
     supabase.from('subjects').select('id, branch_id, year_number, semester_number'),
     supabase
       .from('notes')
-      .select(`
-        id, title, description, file_path, file_type, file_size, view_count, created_at, status,
-        subjects!inner (
-          id, subject_code, subject_name, semester_number, year_number, branch_id, program_id,
-          branches (id, name, code),
-          programs (id, name, short_code)
-        )
-      `)
+      .select('subjects!inner(branch_id, year_number, semester_number)')
       .eq('status', 'published')
       .order('created_at', { ascending: false }),
   ])
@@ -61,7 +52,6 @@ export default async function NotesPage() {
     profile = p
   }
 
-  const studentBranchId = profile?.branch_id
   const profileBranch = getFirst(profile?.branches)
   const profileProgram = getFirst(profile?.programs)
 
@@ -112,42 +102,6 @@ export default async function NotesPage() {
     }
   }
 
-  // 3. Format initial published notes
-  const initialNotes: Note[] = rawNotes.map((n) => {
-    const sub = getFirst(n.subjects)
-    const isMyBranch = Boolean(studentBranchId && sub?.branch_id === studentBranchId)
-    const isMySemester = Boolean(
-      isMyBranch && profile?.current_semester && sub?.semester_number === profile.current_semester
-    )
-
-    return {
-      id: n.id,
-      title: n.title,
-      description: n.description,
-      file_path: n.file_path,
-      file_type: n.file_type,
-      file_size: n.file_size,
-      view_count: n.view_count,
-      created_at: n.created_at,
-      status: n.status,
-      subjects: sub
-        ? {
-            id: sub.id,
-            subject_code: sub.subject_code,
-            subject_name: sub.subject_name,
-            semester_number: sub.semester_number,
-            year_number: sub.year_number,
-            branch_id: sub.branch_id,
-            program_id: sub.program_id,
-            branches: getFirst(sub.branches),
-            programs: getFirst(sub.programs),
-          }
-        : null,
-      isMyBranch,
-      isMySemester,
-    }
-  })
-
   const userProfileProp = profile
     ? {
         id: profile.id,
@@ -165,7 +119,6 @@ export default async function NotesPage() {
   return (
     <div style={{ padding: '2rem 1.5rem', maxWidth: 1400, margin: '0 auto' }}>
       <NotesClient
-        initialNotes={initialNotes}
         programs={(programs as Program[]) || []}
         branches={(branches as Branch[]) || []}
         branchStats={branchStatsMap}

@@ -11,22 +11,20 @@ import { getBaseUrl } from '@/lib/auth/url'
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
   variable: '--font-sans-loaded',
   display: 'swap',
 })
 
 const outfit = Outfit({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800', '900'],
   variable: '--font-display-loaded',
   display: 'swap',
 })
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
   variable: '--font-mono-loaded',
+  preload: false,
   display: 'swap',
 })
 
@@ -80,7 +78,7 @@ export default function RootLayout({
       className={`${plusJakartaSans.variable} ${outfit.variable} ${jetbrainsMono.variable}`}
     >
       <head>
-        <meta name="theme-color" content="#4f46e5" />
+        <meta name="theme-color" content="#8b1e32" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>

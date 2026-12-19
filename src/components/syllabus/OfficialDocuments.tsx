@@ -121,12 +121,13 @@ export function OfficialDocuments({ code, semester, search = '' }: {
   const files = code === 'LFT' ? ['leather'] : code === 'PHARM' ? ['pharmacy']
     : entry?.documents.map(doc => doc.file).filter(file => readings[file]) || []
   return (
-    <section key={code} className="glass-card" data-liquid-glass="regular" style={{ padding: '1.25rem', marginBottom: '1.5rem' }}>
-      <h3 style={{ marginBottom: '0.75rem' }}>HBTU · {code}</h3>
+    <section key={code} className={semester ? 'syllabus-inline' : 'glass-card'} data-liquid-glass={semester ? undefined : 'regular'}
+      style={{ padding: semester ? 0 : '1.25rem', marginBottom: '1.5rem' }}>
+      {!semester && <h3 style={{ marginBottom: '0.75rem' }}>HBTU · {code}</h3>}
       {code === 'BT' && <p>Common B.Tech. programming courses only. A Biotechnology-specific scheme has not been verified.</p>}
       {code === 'AIML' && <p>The curriculum covers all eight semesters. The detailed syllabus covers first-year programming only.</p>}
       {code === 'CSE' && <p>Use the semester tables for course codes. The detailed syllabus also contains older codes.</p>}
-      {files.map(file => <Reading key={file + semester} file={file} start={file === 'programming-2026' && semester === 2 ? 7 : undefined} />)}
+      {files.map(file => <Reading key={file + semester} file={file} label={semester && code === 'LFT' ? 'Full syllabus' : undefined} start={file === 'programming-2026' && semester === 2 ? 7 : undefined} />)}
       {code === 'PHARM' && <details style={{ marginTop: '0.75rem' }}>
         <summary style={{ cursor: 'pointer' }}>HBTU courses and credits</summary>
         {[6, 7, 8, 9].map(n => <Image key={n} unoptimized src={`/hbtu/inline/credits-${n}.webp`} alt={`B.Pharm credit table ${n - 5}`}

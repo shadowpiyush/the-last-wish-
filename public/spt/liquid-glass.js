@@ -64,16 +64,15 @@ function pointerMove(e) {
 function configurePointer() {
   document.removeEventListener('pointermove', pointerMove)
   clearGlint()
-  if (motion.matches)
+  document.removeEventListener('scroll', clearGlint, true)
+  if (motion.matches) {
     document.addEventListener('pointermove', pointerMove, { passive: true })
+    document.addEventListener('scroll', clearGlint, { capture: true, passive: true })
+  }
 }
 motion.addEventListener('change', configurePointer)
 configurePointer()
 document.documentElement.addEventListener('pointerleave', clearGlint)
-document.addEventListener('scroll', clearGlint, {
-  capture: true,
-  passive: true,
-})
 window.addEventListener('blur', clearGlint)
 
 function positionIndicators() {
@@ -135,7 +134,9 @@ function watch(node) {
     viewport.observe(node)
   }
 }
-const candidates = [material, segment, segmentButton].join(',')
+// Touch devices use CSS surfaces. Only moving selection indicators need observation.
+const touch = matchMedia('(hover: none) and (pointer: coarse)').matches
+const candidates = (touch ? [segment, segmentButton] : [material, segment, segmentButton]).join(',')
 function scan(root) {
   if (!(root instanceof Element)) return
   const nodes = root.querySelectorAll(candidates)

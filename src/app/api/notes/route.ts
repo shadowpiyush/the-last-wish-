@@ -148,8 +148,17 @@ export async function GET(request: Request) {
       query = query.eq('subjects.semester_number', Number(semester))
     }
 
-    if (subjectId && subjectId !== 'all') {
-      query = query.eq('subject_id', subjectId)
+    const singleSubject = Boolean(subjectId && subjectId !== 'all')
+    const singleSemester = Boolean(targetBranchId && semester && semester !== 'all')
+    const uniformPriority = singleSubject || singleSemester
+    const from = (page - 1) * limit
+    if (singleSubject) query = query.eq('subject_id', subjectId)
+    if (uniformPriority) {
+      // A single branch and semester share one relevance score, so page in Postgres.
+      query = query
+        .order('created_at', { ascending: false })
+        .order('id')
+        .range(from, from + limit - 1)
     }
 
     if (q) {
@@ -216,15 +225,14 @@ export async function GET(request: Request) {
     })
 
     // Sort by score DESC, then created_at DESC
-    scored.sort((a, b) => {
+    if (!uniformPriority) scored.sort((a, b) => {
       if (b._score !== a._score) return b._score - a._score
       return new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
     })
 
     const totalCount = count ?? scored.length
     const totalPages = Math.ceil(totalCount / limit) || 1
-    const from = (page - 1) * limit
-    const paginatedNotes = scored.slice(from, from + limit)
+    const paginatedNotes = uniformPriority ? scored : scored.slice(from, from + limit)
 
     return NextResponse.json({
       success: true,

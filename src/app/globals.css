@@ -1575,3 +1575,288 @@ input, textarea, select {
     transform: none !important;
   }
 }
+
+/* Shared Material surfaces. The tracker and app share the liquid-glass palette. */
+html[data-lg-system][data-theme] {
+  --bg-primary: var(--lg-solid);
+  --bg-secondary: var(--lg-field);
+  --bg-glass: var(--lg-regular);
+  --bg-glass-strong: var(--lg-thick);
+  --bg-glass-scrolled: var(--lg-thick);
+  --bg-glass-card: var(--lg-regular);
+  --bg-academic-surface: var(--lg-regular);
+  --bg-elevated: var(--lg-solid);
+  --bg-card: var(--lg-regular);
+  --bg-card-hover: var(--lg-field);
+  --bg-input: var(--lg-field);
+  --divider: var(--lg-outline);
+  --border-light: var(--lg-outline);
+  --border-subtle: var(--lg-outline);
+  --border-glass: var(--lg-outline);
+  --glass-specular: var(--lg-highlight);
+  --color-accent-bg: var(--lg-tonal);
+  --color-indigo-bg: var(--lg-tonal);
+  --shadow-glow: 0 5px 16px #6f10242e;
+  --shadow-glass: var(--lg-shadow-soft);
+  --shadow-app-frame: var(--lg-shadow-soft);
+  --shadow-md: var(--lg-shadow-soft);
+  --radius-md: 16px;
+  --radius-lg: 23px;
+  --radius-xl: 30px;
+  --header-height: 68px;
+}
+html[data-lg-system] body { background: var(--lg-canvas); }
+html[data-lg-system] .ambient-background { background: transparent; }
+html[data-lg-system] .brand-badge-icon {
+  background: var(--color-accent-gradient) !important;
+  box-shadow: var(--shadow-glow) !important;
+  border-radius: 32% !important;
+}
+html[data-lg-system] .app-frame { margin-block: 0; border: 0; border-radius: 0; min-height: 100vh; }
+html[data-lg-system] .app-sidebar { max-height: 100dvh; --lg-fill: var(--lg-thick); }
+html[data-lg-system] .app-header {
+  height: var(--header-height);
+  top: 10px;
+  border-radius: var(--radius-xl);
+  transition: box-shadow 160ms ease;
+  box-shadow: var(--lg-shadow-soft);
+}
+html[data-lg-system] .header-search-btn { background: var(--lg-field); backdrop-filter: none; }
+html[data-lg-system] .nav-item {
+  min-height: 46px;
+  padding: 10px 15px;
+  background: transparent;
+  box-shadow: none;
+  transition: color 160ms, background-color 160ms;
+}
+html[data-lg-system] .nav-item:is(.active,:hover) {
+  color: var(--lg-accent);
+  background: var(--lg-tonal);
+  transform: none;
+}
+html[data-lg-system] .nav-item.active { font-weight: 750; }
+html[data-lg-system] .nav-section-title { color: var(--lg-muted); letter-spacing: .09em; }
+html[data-lg-system] .glass-card {
+  border: 1px solid var(--lg-outline);
+  --lg-depth: inset 0 1px var(--lg-highlight), var(--lg-shadow-soft);
+  transform: none;
+  transition: border-color .16s, box-shadow .16s;
+}
+html[data-lg-system] .glass-card .glass-card { --lg-depth: none; --lg-fill: var(--lg-field); }
+html[data-lg-system] .glass-card::before,
+html[data-lg-system] .hero-modern::before { display: none; }
+html[data-lg-system] .btn {
+  min-height: 42px;
+  border-radius: 999px;
+  transition: transform .14s ease, background-color .16s, box-shadow .16s;
+}
+html[data-lg-system] .btn.btn-primary,
+html[data-lg-system] .auth-submit-btn {
+  color: white;
+  background: var(--color-accent-gradient);
+  box-shadow: var(--shadow-glow);
+  border-color: transparent;
+}
+html[data-lg-system] .btn.btn-secondary {
+  background: var(--lg-tonal);
+  color: var(--lg-accent);
+  box-shadow: none;
+  border-color: transparent;
+}
+html[data-lg-system] .btn.btn-ghost { background: transparent; box-shadow: none; }
+html[data-lg-system] :is(.form-input,.form-select,.form-textarea) {
+  color: var(--lg-ink);
+  background-color: var(--lg-field) !important;
+  border: 1px solid var(--lg-outline);
+  border-radius: 15px;
+  min-height: 46px;
+  box-shadow: none;
+}
+html[data-lg-system] :is(input,textarea)::placeholder { color: var(--lg-muted); opacity: 1; }
+html[data-lg-system] :is(input,select,textarea):focus-visible {
+  outline: 2px solid var(--lg-accent);
+  outline-offset: 1px;
+}
+html[data-lg-system] .badge:is(.badge-maroon,.badge-purple,.badge-indigo,.badge-neutral) {
+  background: var(--lg-tonal);
+  color: var(--lg-accent);
+  box-shadow: none;
+}
+html[data-lg-system] .page-wrapper h1,
+html[data-lg-system] .auth-page-wrapper h1 { letter-spacing: -.035em; line-height: 1.16; }
+html[data-lg-system] .auth-page-wrapper { background: var(--lg-canvas); }
+html[data-lg-system] .auth-ambient-glow { display: none; }
+html[data-lg-system] .auth-tab-bar { background: var(--lg-field); border-radius: 999px; }
+html[data-lg-system] .auth-card { border-radius: 30px; }
+html[data-lg-system] .syllabus-inline { margin-block: .75rem 0 !important; }
+.syllabus-inline summary { padding: .6rem .2rem; color: var(--lg-accent); font-weight: 650; }
+.syllabus-inline article { margin-block: .75rem; }
+html[data-lg-system] .page-wrapper :is(h1,h2,h3,p,summary) { overflow-wrap: anywhere; }
+
+.notes-heading, .notes-pages, .notes-search, .notes-context {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.notes-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+.notes-context { color: var(--lg-accent); font-size: .82rem; font-weight: 700; gap: .45rem; }
+.notes-heading h1 { font: 760 clamp(1.85rem, 4vw, 2.7rem)/1.16 var(--font-display); margin: .4rem 0; }
+.notes-heading p { color: var(--lg-secondary); font-size: .9rem; }
+.notes-search.glass-card { padding: .65rem; margin-bottom: 1.25rem; border-radius: 28px; }
+.notes-search > div { min-width: 0; }
+.notes-search button { flex-shrink: 0; }
+.notes-results-title, .notes-results-title > div { flex-wrap: wrap; gap: .6rem; }
+.notes-pages { justify-content: center; margin-top: 1rem; }
+html[data-lg-system] .notes-search .form-input { border-radius: 99px; }
+html[data-lg-system] .notes-search [aria-pressed=true] { background: var(--lg-active); color: white; }
+
+/* The same campus illustration anchors the home page and dashboard. */
+html[data-lg-system] .hero-modern[data-liquid-glass],
+html[data-lg-system] section[data-liquid-glass]:has(> div > div > .brand-badge-icon) {
+  background: url('/campus.svg') right 4% center / 35% auto no-repeat,
+    linear-gradient(115deg,#501424,#862338 64%,#ac4250) !important;
+  --text-primary: #fff;
+  --text-secondary: #ffede8;
+  --color-accent: #ffe2bc;
+  --color-accent-bg: #ffffff17;
+  --lg-accent: #ffdeb7;
+  --lg-outline: #ffffff38;
+  --lg-field: #ffffff1c;
+  --lg-tonal: #ffffff1c;
+  color: #fff;
+  padding: clamp(1.5rem,4vw,3.25rem) 41% clamp(1.5rem,4vw,3.25rem) clamp(1.5rem,4vw,3.25rem);
+}
+html[data-lg-system] :is(.hero-modern,section:has(> div > div > .brand-badge-icon)) .btn-primary {
+  background: #fff3e5 !important; color: #73182c !important; box-shadow: none;
+}
+html[data-lg-system] :is(.hero-modern,section:has(> div > div > .brand-badge-icon)) .btn-secondary {
+  color: #fff; border: 1px solid #ffffff54;
+}
+html[data-lg-system] .hero-modern > div > div:first-child > [data-liquid-glass] {
+  background: #ffffff15 !important;
+  color: #ffe2bc !important;
+  box-shadow: none !important;
+}
+html[data-lg-system] section[data-liquid-glass]:has(> div > div > .brand-badge-icon) {
+  width: min(1180px, calc(100% - 48px));
+  min-height: clamp(420px,50vh,600px);
+  margin: 24px auto 0;
+  padding: 3.25rem min(43vw,500px) 3.25rem clamp(2rem,5vw,5rem) !important;
+  text-align: left !important;
+  align-items: flex-start !important;
+  border-radius: 36px;
+  flex: none !important;
+}
+html[data-lg-system] section:has(> div > div > .brand-badge-icon) > div:first-child { display: none; }
+html[data-lg-system] section:has(> div > div > .brand-badge-icon) > div > div { justify-content: flex-start !important; }
+html[data-lg-system] section:has(> div > div > .brand-badge-icon) .brand-badge-icon {
+  background: #ffffff24 !important; box-shadow: inset 0 1px 0 #ffffff40 !important;
+}
+html[data-lg-system] section:has(> div > div > .brand-badge-icon) + section { max-width: 1228px !important; }
+html[data-lg-system] section:has(> div > div > .brand-badge-icon) + section > div {
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,320px),1fr)) !important;
+}
+
+.mobile-bottom-nav { display: none; }
+@media (max-width: 1024px) {
+  html[data-lg-system] .app-header { top: 0; border-radius: 0 0 22px 22px; padding-inline: 14px; }
+  html[data-lg-system] .app-sidebar { z-index: 70; }
+  html[data-lg-system] .mobile-bottom-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    inset: auto 10px calc(10px + env(safe-area-inset-bottom));
+    max-width: 500px;
+    margin-inline: auto;
+    z-index: 50;
+    padding: 5px;
+    border-radius: 30px;
+    border: 1px solid var(--lg-outline);
+    --lg-fill: var(--lg-thick);
+    --lg-depth: inset 0 1px var(--lg-highlight), 0 4px 18px #36102221;
+    box-shadow: var(--lg-depth);
+  }
+  html[data-lg-system] .mobile-tab {
+    display: grid;
+    gap: 1px;
+    justify-items: center;
+    flex: 1;
+    min-width: 0;
+    padding: 4px 0;
+    color: var(--lg-muted);
+    background: transparent;
+    border-radius: 22px;
+    box-shadow: none;
+  }
+  .mobile-tab-icon {
+    display: grid; place-items: center;
+    width: min(54px,100%); height: 30px; border-radius: 99px;
+  }
+  html[data-lg-system] .mobile-tab.active { color: var(--lg-accent); }
+  .mobile-tab.active .mobile-tab-icon { background: var(--lg-tonal); }
+  .main-content { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+  .page-wrapper { padding: 1.25rem; }
+}
+@media (max-width: 760px) {
+  .page-wrapper { padding: 1rem; }
+  .page-wrapper > div:first-child { padding-inline: 0 !important; }
+  html[data-lg-system] .page-wrapper h1 { font-size: clamp(1.65rem,7vw,2rem) !important; }
+  html[data-lg-system] .page-wrapper .glass-card { padding: 1rem; }
+  html[data-lg-system] .page-wrapper .notes-search { padding: .45rem; gap: .4rem; }
+  .notes-search .btn { padding-inline: .8rem; font-size: .8rem; }
+  .notes-search .btn svg { display: none; }
+  html[data-lg-system] .hero-modern[data-liquid-glass] {
+    padding: 1.45rem;
+    background-size: 135px auto, cover !important;
+    background-position: right -18px bottom -6px, center !important;
+  }
+  .hero-modern > div > div:last-child { max-width: calc(100% - 84px); }
+  html[data-lg-system] section[data-liquid-glass]:has(> div > div > .brand-badge-icon) {
+    width: calc(100% - 24px);
+    margin-top: 12px;
+    border-radius: 26px;
+    padding: 1.5rem 1.25rem clamp(144px,45vw,200px) !important;
+    background-size: auto clamp(128px,40vw,186px), cover !important;
+    background-position: center bottom 4px, center !important;
+  }
+  html[data-lg-system] section:has(> div > div > .brand-badge-icon) + section { padding: 1rem .75rem 2rem !important; }
+  html[data-lg-system] section:has(> div > div > .brand-badge-icon) .btn { padding: .7rem 1rem !important; }
+}
+@media (pointer: coarse) {
+  html[data-lg-system] :is(.btn,.nav-item,.form-input,.form-select,.auth-tab) { min-height: 48px; }
+  html[data-lg-system] :is(button,a,summary) { touch-action: manipulation; }
+  html[data-lg-system] :is(.glass-card,.app-header,.app-sidebar,.mobile-bottom-nav) { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  html[data-lg-system] .glass-card:hover { transform: none; box-shadow: var(--lg-depth); }
+  html[data-lg-system] .page-wrapper { overflow-wrap: anywhere; }
+  html[data-lg-system] .ambient-background, html[data-lg-system] body { background-attachment: scroll; }
+}
+.notes-search > div > svg, .form-group > div > svg:first-child {
+  z-index: 1;
+  pointer-events: none;
+}
+@media (max-width: 600px) {
+  html[data-lg-system] .app-header { padding-inline: 8px; gap: 4px; }
+  html[data-lg-system] .app-header :is(.header-left,.header-right,.header-brand) { gap: 4px; }
+  html[data-lg-system] .header-brand .brand-title { font-size: clamp(.8rem,4vw,1rem) !important; }
+  html[data-lg-system] .header-brand .brand-badge-icon { width: 30px !important; height: 30px !important; }
+  html[data-lg-system] .app-header .btn-icon { width: 42px; min-width: 42px; padding: 0; }
+  html[data-lg-system] .profile-menu-container > .btn { padding: 3px !important; }
+  .page-wrapper > div:has(.notes-heading) { padding-top: .5rem !important; }
+}
+@media (max-width: 354px) {
+  html[data-lg-system] .header-brand .brand-badge-icon { display: none !important; }
+}
+@media (max-width: 460px) {
+  .profile-menu-container > button > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+  html[data-lg-system] .profile-menu-container > button { min-width: 42px; }
+}

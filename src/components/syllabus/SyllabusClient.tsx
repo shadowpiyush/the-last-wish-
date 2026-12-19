@@ -274,9 +274,10 @@ export function SyllabusClient(catalog: AcademicCatalog) {
             </select>
           </div>
         </div>
+        {branchCode === 'LFT' && <OfficialDocuments code={branchCode} semester={selectedSemester} />}
       </div>
 
-      <OfficialDocuments code={branchCode} semester={selectedSemester} />
+      {branchCode !== 'LFT' && <OfficialDocuments code={branchCode} semester={selectedSemester} />}
       {/* Subject list + Syllabus detail */}
       {documentOnly(branchCode) ? null : loading ? (
         <div data-liquid-glass="regular" className="glass-card" style={{ padding: '3rem', textAlign: 'center' }}>

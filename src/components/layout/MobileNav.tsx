@@ -19,7 +19,7 @@ export function MobileNav() {
     <nav data-liquid-glass="thick" className="mobile-bottom-nav" aria-label="Mobile Navigation">
       {tabs.map((tab) => {
         const Icon = tab.icon
-        const isActive = pathname === tab.href
+        const isActive = pathname === tab.href || pathname?.startsWith(tab.href + '/')
         return (
           <Link data-liquid-glass="thin"
             key={tab.href}
@@ -27,7 +27,7 @@ export function MobileNav() {
             className={`mobile-tab ${isActive ? 'active' : ''}`}
             aria-current={isActive ? 'page' : undefined}
           >
-            <Icon size={20} />
+            <span className="mobile-tab-icon"><Icon size={21} strokeWidth={isActive ? 2.4 : 1.9} /></span>
             <span style={{ fontSize: '0.6875rem', fontWeight: isActive ? 600 : 500 }}>
               {tab.label}
             </span>
@@ -35,47 +35,6 @@ export function MobileNav() {
         )
       })}
 
-      <style>{`
-        .mobile-bottom-nav {
-          display: none;
-          position: fixed;
-          bottom: 0;
-          left: 0;
-          right: 0;
-          height: 64px;
-          background: var(--bg-glass-card);
-          backdrop-filter: blur(28px) saturate(180%);
-          -webkit-backdrop-filter: blur(28px) saturate(180%);
-          border-top: 1px solid var(--border-glass);
-          box-shadow: 0 -4px 20px rgba(118, 80, 245, 0.08);
-          z-index: 50;
-          padding: 0 0.5rem;
-          justify-content: space-around;
-          align-items: center;
-        }
-
-        .mobile-tab {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 2px;
-          padding: 6px 12px;
-          color: var(--text-tertiary);
-          border-radius: var(--radius-sm);
-          transition: all var(--duration-fast) var(--ease-smooth);
-          text-decoration: none;
-        }
-
-        .mobile-tab.active {
-          color: var(--color-accent);
-        }
-
-        @media (max-width: 1024px) {
-          .mobile-bottom-nav {
-            display: flex;
-          }
-        }
-      `}</style>
     </nav>
   )
 }

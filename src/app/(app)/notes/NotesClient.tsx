@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useCallback, useMemo, useTransition } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import Link from 'next/link'
 import {
   Folder,
@@ -12,21 +12,19 @@ import {
   HardDrive,
   BookOpen,
   X,
-  Lock,
-  Maximize2,
   GraduationCap,
-  RotateCcw,
   Sparkles,
   ChevronRight,
   ArrowLeft,
-  CheckCircle2,
   Layers,
   BookMarked,
   FileCheck,
-  AlertCircle,
-  ExternalLink,
 } from 'lucide-react'
-import { FastPdfViewer } from '@/components/pdf/FastPdfViewer'
+import dynamic from 'next/dynamic'
+
+const FastPdfViewer = dynamic(() => import('@/components/pdf/FastPdfViewer').then(mod => mod.FastPdfViewer), {
+  loading: () => <span role="status">Opening PDF…</span>,
+})
 
 export interface NoteSubject {
   id: string
@@ -113,7 +111,6 @@ export interface UserProfile {
 }
 
 interface NotesClientProps {
-  initialNotes: Note[]
   programs: Program[]
   branches: Branch[]
   branchStats: Record<string, BranchStats>
@@ -141,7 +138,6 @@ function formatDate(iso: string): string {
 }
 
 export function NotesClient({
-  initialNotes,
   programs,
   branches,
   branchStats,
@@ -152,8 +148,8 @@ export function NotesClient({
   const studentBranchCode = studentBranch?.code || userProfile?.branches?.code
   const studentBranchName = studentBranch?.name || userProfile?.branches?.name
   const studentProgramCode = userProfile?.programs?.short_code || 'B.Tech'
-  const studentYear = userProfile?.current_year || 1
   const studentSemester = userProfile?.current_semester || 1
+  const studentYear = Math.ceil(studentSemester / 2)
   const isAdmin = userProfile?.role === 'admin'
 
   // Map programs for quick lookup
@@ -165,80 +161,83 @@ export function NotesClient({
 
   // ──────────────── FOLDER EXPLORER STATE ────────────────
   // Hierarchy: Branch -> Year -> Semester -> Subject -> Notes
-  const [selectedBranch, setSelectedBranch] = useState<Branch | null>(null)
-  const [selectedYear, setSelectedYear] = useState<number | null>(null)
-  const [selectedSemester, setSelectedSemester] = useState<number | null>(null)
+  const [selectedBranch, setSelectedBranch] = useState<Branch | null>(studentBranch ?? null)
+  const [selectedYear, setSelectedYear] = useState<number | null>(studentBranch ? studentYear : null)
+  const [selectedSemester, setSelectedSemester] = useState<number | null>(studentBranch ? studentSemester : null)
   const [selectedSubject, setSelectedSubject] = useState<SubjectItem | null>(null)
 
   // Subject folders loaded dynamically for the selected semester
-  const [semesterSubjects, setSemesterSubjects] = useState<SubjectItem[]>([])
-  const [loadingSubjects, setLoadingSubjects] = useState(false)
+  const folderKey = selectedBranch && selectedSemester ? `${selectedBranch.id}:${selectedYear}:${selectedSemester}` : ''
+  const [folder, setFolder] = useState<{ key: string; subjects: SubjectItem[] }>()
+  const loadingSubjects = !!folderKey && folder?.key !== folderKey
+  const semesterSubjects = useMemo(() => folder?.key === folderKey ? folder.subjects : [], [folder, folderKey])
   const [subjectFilterQuery, setSubjectFilterQuery] = useState('')
 
-  // Inside Subject Folder: Notes & Syllabus Units
-  const [subjectNotes, setSubjectNotes] = useState<Note[]>([])
-  const [subjectUnits, setSubjectUnits] = useState<SyllabusUnitItem[]>([])
-  const [loadingSubjectContent, setLoadingSubjectContent] = useState(false)
+  const [details, setDetails] = useState<{ id: string; notes: Note[]; units: SyllabusUnitItem[] }>()
+  const currentDetails = details && details.id === selectedSubject?.id ? details : undefined
+  const loadingSubjectContent = !!selectedSubject && !currentDetails
+  const subjectNotes = useMemo(() => currentDetails?.notes ?? [], [currentDetails])
+  const subjectUnits = useMemo(() => currentDetails?.units ?? [], [currentDetails])
 
   // ──────────────── UNIVERSAL SEARCH STATE ────────────────
   const [searchQuery, setSearchQuery] = useState('')
-  const [debouncedSearch, setDebouncedSearch] = useState('')
-  const [searchResults, setSearchResults] = useState<Note[]>([])
-  const [searching, setSearching] = useState(false)
+  const [showAll, setShowAll] = useState(false)
+  const [page, setPage] = useState(1)
+  const [result, setResult] = useState<{ key: string; notes: Note[]; pages: number; count: number; failed?: boolean }>()
+  const term = searchQuery.trim()
+  const globalSearch = showAll || !!term
+  const mySemester = !!studentBranch && selectedBranch?.id === studentBranch.id &&
+    selectedSemester === studentSemester && !selectedSubject
+  const scope = globalSearch ? 'search' : mySemester ? 'semester' : ''
+  const resultKey = JSON.stringify([scope, term, page, studentBranchId, studentSemester])
+  const searching = result?.key !== resultKey
+  const searchResults = searching ? [] : result.notes
+  const closeSearch = () => {
+    setShowAll(false)
+    setPage(1)
+    setSearchQuery('')
+  }
 
   // ──────────────── SECURE PDF READER MODAL ────────────────
   const [loadingNoteId, setLoadingNoteId] = useState<string | null>(null)
   const [activeReadingNote, setActiveReadingNote] = useState<{ note: Note; url: string; streamUrl?: string } | null>(null)
 
-  // Debounce universal search
+  // No unfiltered request until the student explicitly searches or chooses All notes.
   useEffect(() => {
-    const handler = setTimeout(() => {
-      setDebouncedSearch(searchQuery.trim())
-    }, 300)
-    return () => clearTimeout(handler)
-  }, [searchQuery])
-
-  // Universal Search fetch
-  useEffect(() => {
-    if (!debouncedSearch) {
-      setSearchResults([])
-      setSearching(false)
-      return
+    if (!scope) return
+    const controller = new AbortController()
+    const params = new URLSearchParams({ limit: scope === 'semester' ? '6' : '12', page: String(page) })
+    if (scope === 'semester' && studentBranchId) {
+      params.set('branchId', studentBranchId)
+      params.set('semester', String(studentSemester))
+    } else if (term) {
+      params.set('q', term)
     }
-
-    let isMounted = true
-    const runSearch = async () => {
-      setSearching(true)
+    const timer = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/notes?q=${encodeURIComponent(debouncedSearch)}&limit=40`)
-        const data = await res.json()
-        if (isMounted && data.success) {
-          setSearchResults(data.notes || [])
+        const response = await fetch('/api/notes?' + params, { signal: controller.signal })
+        const data = await response.json()
+        if (!response.ok || !data.success) throw new Error('Notes unavailable')
+        if (!controller.signal.aborted) {
+          setResult({ key: resultKey, notes: data.notes, pages: data.totalPages, count: data.totalCount })
         }
-      } catch (err) {
-        console.error('Search error:', err)
-      } finally {
-        if (isMounted) setSearching(false)
+      } catch {
+        if (!controller.signal.aborted) setResult({ key: resultKey, notes: [], pages: 1, count: 0, failed: true })
       }
-    }
-
-    runSearch()
+    }, term ? 300 : 0)
     return () => {
-      isMounted = false
+      clearTimeout(timer)
+      controller.abort()
     }
-  }, [debouncedSearch])
+  }, [scope, term, page, studentBranchId, studentSemester, resultKey])
 
-  // ──────────────── DYNAMIC SUBJECT FETCHING (Level 4) ────────────────
   // When a branch and semester are selected, fetch canonical subjects from database
   useEffect(() => {
-    if (!selectedBranch || !selectedSemester) {
-      setSemesterSubjects([])
-      return
-    }
+    if (!selectedBranch || !selectedSemester) return
 
-    let isMounted = true
+    const controller = new AbortController()
     const fetchSubjects = async () => {
-      setLoadingSubjects(true)
+      let subjects: SubjectItem[] = []
       try {
         const params = new URLSearchParams()
         params.set('branchId', selectedBranch.id)
@@ -247,62 +246,59 @@ export function NotesClient({
           params.set('year', selectedYear.toString())
         }
 
-        const res = await fetch(`/api/notes/subjects?${params.toString()}`)
+        const res = await fetch(`/api/notes/subjects?${params.toString()}`, { signal: controller.signal })
         const data = await res.json()
-        if (isMounted && data.success) {
-          setSemesterSubjects(data.subjects || [])
+        if (!controller.signal.aborted && data.success) {
+          subjects = data.subjects || []
         }
       } catch (err) {
-        console.error('Failed to load canonical subjects for folder:', err)
+        if (!controller.signal.aborted) console.error('Failed to load canonical subjects for folder:', err)
       } finally {
-        if (isMounted) setLoadingSubjects(false)
+        if (!controller.signal.aborted) setFolder({ key: folderKey, subjects })
       }
     }
 
     fetchSubjects()
     return () => {
-      isMounted = false
+      controller.abort()
     }
-  }, [selectedBranch, selectedSemester, selectedYear])
+  }, [selectedBranch, selectedSemester, selectedYear, folderKey])
 
   // ──────────────── DYNAMIC NOTES & UNITS FETCHING (Level 5) ────────────────
   // When a subject is selected, fetch both its published notes and official syllabus units
   useEffect(() => {
-    if (!selectedSubject) {
-      setSubjectNotes([])
-      setSubjectUnits([])
-      return
-    }
+    if (!selectedSubject) return
 
-    let isMounted = true
+    const controller = new AbortController()
     const fetchSubjectDetails = async () => {
-      setLoadingSubjectContent(true)
+      let notes: Note[] = []
+      let units: SyllabusUnitItem[] = []
       try {
         const [notesRes, unitsRes] = await Promise.all([
-          fetch(`/api/notes?subjectId=${selectedSubject.id}&limit=50`),
-          fetch(`/api/notes/units?subjectId=${selectedSubject.id}`),
+          fetch(`/api/notes?subjectId=${selectedSubject.id}&limit=50`, { signal: controller.signal }),
+          fetch(`/api/notes/units?subjectId=${selectedSubject.id}`, { signal: controller.signal }),
         ])
 
         const [notesData, unitsData] = await Promise.all([notesRes.json(), unitsRes.json()])
 
-        if (isMounted) {
+        if (!controller.signal.aborted) {
           if (notesData.success) {
-            setSubjectNotes(notesData.notes || [])
+            notes = notesData.notes || []
           }
           if (unitsData.success) {
-            setSubjectUnits(unitsData.units || [])
+            units = unitsData.units || []
           }
         }
       } catch (err) {
-        console.error('Failed to load subject notes or units:', err)
+        if (!controller.signal.aborted) console.error('Failed to load subject notes or units:', err)
       } finally {
-        if (isMounted) setLoadingSubjectContent(false)
+        if (!controller.signal.aborted) setDetails({ id: selectedSubject.id, notes, units })
       }
     }
 
     fetchSubjectDetails()
     return () => {
-      isMounted = false
+      controller.abort()
     }
   }, [selectedSubject])
 
@@ -357,7 +353,7 @@ export function NotesClient({
     setSelectedYear(null)
     setSelectedSemester(null)
     setSelectedSubject(null)
-    setSearchQuery('')
+    closeSearch()
   }
 
   const handleJumpToMySemester = () => {
@@ -366,7 +362,7 @@ export function NotesClient({
     setSelectedYear(studentYear)
     setSelectedSemester(studentSemester)
     setSelectedSubject(null)
-    setSearchQuery('')
+    closeSearch()
   }
 
   const handleResetToRoot = () => {
@@ -374,7 +370,7 @@ export function NotesClient({
     setSelectedYear(null)
     setSelectedSemester(null)
     setSelectedSubject(null)
-    setSearchQuery('')
+    closeSearch()
   }
 
   // Quick jump directly to a note's subject folder from search
@@ -394,7 +390,7 @@ export function NotesClient({
         year_number: sub.year_number || 1,
         branch_id: b.id,
       })
-      setSearchQuery('')
+      closeSearch()
     }
   }
 
@@ -453,116 +449,32 @@ export function NotesClient({
 
   return (
     <div>
-      {/* ──────────────── 1. ACADEMIC CONTEXT BANNER ──────────────── */}
-      <div data-liquid-glass="regular"
-        className="glass-card"
-        style={{
-          padding: '1.25rem 1.5rem',
-          marginBottom: '1.5rem',
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '1rem',
-          borderLeft: '4px solid var(--color-accent)',
-          background: 'linear-gradient(135deg, rgba(118, 80, 245, 0.08), rgba(71, 139, 250, 0.08))',
-        }}
-      >
+      <header className="notes-heading">
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-            <span data-liquid-glass="thin" className="badge badge-green" style={{ fontSize: '0.6875rem', fontWeight: 700 }}>
-              <GraduationCap size={13} style={{ display: 'inline', marginRight: 4 }} />
-              HBTU Academic Curriculum
-            </span>
-            <span data-liquid-glass="thin" className="badge badge-purple" style={{ fontSize: '0.6875rem', fontWeight: 600 }}>
-              Dynamic Folder Explorer
-            </span>
-            {isAdmin && <span data-liquid-glass="thin" className="badge badge-yellow" style={{ fontSize: '0.6875rem' }}>Admin Access</span>}
+          <div className="notes-context">
+            <GraduationCap size={17} />
+            {studentBranch ? `${studentProgramCode} · ${studentBranchCode} · Semester ${studentSemester}` : 'HBTU'}
+            {isAdmin && <span className="badge badge-yellow">Admin Access</span>}
           </div>
-
-          <h1
-            style={{
-              fontSize: '1.35rem',
-              fontWeight: 800,
-              fontFamily: 'var(--font-display)',
-              letterSpacing: '-0.015em',
-              margin: '0.25rem 0',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 8,
-              flexWrap: 'wrap',
-            }}
-          >
-            {userProfile?.branch_id ? (
-              <>
-                <span>My Academic Branch:</span>
-                <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>
-                  {studentProgramCode}
-                </span>
-                <ChevronRight size={14} style={{ color: 'var(--text-tertiary)' }} />
-                <span style={{ color: 'var(--color-accent)', fontWeight: 700 }}>
-                  {studentBranchName} ({studentBranchCode})
-                </span>
-                <ChevronRight size={14} style={{ color: 'var(--text-tertiary)' }} />
-                <span data-liquid-glass="thin" className="badge badge-purple" style={{ fontSize: '0.75rem' }}>
-                  Year {studentYear} · Sem {studentSemester}
-                </span>
-              </>
-            ) : (
-              <span>Harcourt Butler Technical University — Study Notes Explorer</span>
-            )}
-          </h1>
-
-          <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', margin: 0 }}>
-            Hierarchical curriculum file explorer: <strong>Branch → Year → Semester → Dynamic Subject → Notes by Unit</strong>.
-            Folders are automatically derived from the official university syllabus and curriculum.
-          </p>
+          <h1>Study Notes</h1>
+          {studentBranch && <p>{studentBranchName} · Year {studentYear}</p>}
         </div>
-
-        {/* Quick Branch Actions */}
-        {studentBranch && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-            <button data-liquid-glass="thin"
-              type="button"
-              onClick={handleJumpToMySemester}
-              className="btn btn-primary"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 6,
-                fontSize: '0.8125rem',
-                fontWeight: 700,
-                padding: '0.5rem 0.85rem',
-              }}
-            >
-              <Sparkles size={14} />
-              Open My Current Semester (Sem {studentSemester})
+        {studentBranch && (!mySemester || globalSearch) && (
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <button type="button" className="btn btn-primary" onClick={handleJumpToMySemester}>
+              <Sparkles size={16} /> My semester
             </button>
-
             {selectedBranch?.id !== studentBranch.id && (
-              <button data-liquid-glass="thin"
-                type="button"
-                onClick={handleOpenMyBranch}
-                className="btn btn-secondary"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 6,
-                  fontSize: '0.8125rem',
-                  fontWeight: 600,
-                  padding: '0.5rem 0.85rem',
-                }}
-              >
-                <FolderOpen size={14} />
-                Open My Branch ({studentBranchCode})
+              <button type="button" className="btn btn-secondary" onClick={handleOpenMyBranch}>
+                <FolderOpen size={16} /> My branch
               </button>
             )}
           </div>
         )}
-      </div>
+      </header>
 
       {/* ──────────────── 2. UNIVERSAL SEARCH BAR ──────────────── */}
-      <div data-liquid-glass="regular" className="glass-card" style={{ padding: '0.85rem 1.25rem', marginBottom: '1.25rem' }}>
+      <div data-liquid-glass="regular" className="glass-card notes-search" role="search">
         <div style={{ position: 'relative', width: '100%' }}>
           <Search
             size={18}
@@ -584,14 +496,14 @@ export function NotesClient({
               fontSize: '0.875rem',
               backgroundColor: 'rgba(255, 255, 255, 0.7)',
             }}
-            placeholder="Search all study notes, subjects, or topics (e.g. Workshop Practice, NWS-102, Welding, Mathematics)..."
+            aria-label="Search all study notes" placeholder="Search all notes"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => { setSearchQuery(e.target.value); setPage(1); setShowAll(false) }}
           />
           {searchQuery && (
             <button
               type="button"
-              onClick={() => setSearchQuery('')}
+              onClick={() => closeSearch()}
               style={{
                 position: 'absolute',
                 right: 12,
@@ -609,12 +521,16 @@ export function NotesClient({
             </button>
           )}
         </div>
+        <button type="button" className="btn btn-secondary" aria-pressed={showAll}
+          onClick={() => { setShowAll(!showAll); setSearchQuery(''); setPage(1) }}>
+          <Layers size={16} /> All notes
+        </button>
       </div>
 
       {/* ──────────────── 3. SEARCH RESULTS MODE ──────────────── */}
-      {debouncedSearch ? (
+      {scope ? (
         <div data-liquid-glass="regular" className="glass-card" style={{ padding: '1.5rem', marginBottom: '1.5rem' }}>
-          <div
+          <div className="notes-results-title"
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -627,31 +543,33 @@ export function NotesClient({
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <Search size={18} color="var(--color-accent)" />
               <h2 style={{ fontSize: '1.1rem', fontWeight: 700, margin: 0 }}>
-                Search Results for &quot;{debouncedSearch}&quot;
+                {term ? `Results for “${term}”` : showAll ? 'All notes' : 'My semester notes'}
               </h2>
               {searching ? (
                 <span data-liquid-glass="thin" className="badge badge-yellow" style={{ fontSize: '0.6875rem' }}>Searching...</span>
               ) : (
                 <span data-liquid-glass="thin" className="badge badge-purple" style={{ fontSize: '0.6875rem' }}>
-                  {searchResults.length} {searchResults.length === 1 ? 'note' : 'notes'} found
+                  {result.count} {result.count === 1 ? 'note' : 'notes'}
                 </span>
               )}
             </div>
+            {globalSearch && (
             <button data-liquid-glass="thin"
               type="button"
-              onClick={() => setSearchQuery('')}
+              onClick={() => closeSearch()}
               className="btn btn-secondary"
               style={{ fontSize: '0.75rem', padding: '0.35rem 0.75rem' }}
             >
               <X size={13} style={{ marginRight: 4 }} /> Close Search
             </button>
+            )}
           </div>
 
           {searchResults.length > 0 ? (
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))',
                 gap: '1rem',
               }}
             >
@@ -803,22 +721,23 @@ export function NotesClient({
               })}
             </div>
           ) : !searching ? (
-            <div style={{ textAlign: 'center', padding: '3rem 1rem' }}>
-              <FileText size={40} style={{ color: 'var(--text-tertiary)', marginBottom: '0.75rem' }} />
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: 4 }}>
-                No study notes found for &quot;{debouncedSearch}&quot;
-              </h3>
-              <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', maxWidth: 460, margin: '0 auto' }}>
-                Try searching by subject name (e.g. &quot;Workshop Practice&quot;), subject code (e.g. &quot;NWS-102&quot;),
-                or browse through the branch folders below.
-              </p>
-            </div>
+            <p role="status" style={{ color: 'var(--text-secondary)' }}>
+              {result.failed ? 'Could not load notes. Please try again.' : globalSearch
+                ? 'No matching notes found.' : 'No notes published for this semester yet. Search all notes or browse the subject folders below.'}
+            </p>
           ) : null}
+          {!searching && result.pages > 1 && (
+            <div className="notes-pages">
+              <button type="button" className="btn btn-secondary" disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</button>
+              <span>{page} / {result.pages}</span>
+              <button type="button" className="btn btn-secondary" disabled={page >= result.pages} onClick={() => setPage(page + 1)}>Next</button>
+            </div>
+          )}
         </div>
       ) : null}
 
       {/* ──────────────── 4. HIERARCHICAL FOLDER BREADCRUMB BAR ──────────────── */}
-      {!debouncedSearch && (
+      {!globalSearch && (
         <div data-liquid-glass="regular"
           className="glass-card"
           style={{
@@ -1015,7 +934,7 @@ export function NotesClient({
       )}
 
       {/* ──────────────── 5. MAIN EXPLORER VIEWS ──────────────── */}
-      {!debouncedSearch && (
+      {!globalSearch && (
         <>
           {/* ════════════════ LEVEL 1: BRANCH FOLDERS ════════════════ */}
           {!selectedBranch && (
@@ -1038,7 +957,7 @@ export function NotesClient({
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(310px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 310px), 1fr))',
                   gap: '1.25rem',
                 }}
               >
@@ -1169,7 +1088,7 @@ export function NotesClient({
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))',
                   gap: '1.25rem',
                 }}
               >
@@ -1290,7 +1209,7 @@ export function NotesClient({
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))',
                   gap: '1.25rem',
                 }}
               >
@@ -1440,7 +1359,7 @@ export function NotesClient({
                 <div
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
+                    gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))',
                     gap: '1.25rem',
                   }}
                 >
@@ -1716,7 +1635,7 @@ export function NotesClient({
                           <div
                             style={{
                               display: 'grid',
-                              gridTemplateColumns: 'repeat(auto-fill, minmax(310px, 1fr))',
+                              gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 310px), 1fr))',
                               gap: '1rem',
                             }}
                           >
@@ -1804,7 +1723,7 @@ export function NotesClient({
                       <div
                         style={{
                           display: 'grid',
-                          gridTemplateColumns: 'repeat(auto-fill, minmax(310px, 1fr))',
+                          gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 310px), 1fr))',
                           gap: '1rem',
                         }}
                       >

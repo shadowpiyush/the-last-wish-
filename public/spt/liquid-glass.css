@@ -1,18 +1,23 @@
 /* Native shared materials for the application document and the tracker iframe. */
 html[data-lg-system] {
   --lg-canvas:
-    radial-gradient(ellipse at 12% 2%, #292952 0, transparent 43%),
-    radial-gradient(ellipse at 95% 55%, #10303f 0, transparent 46%),
-    linear-gradient(150deg, #070b14, #0f172a);
+    radial-gradient(ellipse at 12% 2%, #48222e 0, transparent 43%),
+    radial-gradient(ellipse at 95% 55%, #272832 0, transparent 46%),
+    linear-gradient(150deg, #191519, #1a161b);
   --lg-thin: rgba(255, 255, 255, 0.06);
-  --lg-regular: rgba(15, 21, 36, 0.56);
-  --lg-thick: rgba(10, 14, 24, 0.74);
-  --lg-solid: #192237;
-  --lg-ink: #f4f6ff;
-  --lg-secondary: #c8d4ea;
-  --lg-muted: #b7c4da;
-  --lg-accent: #c0bdff;
-  --lg-active: #403986;
+  --lg-regular: rgba(43, 35, 42, 0.91);
+  --lg-thick: rgba(34, 27, 33, 0.94);
+  --lg-solid: #2c242b;
+  --lg-ink: #fff5f3;
+  --lg-secondary: #e3cfd4;
+  --lg-muted: #cbb8bf;
+  --lg-accent: #ffb2be;
+  --lg-active: #8b1e32;
+  --lg-tonal: #50303a;
+  --lg-outline: #ffffff1c;
+  --lg-field: #ffffff0c;
+  --lg-highlight: #ffffff18;
+  --lg-shadow-soft: 0 6px 18px #0e070e26;
   --lg-rim: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.52) 0%,
@@ -32,23 +37,28 @@ html[data-lg-system] {
   --text-quaternary: var(--lg-muted);
   --color-accent: var(--lg-accent);
   --color-indigo: var(--lg-accent);
-  --color-accent-gradient: linear-gradient(120deg, #5445a8, #365791);
+  --color-accent-gradient: linear-gradient(120deg, #99283f, #71162b);
   color-scheme: dark;
 }
 html[data-lg-system][data-theme='light'] {
   --lg-canvas:
-    radial-gradient(ellipse at 10% 0%, #d5dcfc, transparent 52%),
-    radial-gradient(ellipse at 96% 60%, #cfebed, transparent 50%),
-    linear-gradient(145deg, #eef2fa, #dce4f0);
+    radial-gradient(ellipse at 10% 0%, #f6dce1, transparent 52%),
+    radial-gradient(ellipse at 96% 60%, #f6e6d6, transparent 50%),
+    linear-gradient(145deg, #fff9f7, #f5eef1);
   --lg-thin: rgba(255, 255, 255, 0.62);
-  --lg-regular: rgba(249, 251, 255, 0.74);
-  --lg-thick: rgba(243, 247, 255, 0.88);
-  --lg-solid: #f3f6fb;
-  --lg-ink: #19233b;
-  --lg-secondary: #344462;
-  --lg-muted: #465473;
-  --lg-accent: #44338e;
-  --lg-shadow: inset 0 1px 0.5px white, 0 10px 28px -12px #34466644;
+  --lg-regular: rgba(255, 253, 252, 0.86);
+  --lg-thick: rgba(255, 249, 248, 0.93);
+  --lg-solid: #fffbfa;
+  --lg-ink: #2f1e25;
+  --lg-secondary: #59444c;
+  --lg-muted: #725d65;
+  --lg-accent: #8b1e32;
+  --lg-tonal: #f6dce1;
+  --lg-outline: #69203818;
+  --lg-field: #fffaf9;
+  --lg-highlight: #fff;
+  --lg-shadow-soft: 0 6px 20px #6423360b;
+  --lg-shadow: inset 0 1px 0.5px white, 0 10px 28px -12px #5b273122;
   color-scheme: light;
 }
 html[data-lg-system],
@@ -79,19 +89,19 @@ html[data-lg-system] body,
 }
 [data-lg-system] [data-liquid-glass] {
   --lg-fill: var(--lg-thin);
-  --lg-optics: blur(18px) saturate(180%) brightness(1.08);
+  --lg-optics: none;
   --lg-depth: inset 0 1px 0.5px rgba(255, 255, 255, 0.36);
   background-color: var(--lg-solid);
   box-shadow: var(--lg-depth);
 }
 [data-lg-system] [data-liquid-glass='regular'] {
   --lg-fill: var(--lg-regular);
-  --lg-optics: blur(28px) saturate(195%) brightness(1.05);
+  --lg-optics: none;
   --lg-depth: var(--lg-shadow);
 }
 [data-lg-system] [data-liquid-glass='thick'] {
   --lg-fill: var(--lg-thick);
-  --lg-optics: blur(40px) saturate(210%) brightness(1.04);
+  --lg-optics: blur(12px) saturate(135%);
   --lg-depth: var(--lg-shadow);
 }
 /* An opaque baseline also works before the observer delivers its first entry. */
@@ -115,7 +125,7 @@ html[data-lg-system] body,
   }
 }
 @supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
-  [data-lg-system] [data-liquid-glass][data-lg-visible]::before {
+  [data-lg-system] [data-liquid-glass='thick'][data-lg-visible]::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -133,6 +143,32 @@ html[data-lg-system] body,
       linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
+  }
+}
+/* Keep translucent fills on touch screens without filtering every scrolling card. */
+@media (hover: none) and (pointer: coarse) {
+  [data-lg-system] [data-liquid-glass] {
+    --lg-optics: none;
+  }
+  [data-lg-system] [data-liquid-glass='thick'] {
+    --lg-optics: none;
+  }
+  [data-lg-system] [data-liquid-glass='thick'][data-lg-visible]::before {
+    padding: 0;
+    background: none;
+    -webkit-mask: none;
+    mask: none;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-top-color: rgba(255, 255, 255, 0.36);
+  }
+
+  html[data-lg-system] {
+    background-image: none;
+    background-attachment: scroll;
+  }
+  html[data-lg-system] body,
+  [data-lg-system] #spt-root {
+    background-attachment: scroll;
   }
 }
 [data-lg-system] [data-lg-glint]::after {
