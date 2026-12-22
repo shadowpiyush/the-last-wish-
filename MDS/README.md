@@ -1,8 +1,8 @@
 # Harcourtian Study Hub — BS-MS Mathematics & Data Science (`MDS`)
 
-100% original, exam-focused, zero-copying Markdown study notes for **BS-MS — BS-MS Mathematics & Data Science** (**12 subjects / 81 topic notes completed on `branch/bsms-mds`**).
+100% original, exam-focused, zero-copying Markdown study notes for **BS-MS — BS-MS Mathematics & Data Science** (**15 subjects / 96 topic notes on `branch/bsms-mds`**).
 
-- **Policy:** Zero verbatim copying, zero copyrighted PDFs or third-party diagrams. All references are cited under *References & Further Reading*.
+- **Policy:** Zero verbatim copying, zero copyrighted PDFs or third-party diagrams.
 
 ## Year-1 / Sem-1 (6 subjects)
 
@@ -24,10 +24,18 @@
 | `NET-102` | Introduction to Electronics Engineering | 5 | 5 | [Open README](./Year-1/Sem-2/NET-102_Introduction-to-Electronics-Engineering/README.md) |
 | `NWS-102` | Workshop Practice | 7 | 7 | [Open README](./Year-1/Sem-2/NWS-102_Workshop-Practice/README.md) |
 
-## Year-3 / Sem-5 (1 subjects)
+## Year-2 / Sem-3 (2 subjects)
 
 | Subject Code | Subject Name | Units | Topics | Notes Index |
 | :--- | :--- | :---: | :---: | :--- |
+| `NHS-201` | Industrial Economics & Management | 5 | 5 | [Open README](./Year-2/Sem-3/NHS-201_Industrial-Economics-and-Management/README.md) |
+| `NMA-201` | Engg. Math-II | 5 | 5 | [Open README](./Year-2/Sem-3/NMA-201_Engg-Math-II/README.md) |
+
+## Year-3 / Sem-5 (2 subjects)
+
+| Subject Code | Subject Name | Units | Topics | Notes Index |
+| :--- | :--- | :---: | :---: | :--- |
+| `NHS-301` | Entrepreneurship Development | 5 | 5 | [Open README](./Year-3/Sem-5/NHS-301_Entrepreneurship-Development/README.md) |
 | `NMA-313` | Machine Learning | 5 | 5 | [Open README](./Year-3/Sem-5/NMA-313_Machine-Learning/README.md) |
 
 ## Year-3 / Sem-6 (1 subjects)
