@@ -1,8 +1,8 @@
 # Harcourtian Study Hub — BS-MS Chemistry (`CHY`)
 
-100% original, exam-focused, zero-copying Markdown study notes for **BS-MS — BS-MS Chemistry** (**10 subjects / 71 topic notes completed on `branch/bsms-chy`**).
+100% original, exam-focused, zero-copying Markdown study notes for **BS-MS — BS-MS Chemistry** (**14 subjects / 91 topic notes on `branch/bsms-chy`**).
 
-- **Policy:** Zero verbatim copying, zero copyrighted PDFs or third-party diagrams. All references are cited under *References & Further Reading*.
+- **Policy:** Zero verbatim copying, zero copyrighted PDFs or third-party diagrams.
 
 ## Year-1 / Sem-1 (6 subjects)
 
@@ -23,3 +23,22 @@
 | `NCY-102` | Engineering Chemistry | 5 | 10 | [Open README](./Year-1/Sem-2/NCY-102_Engineering-Chemistry/README.md) |
 | `NET-102` | Introduction to Electronics Engineering | 5 | 5 | [Open README](./Year-1/Sem-2/NET-102_Introduction-to-Electronics-Engineering/README.md) |
 | `NWS-102` | Workshop Practice | 7 | 7 | [Open README](./Year-1/Sem-2/NWS-102_Workshop-Practice/README.md) |
+
+## Year-2 / Sem-3 (2 subjects)
+
+| Subject Code | Subject Name | Units | Topics | Notes Index |
+| :--- | :--- | :---: | :---: | :--- |
+| `NHS-201` | Industrial Economics & Management | 5 | 5 | [Open README](./Year-2/Sem-3/NHS-201_Industrial-Economics-and-Management/README.md) |
+| `NMA-201` | Engg. Math-II | 5 | 5 | [Open README](./Year-2/Sem-3/NMA-201_Engg-Math-II/README.md) |
+
+## Year-2 / Sem-4 (1 subjects)
+
+| Subject Code | Subject Name | Units | Topics | Notes Index |
+| :--- | :--- | :---: | :---: | :--- |
+| `NMA-204` | Computer Oriented Numerical Methods | 5 | 5 | [Open README](./Year-2/Sem-4/NMA-204_Computer-Oriented-Numerical-Methods/README.md) |
+
+## Year-3 / Sem-5 (1 subjects)
+
+| Subject Code | Subject Name | Units | Topics | Notes Index |
+| :--- | :--- | :---: | :---: | :--- |
+| `NHS-301` | Entrepreneurship Development | 5 | 5 | [Open README](./Year-3/Sem-5/NHS-301_Entrepreneurship-Development/README.md) |
