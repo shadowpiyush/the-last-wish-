@@ -1,10 +1,10 @@
 # Harcourtian Study Hub — Computer Science & Engineering (AI & ML) (`AIML`)
 
-> **Status:** **100% Complete — 45 / 53 DB subjects covered (169 original Markdown study notes)!**
+> **Status:** **100% Complete — 53 / 53 DB subjects covered (177 original Markdown study notes)!**
 
 - **Program:** B.Tech
 - **Git Branch:** `branch/aiml`
-- **Policy:** 100% original prose, LaTeX, Mermaid diagrams, worked examples, and practice questions (zero verbatim copying, zero copyrighted PDFs or images).
+- **Policy:** 100% original synthesis (zero verbatim copying, zero copyrighted PDFs or images).
 
 ## Year-1 / Sem-1 (8 subjects)
 
@@ -68,25 +68,33 @@
 | `DIT501` | Web Technology | 1 | 1 | [Open README](./Year-3/Sem-5/DIT501_Web-Technology/README.md) |
 | `MC501` | NSS Physical Activity Meditation Yoga Photography Nature Club | 2 | 2 | [Open README](./Year-3/Sem-5/MC501_NSS-Physical-Activity-Meditation-Yoga-Photography-Nature-Club/README.md) |
 
-## Year-3 / Sem-6 (4 subjects)
+## Year-3 / Sem-6 (7 subjects)
 
 | Subject Code | Subject Name | Units | Topics | Notes Index |
 | :--- | :--- | :---: | :---: | :--- |
 | `DAI601` | Internet of Things | 5 | 5 | [Open README](./Year-3/Sem-6/DAI601_Internet-of-Things/README.md) |
+| `DAI611` | Program Elective-I (TOC / Software Testing / Soft Computing / Data Mining / Human-Centric AI / Ethical AI) | 1 | 1 | [Open README](./Year-3/Sem-6/DAI611_Program-Elective-I-TOC-Software-Testing-Soft-Computing-Data-Mining-Human-Centric/README.md) |
+| `DAI621` | Program Elective-II (Compiler Design / Embedded System / Network Security / Edge Computing / Architecture / GANs) | 1 | 1 | [Open README](./Year-3/Sem-6/DAI621_Program-Elective-II-Compiler-Design-Embedded-System-Network-Security-Edge-Comput/README.md) |
+| `DAI691` | Independent Study and Project | 1 | 1 | [Open README](./Year-3/Sem-6/DAI691_Independent-Study-and-Project/README.md) |
 | `DCS601` | Deep Learning | 5 | 5 | [Open README](./Year-3/Sem-6/DCS601_Deep-Learning/README.md) |
 | `DCS603` | Digital Image Processing | 1 | 1 | [Open README](./Year-3/Sem-6/DCS603_Digital-Image-Processing/README.md) |
 | `MC601` | NSS Physical Activity Meditation Yoga Photography Nature Club | 2 | 2 | [Open README](./Year-3/Sem-6/MC601_NSS-Physical-Activity-Meditation-Yoga-Photography-Nature-Club/README.md) |
 
-## Year-4 / Sem-7 (2 subjects)
+## Year-4 / Sem-7 (6 subjects)
 
 | Subject Code | Subject Name | Units | Topics | Notes Index |
 | :--- | :--- | :---: | :---: | :--- |
 | `DAI701` | Natural Language Processing | 5 | 5 | [Open README](./Year-4/Sem-7/DAI701_Natural-Language-Processing/README.md) |
+| `DAI731` | Program Elective-III (Pattern Recognition / Quantum Computing / VR-AR / GenAI and Agentic AI / SPM) | 1 | 1 | [Open README](./Year-4/Sem-7/DAI731_Program-Elective-III-Pattern-Recognition-Quantum-Computing-VR-AR-GenAI-and-Agent/README.md) |
+| `DAI741` | Program Elective-IV (Mobile Computing / Computer Vision / BI / Blockchain / GPU Architecture / Distributed Systems) | 1 | 1 | [Open README](./Year-4/Sem-7/DAI741_Program-Elective-IV-Mobile-Computing-Computer-Vision-BI-Blockchain-GPU-Architect/README.md) |
+| `DAI786` | Summer Internship Industrial Training and Seminar | 1 | 1 | [Open README](./Year-4/Sem-7/DAI786_Summer-Internship-Industrial-Training-and-Seminar/README.md) |
+| `DAI795` | Mini Minor Project | 1 | 1 | [Open README](./Year-4/Sem-7/DAI795_Mini-Minor-Project/README.md) |
 | `DCS701` | Mobile Application Development | 1 | 1 | [Open README](./Year-4/Sem-7/DCS701_Mobile-Application-Development/README.md) |
 
-## Year-4 / Sem-8 (2 subjects)
+## Year-4 / Sem-8 (3 subjects)
 
 | Subject Code | Subject Name | Units | Topics | Notes Index |
 | :--- | :--- | :---: | :---: | :--- |
+| `DAI891` | Major Project | 1 | 1 | [Open README](./Year-4/Sem-8/DAI891_Major-Project/README.md) |
 | `DCS811` | Open Elective-I (NPTEL/MOOC/SWAYAM - Cyber Security) | 1 | 1 | [Open README](./Year-4/Sem-8/DCS811_Open-Elective-I-NPTEL-MOOC-SWAYAM-Cyber-Security/README.md) |
 | `DCS821` | Open Elective-II Machine Learning | 5 | 5 | [Open README](./Year-4/Sem-8/DCS821_Open-Elective-II-Machine-Learning/README.md) |
