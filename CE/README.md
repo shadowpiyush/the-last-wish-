@@ -1,8 +1,8 @@
 # Harcourtian Study Hub — Civil Engineering (`CE`)
 
-100% original, exam-focused, zero-copying Markdown study notes for **B.Tech — Civil Engineering** (**17 subjects / 106 topic notes completed on `branch/ce`**).
+100% original, exam-focused, zero-copying Markdown study notes for **B.Tech — Civil Engineering** (**21 subjects / 118 topic notes on `branch/ce`**).
 
-- **Policy:** Zero verbatim copying, zero copyrighted PDFs or third-party diagrams. All references are cited under *References & Further Reading*.
+- **Policy:** Zero verbatim copying, zero copyrighted PDFs or third-party diagrams.
 
 ## Year-1 / Sem-1 (6 subjects)
 
@@ -26,7 +26,7 @@
 | `NME102` | Introduction to Mechanical Engineering | 5 | 5 | [Open README](./Year-1/Sem-2/NME102_Introduction-to-Mechanical-Engineering/README.md) |
 | `NPH102` | Engineering Physics | 5 | 10 | [Open README](./Year-1/Sem-2/NPH102_Engineering-Physics/README.md) |
 
-## Year-2 / Sem-3 (4 subjects)
+## Year-2 / Sem-3 (5 subjects)
 
 | Subject Code | Subject Name | Units | Topics | Notes Index |
 | :--- | :--- | :---: | :---: | :--- |
@@ -34,9 +34,23 @@
 | `NCE203` | Surveying | 5 | 5 | [Open README](./Year-2/Sem-3/NCE203_Surveying/README.md) |
 | `NCE205` | Building Material and Construction | 5 | 5 | [Open README](./Year-2/Sem-3/NCE205_Building-Material-and-Construction/README.md) |
 | `NCE207` | Geotechnical Engineering-I | 5 | 5 | [Open README](./Year-2/Sem-3/NCE207_Geotechnical-Engineering-I/README.md) |
+| `NMA201` | Engg. Math-II | 5 | 5 | [Open README](./Year-2/Sem-3/NMA201_Engg-Math-II/README.md) |
 
 ## Year-3 / Sem-5 (1 subjects)
 
 | Subject Code | Subject Name | Units | Topics | Notes Index |
 | :--- | :--- | :---: | :---: | :--- |
 | `NCE305` | Geotechnical Engineering-II | 5 | 5 | [Open README](./Year-3/Sem-5/NCE305_Geotechnical-Engineering-II/README.md) |
+
+## Year-3 / Sem-6 (1 subjects)
+
+| Subject Code | Subject Name | Units | Topics | Notes Index |
+| :--- | :--- | :---: | :---: | :--- |
+| `NHS302` | Entrepreneurship Development | 5 | 5 | [Open README](./Year-3/Sem-6/NHS302_Entrepreneurship-Development/README.md) |
+
+## Year-4 / Sem-7 (2 subjects)
+
+| Subject Code | Subject Name | Units | Topics | Notes Index |
+| :--- | :--- | :---: | :---: | :--- |
+| `NCE471` | Seminar | 1 | 1 | [Open README](./Year-4/Sem-7/NCE471_Seminar/README.md) |
+| `NCE481` | Industrial Training | 1 | 1 | [Open README](./Year-4/Sem-7/NCE481_Industrial-Training/README.md) |
