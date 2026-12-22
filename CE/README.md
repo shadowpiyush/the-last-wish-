@@ -1,12 +1,10 @@
 # Harcourtian Study Hub — Civil Engineering (`CE`)
 
-100% original, exam-focused, zero-copying Markdown study notes aligned to the official Harcourtian Study Hub syllabus (**Year 1: 12 / 12 subjects complete — 81 topic notes**).
+100% original, exam-focused, zero-copying Markdown study notes for **B.Tech — Civil Engineering** (**17 subjects / 106 topic notes completed on `branch/ce`**).
 
-- **Git Branch:** `branch/ce`
-- **Policy:** Every explanation, derivation, Mermaid diagram, code example, worked problem, and revision summary is authored from scratch. External sources are cited strictly under *References & Further Reading*.
-- **Higher Years & Queued Programs:** See [`MISSING_TOPICS.md`](./MISSING_TOPICS.md).
+- **Policy:** Zero verbatim copying, zero copyrighted PDFs or third-party diagrams. All references are cited under *References & Further Reading*.
 
-## Year 1 — Semester 1 (6 subjects)
+## Year-1 / Sem-1 (6 subjects)
 
 | Subject Code | Subject Name | Units | Topics | Notes Index |
 | :--- | :--- | :---: | :---: | :--- |
@@ -17,7 +15,7 @@
 | `NET101` | Introduction to Electronics Engineering | 5 | 5 | [Open README](./Year-1/Sem-1/NET101_Introduction-to-Electronics-Engineering/README.md) |
 | `NWS101` | Workshop Practice | 7 | 7 | [Open README](./Year-1/Sem-1/NWS101_Workshop-Practice/README.md) |
 
-## Year 1 — Semester 2 (6 subjects)
+## Year-1 / Sem-2 (6 subjects)
 
 | Subject Code | Subject Name | Units | Topics | Notes Index |
 | :--- | :--- | :---: | :---: | :--- |
@@ -28,17 +26,17 @@
 | `NME102` | Introduction to Mechanical Engineering | 5 | 5 | [Open README](./Year-1/Sem-2/NME102_Introduction-to-Mechanical-Engineering/README.md) |
 | `NPH102` | Engineering Physics | 5 | 10 | [Open README](./Year-1/Sem-2/NPH102_Engineering-Physics/README.md) |
 
-## Folder Structure
+## Year-2 / Sem-3 (4 subjects)
 
-```text
-CE/
-├── README.md
-├── MISSING_TOPICS.md
-└── Year-1/
-    ├── Sem-1/
-    └── Sem-2/
-        └── <Subject-Code>_<Subject-Name>/
-            ├── README.md
-            └── Unit-<N>_<Unit-Title>/
-                └── <Topic-Name>.md
-```
+| Subject Code | Subject Name | Units | Topics | Notes Index |
+| :--- | :--- | :---: | :---: | :--- |
+| `NCE201` | Fluid Mechanics | 5 | 5 | [Open README](./Year-2/Sem-3/NCE201_Fluid-Mechanics/README.md) |
+| `NCE203` | Surveying | 5 | 5 | [Open README](./Year-2/Sem-3/NCE203_Surveying/README.md) |
+| `NCE205` | Building Material and Construction | 5 | 5 | [Open README](./Year-2/Sem-3/NCE205_Building-Material-and-Construction/README.md) |
+| `NCE207` | Geotechnical Engineering-I | 5 | 5 | [Open README](./Year-2/Sem-3/NCE207_Geotechnical-Engineering-I/README.md) |
+
+## Year-3 / Sem-5 (1 subjects)
+
+| Subject Code | Subject Name | Units | Topics | Notes Index |
+| :--- | :--- | :---: | :---: | :--- |
+| `NCE305` | Geotechnical Engineering-II | 5 | 5 | [Open README](./Year-3/Sem-5/NCE305_Geotechnical-Engineering-II/README.md) |
