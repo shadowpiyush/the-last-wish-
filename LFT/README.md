@@ -1,12 +1,10 @@
 # Harcourtian Study Hub — Leather & Fashion Technology (`LFT`)
 
-100% original, exam-focused, zero-copying Markdown study notes aligned to the official Harcourtian Study Hub syllabus (**Year 1: 12 / 12 subjects complete — 81 topic notes**).
+100% original, exam-focused, zero-copying Markdown study notes for **B.Tech — Leather & Fashion Technology** (**15 subjects / 96 topic notes completed on `branch/lft`**).
 
-- **Git Branch:** `branch/lft`
-- **Policy:** Every explanation, derivation, Mermaid diagram, code example, worked problem, and revision summary is authored from scratch. External sources are cited strictly under *References & Further Reading*.
-- **Higher Years & Queued Programs:** See [`MISSING_TOPICS.md`](./MISSING_TOPICS.md).
+- **Policy:** Zero verbatim copying, zero copyrighted PDFs or third-party diagrams. All references are cited under *References & Further Reading*.
 
-## Year 1 — Semester 1 (6 subjects)
+## Year-1 / Sem-1 (6 subjects)
 
 | Subject Code | Subject Name | Units | Topics | Notes Index |
 | :--- | :--- | :---: | :---: | :--- |
@@ -17,7 +15,7 @@
 | `NME-101` | Introduction to Mechanical Engineering | 5 | 5 | [Open README](./Year-1/Sem-1/NME-101_Introduction-to-Mechanical-Engineering/README.md) |
 | `NPH-101` | Engineering Physics | 5 | 10 | [Open README](./Year-1/Sem-1/NPH-101_Engineering-Physics/README.md) |
 
-## Year 1 — Semester 2 (6 subjects)
+## Year-1 / Sem-2 (6 subjects)
 
 | Subject Code | Subject Name | Units | Topics | Notes Index |
 | :--- | :--- | :---: | :---: | :--- |
@@ -28,17 +26,20 @@
 | `NET-102` | Introduction to Electronics Engineering | 5 | 5 | [Open README](./Year-1/Sem-2/NET-102_Introduction-to-Electronics-Engineering/README.md) |
 | `NWS-102` | Workshop Practice | 7 | 7 | [Open README](./Year-1/Sem-2/NWS-102_Workshop-Practice/README.md) |
 
-## Folder Structure
+## Year-2 / Sem-3 (1 subjects)
 
-```text
-LFT/
-├── README.md
-├── MISSING_TOPICS.md
-└── Year-1/
-    ├── Sem-1/
-    └── Sem-2/
-        └── <Subject-Code>_<Subject-Name>/
-            ├── README.md
-            └── Unit-<N>_<Unit-Title>/
-                └── <Topic-Name>.md
-```
+| Subject Code | Subject Name | Units | Topics | Notes Index |
+| :--- | :--- | :---: | :---: | :--- |
+| `NCT-201` | Fluid Mechanics and Mechanical Operation | 5 | 5 | [Open README](./Year-2/Sem-3/NCT-201_Fluid-Mechanics-and-Mechanical-Operation/README.md) |
+
+## Year-2 / Sem-4 (1 subjects)
+
+| Subject Code | Subject Name | Units | Topics | Notes Index |
+| :--- | :--- | :---: | :---: | :--- |
+| `NCT-206` | Heat Transfer Operations | 5 | 5 | [Open README](./Year-2/Sem-4/NCT-206_Heat-Transfer-Operations/README.md) |
+
+## Year-3 / Sem-5 (1 subjects)
+
+| Subject Code | Subject Name | Units | Topics | Notes Index |
+| :--- | :--- | :---: | :---: | :--- |
+| `NCT-307` | Mass Transfer Operations | 5 | 5 | [Open README](./Year-3/Sem-5/NCT-307_Mass-Transfer-Operations/README.md) |
