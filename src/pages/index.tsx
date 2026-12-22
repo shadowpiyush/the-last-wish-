@@ -1,8 +1,11 @@
-import Link from 'next/link'
-import type { Metadata } from 'next'
+import Head from 'next/head'
+import { fontClasses } from '@/lib/fonts'
+import { getBaseUrl } from '@/lib/auth/url'
 import { BookOpen, GraduationCap, FileText, Library, Calculator, ArrowRight, Sparkles } from 'lucide-react'
 
-export const metadata: Metadata = {
+export const config = { runtime: 'nodejs', unstable_runtimeJS: false }
+
+const metadata = {
   title: 'Harcoutian Study Hub — Modern Academic Platform',
   description: 'An independent, unofficial student study portal featuring canonical syllabus roadmaps, verified lecture notes, previous year question papers, a digital academic library, and academic calculators for HBTU undergraduate engineering and management programs.',
 }
@@ -52,7 +55,18 @@ const features = [
 
 export default function HomePage() {
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div className={`landing-page ${fontClasses}`} style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <Head>
+        <title>{metadata.title}</title>
+        <meta name="description" content={metadata.description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="en_IN" />
+        <meta property="og:site_name" content="Harcoutian Study Hub" />
+        <meta property="og:title" content={metadata.title} />
+        <meta property="og:description" content={metadata.description} />
+        <meta property="og:url" content={getBaseUrl()} />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </Head>
       {/* Hero Section */}
       <section data-liquid-glass="regular" style={{
         flex: 1,
@@ -149,7 +163,7 @@ export default function HomePage() {
             justifyContent: 'center',
             flexWrap: 'wrap',
           }}>
-            <Link data-liquid-glass="thin" href="/syllabus" className="btn btn-primary" style={{
+            <a data-liquid-glass="thin" href="/syllabus" className="btn btn-primary" style={{
               padding: '0.7rem 1.75rem',
               fontSize: '0.9375rem',
               fontWeight: 700,
@@ -161,15 +175,15 @@ export default function HomePage() {
             }}>
               Explore Syllabus
               <ArrowRight size={16} />
-            </Link>
-            <Link data-liquid-glass="thin" href="/auth" className="btn btn-secondary" style={{
+            </a>
+            <a data-liquid-glass="thin" href="/auth" className="btn btn-secondary" style={{
               padding: '0.7rem 1.75rem',
               fontSize: '0.9375rem',
               fontWeight: 600,
               borderRadius: 'var(--radius-full)',
             }}>
               Sign In
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -189,7 +203,7 @@ export default function HomePage() {
           {features.map((f) => {
             const Icon = f.icon
             return (
-              <Link data-liquid-glass="regular"
+              <a data-liquid-glass="regular"
                 key={f.href}
                 href={f.href}
                 className="glass-card"
@@ -233,7 +247,7 @@ export default function HomePage() {
                     {f.desc}
                   </p>
                 </div>
-              </Link>
+              </a>
             )
           })}
         </div>

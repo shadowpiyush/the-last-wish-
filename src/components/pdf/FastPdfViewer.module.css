@@ -1,0 +1,88 @@
+.reader .pages {
+  min-height: 0;
+  overscroll-behavior: contain;
+  align-items: flex-start !important;
+}
+.reader .pages > div {
+  margin-inline: auto;
+}
+.reader .paper {
+  flex: none;
+  width: max-content;
+}
+.reader .paper canvas { max-width: none; }
+@media (max-width: 850px), (max-height: 520px) {
+  .reader {
+    padding: 0 !important;
+    backdrop-filter: none !important;
+  }
+  .reader .panel {
+    height: 100% !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) calc(54px + env(safe-area-inset-bottom)) env(safe-area-inset-left) !important;
+  }
+  .reader .header {
+    flex: none;
+    flex-wrap: nowrap !important;
+    padding: 3px 8px !important;
+    backdrop-filter: none !important;
+    position: static !important;
+    transform: none !important;
+    contain: none !important;
+  }
+  .reader .name { max-width: none !important; flex: 1; }
+  .reader .name > div:first-child,
+  .reader .name h3 + div,
+  .reader .status { display: none !important; }
+  .reader .controls {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 12;
+    padding: 5px max(4px, env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left));
+    flex-wrap: nowrap !important;
+    justify-content: space-evenly;
+    gap: 4px !important;
+    background: var(--lg-solid);
+    overflow-x: auto;
+    border-top: 1px solid var(--border-light);
+  }
+  .reader .controls > div {
+    gap: 1px !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+  }
+  .reader .header button {
+    min-width: clamp(36px, 11vw, 44px) !important;
+    min-height: 44px !important;
+    padding: 0 5px !important;
+    touch-action: manipulation;
+    white-space: nowrap;
+  }
+  .reader .header svg { width: 18px; height: 18px; }
+  .reader .controls input {
+    width: 40px !important;
+    height: 38px !important;
+    font-size: 16px;
+  }
+  .reader .search { padding: 5px !important; gap: 4px !important; }
+  .reader .search form { min-width: 0; flex-wrap: wrap; }
+  .reader .search input { min-width: 100px; flex: 1; }
+  .reader .pages { padding: 4px !important; }
+  .reader .paper { box-shadow: none !important; }
+  .reader[data-fullscreen="true"] .panel { padding: 0 !important; }
+  .reader[data-fullscreen="true"] .pages { padding: 0 !important; }
+  .reader[data-fullscreen="true"] .header {
+    position: absolute !important;
+    right: env(safe-area-inset-right);
+    top: env(safe-area-inset-top);
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    z-index: 2;
+  }
+  .reader[data-fullscreen="true"] .name,
+  .reader[data-fullscreen="true"] .controls,
+  .reader[data-fullscreen="true"] .header button:not([title="Exit fullscreen"]) { display: none !important; }
+}

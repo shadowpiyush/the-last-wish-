@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
   // Security headers
   async headers() {
     return [
+      ...['/pdf.worker.min.mjs', '/cmaps/:path*', '/standard_fonts/:path*'].map(source => ({
+        source,
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=3600, must-revalidate' }],
+      })),
       {
         source: '/(.*)',
         headers: [

@@ -46,7 +46,7 @@ export async function GET() {
         subjects (id, subject_code, subject_name)
       `)
       .order('created_at', { ascending: false })
-      .limit(100)
+      .limit(250)
 
     if (bookErr) {
       return NextResponse.json({ error: bookErr.message }, { status: 400 })

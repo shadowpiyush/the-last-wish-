@@ -30,7 +30,7 @@ export default async function LibraryPage() {
           )
         `)
         .order('title')
-        .limit(100)
+        .limit(250)
 
       if (!error && data) return data as unknown as BookItem[]
     } catch {
@@ -47,7 +47,7 @@ export default async function LibraryPage() {
           subjects (id, subject_code, subject_name)
         `)
         .order('title')
-        .limit(100)
+        .limit(250)
       return (fallbackData || []) as unknown as BookItem[]
     } catch {
       return []

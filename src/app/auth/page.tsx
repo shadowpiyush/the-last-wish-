@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, Suspense } from 'react'
 import Link from 'next/link'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useSearchParams } from 'next/navigation'
 import {
   BookOpen,
   Mail,
@@ -41,7 +41,7 @@ interface BranchItem {
 type AuthStep = 'credentials' | 'register' | 'forgot'
 
 function AuthPageInner() {
-  const router = useRouter()
+  const signInPending = useRef(false)
   const searchParams = useSearchParams()
   const { user, profile, signInWithOAuth, signInWithPassword, signUp, resetPassword, loading: authLoading } = useAuth()
 
@@ -84,8 +84,8 @@ function AuthPageInner() {
 
   // Handle OAuth callback errors from URL
   useEffect(() => {
-    const errParam = searchParams.get('error')
-    const errDesc = searchParams.get('error_description')
+    const errParam = searchParams?.get('error')
+    const errDesc = searchParams?.get('error_description')
     if (errDesc || errParam) {
       const decoded = decodeURIComponent(errDesc || errParam || '')
       void Promise.resolve().then(() => setError(decoded))
@@ -104,13 +104,15 @@ function AuthPageInner() {
 
   // Redirect already-authenticated users based on server-side role resolution
   useEffect(() => {
-    if (user && !authLoading) {
-      const explicitRedirect = searchParams.get('redirect')
+    if (user && !authLoading && (!signInPending.current || redirecting)) {
+      const explicitRedirect = searchParams?.get('redirect')
       const safeRedirect = sanitizeInternalPath(explicitRedirect, '')
-      const target = safeRedirect || (profile?.role === 'admin' ? '/admin' : '/dashboard')
-      router.replace(target)
+      const fallback = profile?.role === 'admin' ? '/admin' : '/dashboard'
+      const path = new URL(safeRedirect || fallback, window.location.origin).pathname
+      const target = /^\/auth(?:\/|$)/.test(path) ? fallback : safeRedirect || fallback
+      window.location.replace(target)
     }
-  }, [user, profile, authLoading, searchParams, router])
+  }, [user, profile, authLoading, searchParams, redirecting])
 
   // Academic options are only needed on the registration tab. Load both in parallel
   // so the sign-in screen avoids two unnecessary requests and registration avoids a waterfall.
@@ -186,20 +188,23 @@ function AuthPageInner() {
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (signInPending.current) return
     setError('')
     setSuccessMessage('')
 
     const email = loginEmail.trim()
-    const password = loginPassword.trim()
+    const password = loginPassword
 
     if (!email) { setError('Please enter your email address.'); return }
     if (!password) { setError('Please enter your password.'); return }
 
+    signInPending.current = true
     setLoading(true)
     try {
       await signInWithPassword(email, password)
       setRedirecting(true)
     } catch (err: unknown) {
+      signInPending.current = false
       const message = err instanceof Error ? err.message : 'Sign in failed. Please check your credentials.'
       setError(message)
       setLoading(false)

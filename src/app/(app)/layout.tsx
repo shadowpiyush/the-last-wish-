@@ -2,13 +2,17 @@
 
 import { useEffect } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
-import { useAuth } from '@/components/providers/AuthProvider'
+import { AuthProvider, useAuth } from '@/components/providers/AuthProvider'
 import { AppShell } from '@/components/layout/AppShell'
 import { Loader2 } from 'lucide-react'
 import { sanitizeInternalPath } from '@/lib/auth/url'
 import { isProfileComplete } from '@/lib/auth/profile'
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
+  return <AuthProvider><SessionGate>{children}</SessionGate></AuthProvider>
+}
+
+function SessionGate({ children }: { children: React.ReactNode }) {
   const { user, profile, loading } = useAuth()
   const router = useRouter()
   const pathname = usePathname()

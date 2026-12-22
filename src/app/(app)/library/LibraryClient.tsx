@@ -16,7 +16,12 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { useAuth } from '@/components/providers/AuthProvider'
-import { FastPdfViewer } from '@/components/pdf/FastPdfViewer'
+import { createPortal } from 'react-dom'
+import dynamic from 'next/dynamic'
+
+const FastPdfViewer = dynamic(() => import('@/components/pdf/FastPdfViewer').then(mod => mod.FastPdfViewer), {
+  loading: () => <span role="status">Opening PDF…</span>,
+})
 
 interface AcademicMappingItem {
   id: string
@@ -85,14 +90,14 @@ export function LibraryClient({ initialBooks, programs = [], branches = [] }: Li
   const { profile } = useAuth()
   const isAdmin = profile?.role === 'admin'
 
-  const [books] = useState<BookItem[]>(initialBooks)
+  const books = initialBooks
+  const [visibleCount, setVisibleCount] = useState(12)
   const [searchQuery, setSearchQuery] = useState('')
   const [filterType, setFilterType] = useState('All')
   const [scopeFilter, setScopeFilter] = useState<'all' | 'course_only' | 'general_only'>('all')
   const [selectedProgram, setSelectedProgram] = useState<string>('all')
   const [selectedBranch, setSelectedBranch] = useState<string>('all')
   const [selectedSemester, setSelectedSemester] = useState<string>('all')
-  const [readingLoading, setReadingLoading] = useState<string | null>(null)
   const [activeReadingBook, setActiveReadingBook] = useState<{ book: BookItem; url: string; streamUrl?: string } | null>(null)
   const [readerIframeLoading, setReaderIframeLoading] = useState(true)
 
@@ -169,30 +174,15 @@ export function LibraryClient({ initialBooks, programs = [], branches = [] }: Li
   })
 
   // Open in-app online reader (strictly read-only)
-  const openBookReader = async (book: BookItem) => {
+  const openBookReader = (book: BookItem) => {
     if (!book.ebook_file_path) {
       alert('PDF for this eBook is not available in digital storage yet.')
       return
     }
-    setReadingLoading(book.id)
-    try {
-      const res = await fetch(`/api/storage/view-url?bucket=ebooks&path=${encodeURIComponent(book.ebook_file_path)}`)
-      const data = await res.json()
-      const targetUrl = data.url || data.streamUrl || data.directUrl
-      if (targetUrl) {
-        setActiveReadingBook({
-          book,
-          url: targetUrl,
-          streamUrl: data.streamUrl,
-        })
-      } else {
-        alert(data.error || 'Failed to open eBook')
-      }
-    } catch {
-      alert('Failed to connect to digital storage.')
-    } finally {
-      setReadingLoading(null)
-    }
+    // The same-origin stream resolves storage and signs upstream requests itself.
+    // Opening it directly avoids a second lookup and late responses reopening a reader.
+    const url = `/api/storage/stream?bucket=ebooks&path=${encodeURIComponent(book.ebook_file_path)}`
+    setActiveReadingBook({ book, url, streamUrl: url })
   }
 
   const bookTypes = ['All', 'Textbook', 'Reference Manual', 'Handout', 'Monograph']
@@ -359,7 +349,7 @@ export function LibraryClient({ initialBooks, programs = [], branches = [] }: Li
           gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
           gap: '1.25rem',
         }}>
-          {filteredBooks.map((book) => {
+          {filteredBooks.slice(0, visibleCount).map((book) => {
             const subject = Array.isArray(book.subjects) ? book.subjects[0] : book.subjects
             const mappings = book.ebook_academic_mappings || []
             const isGeneral = mappings.length === 0
@@ -409,6 +399,10 @@ export function LibraryClient({ initialBooks, programs = [], branches = [] }: Li
                   {book.cover_image_url ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
+                      width={95}
+                      height={135}
+                      loading="lazy"
+                      decoding="async"
                       src={book.cover_image_url}
                       alt={book.title}
                       style={{
@@ -510,7 +504,6 @@ export function LibraryClient({ initialBooks, programs = [], branches = [] }: Li
                       <button data-liquid-glass="thin"
                         type="button"
                         onClick={() => openBookReader(book)}
-                        disabled={readingLoading === book.id}
                         className="btn btn-primary"
                         style={{
                           padding: '0.4rem 0.85rem',
@@ -522,13 +515,7 @@ export function LibraryClient({ initialBooks, programs = [], branches = [] }: Li
                           background: 'linear-gradient(135deg, #10b981, #06b6d4)',
                         }}
                       >
-                        {readingLoading === book.id ? (
-                          'Opening...'
-                        ) : (
-                          <>
-                            <BookOpen size={13} /> Read Online
-                          </>
-                        )}
+                        <BookOpen size={13} /> Read Online
                       </button>
                     ) : (
                       <span data-liquid-glass="thin" className="badge badge-yellow" style={{ fontSize: '0.625rem' }}>
@@ -560,25 +547,21 @@ export function LibraryClient({ initialBooks, programs = [], branches = [] }: Li
         </div>
       )}
 
+      {filteredBooks.length > visibleCount && (
+        <button type="button" className="btn btn-secondary" onClick={() => setVisibleCount(count => count + 12)}>
+          Show more books
+        </button>
+      )}
+
       {/* ──────────────── ULTRA-FAST PROGRESSIVE PDF READER MODAL ──────────────── */}
-      {activeReadingBook && (
+      {activeReadingBook && createPortal(
         <FastPdfViewer
+          library
           url={activeReadingBook.url}
           streamUrl={activeReadingBook.streamUrl}
           title={activeReadingBook.book.title}
           onClose={() => setActiveReadingBook(null)}
-          onRefreshUrl={async () => {
-            try {
-              const res = await fetch(
-                `/api/storage/view-url?bucket=ebooks&path=${encodeURIComponent(activeReadingBook.book.ebook_file_path!)}`
-              )
-              const data = await res.json()
-              return data.url || data.streamUrl || data.directUrl || null
-            } catch {
-              return null
-            }
-          }}
-        />
+        />, document.body
       )}
     </div>
   )

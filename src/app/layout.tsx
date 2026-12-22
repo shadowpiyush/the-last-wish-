@@ -1,32 +1,13 @@
 import type { Metadata } from 'next'
-import { Plus_Jakarta_Sans, Outfit, JetBrains_Mono } from 'next/font/google'
+import { fontClasses } from '@/lib/fonts'
+import { themeScript } from '@/lib/theme-script'
 import './globals.css'
 import '../../public/spt/liquid-glass.css'
 import Script from 'next/script'
 import { ThemeProvider } from '@/components/providers/ThemeProvider'
 import { ToastProvider } from '@/components/providers/ToastProvider'
-import { AuthProvider } from '@/components/providers/AuthProvider'
 import { PerformanceMonitor } from '@/components/providers/PerformanceMonitor'
 import { getBaseUrl } from '@/lib/auth/url'
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  variable: '--font-sans-loaded',
-  display: 'swap',
-})
-
-const outfit = Outfit({
-  subsets: ['latin'],
-  variable: '--font-display-loaded',
-  display: 'swap',
-})
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono-loaded',
-  preload: false,
-  display: 'swap',
-})
 
 export const metadata: Metadata = {
   title: {
@@ -53,18 +34,6 @@ export const metadata: Metadata = {
   },
 }
 
-// Theme initialization script to prevent FOUC (Flash of Unstyled Content)
-// Runs before React hydration to set the correct data-theme attribute
-const themeScript = `
-  (function() {
-    try {
-      var saved = localStorage.getItem('harcoutian_theme');
-      var theme = saved || 'dark';
-      document.documentElement.setAttribute('data-theme', theme);
-    } catch(e) {}
-  })();
-`
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -75,7 +44,7 @@ export default function RootLayout({
       lang="en"
       data-lg-system=""
       suppressHydrationWarning
-      className={`${plusJakartaSans.variable} ${outfit.variable} ${jetbrainsMono.variable}`}
+      className={fontClasses}
     >
       <head>
         <meta name="theme-color" content="#8b1e32" />
@@ -85,10 +54,8 @@ export default function RootLayout({
         <Script src="/spt/liquid-glass.js" strategy="afterInteractive" type="module" />
         <ThemeProvider>
           <ToastProvider>
-            <AuthProvider>
-              <PerformanceMonitor />
-              {children}
-            </AuthProvider>
+            {process.env.NODE_ENV === 'development' && <PerformanceMonitor />}
+            {children}
           </ToastProvider>
         </ThemeProvider>
       </body>

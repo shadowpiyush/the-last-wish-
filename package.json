@@ -27,8 +27,7 @@
     "next": "16.3.8",
     "pdfjs-dist": "^5.6.205",
     "react": "19.2.8",
-    "react-dom": "19.2.8",
-    "tus-js-client": "^4.3.1"
+    "react-dom": "19.2.8"
   },
   "devDependencies": {
     "@types/node": "^20",

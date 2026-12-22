@@ -1,5 +1,7 @@
 'use client'
 
+import { librarySource } from './libraryRanges'
+import styles from './FastPdfViewer.module.css'
 import React, { useState, useEffect, useRef, useCallback } from 'react'
 import {
   ChevronLeft,
@@ -25,6 +27,7 @@ export interface FastPdfViewerProps {
   title: string
   fileSize?: number
   onClose: () => void
+  library?: boolean
   initialPage?: number
   onRefreshUrl?: () => Promise<string | null>
 }
@@ -43,6 +46,7 @@ export function FastPdfViewer({
   fileSize,
   onClose,
   initialPage = 1,
+  library = false,
   onRefreshUrl,
 }: FastPdfViewerProps) {
   // Document state
@@ -86,12 +90,22 @@ export function FastPdfViewer({
 
   // DOM Refs
   const containerRef = useRef<HTMLDivElement>(null)
-  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const canvasRef = useRef<HTMLDivElement>(null)
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const renderTaskRef = useRef<any>(null)
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const loadingTaskRef = useRef<any>(null)
-  const pageCacheRef = useRef<Map<number, unknown>>(new Map())
+  const [availableWidth, setAvailableWidth] = useState(0)
+  const [renderedScale, setRenderedScale] = useState(1)
+  const swipe = useRef<{ x: number; y: number } | null>(null)
+
+  useEffect(() => {
+    const element = containerRef.current
+    if (!library || !element) return
+    const observer = new ResizeObserver(([entry]) => {
+      setAvailableWidth(Math.floor(entry.contentRect.width))
+    })
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [library])
 
   // Intercept Ctrl+S, Ctrl+P, Cmd+S, Cmd+P for strict anti-download protection
   useEffect(() => {
@@ -103,6 +117,7 @@ export function FastPdfViewer({
         if (searchOpen) setSearchOpen(false)
         else onClose()
       }
+      if (e.target instanceof HTMLInputElement) return
       if (e.key === 'ArrowRight' || e.key === 'PageDown') {
         if (!searchOpen) handleNextPage()
       }
@@ -122,7 +137,10 @@ export function FastPdfViewer({
   useEffect(() => {
     if (useNativeFallback) return
 
+    let loadingTask: ReturnType<typeof import('pdfjs-dist').getDocument> | undefined
+    const requests = new AbortController()
     let isCancelled = false
+    setPdfDoc(null)
     setDocLoading(true)
     setErrorMsg(null)
     setErrorDetails(null)
@@ -131,25 +149,33 @@ export function FastPdfViewer({
       try {
         // Dynamically import PDF.js client module
         const pdfjs = await import('pdfjs-dist')
+        if (isCancelled) return
 
         // Configure local worker with zero external CDN dependency
         if (!pdfjs.GlobalWorkerOptions.workerSrc) {
-          pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs'
+          pdfjs.GlobalWorkerOptions.workerSrc = `/pdf.worker.min.mjs?v=${pdfjs.version}`
         }
 
-        // Configure byte-range progressive loading:
-        // disableAutoFetch: true ensures ONLY the active page's byte ranges are fetched!
-        const loadingTask = pdfjs.getDocument({
-          url: activeUrl,
-          rangeChunkSize: 65536, // 64 KB chunk size for fast R2 roundtrips
+        const source = library && activeUrl.startsWith('/api/storage/stream?')
+          ? await librarySource(activeUrl, pdfjs.PDFDataRangeTransport, requests, () => {
+              if (isCancelled) return
+              setErrorMsg('Connection interrupted. Retry to continue on this page.')
+              setDocLoading(false)
+              setPageLoading(false)
+              setPdfDoc(null)
+              requests.abort()
+              void loadingTask?.destroy().catch(() => {})
+            })
+          : { url: activeUrl, rangeChunkSize: 65536 }
+        if (isCancelled) return
+        loadingTask = pdfjs.getDocument({
+          ...source,
           disableAutoFetch: true,
-          disableStream: false,
+          disableStream: true,
           cMapUrl: '/cmaps/',
           cMapPacked: true,
           standardFontDataUrl: '/standard_fonts/',
         })
-
-        loadingTaskRef.current = loadingTask
 
         const doc = await loadingTask.promise
         if (isCancelled) return
@@ -199,13 +225,10 @@ export function FastPdfViewer({
 
     return () => {
       isCancelled = true
-      if (loadingTaskRef.current) {
-        try {
-          loadingTaskRef.current.destroy()
-        } catch {}
-      }
+      requests.abort()
+      void loadingTask?.destroy().catch(() => {})
     }
-  }, [activeUrl, reloadTrigger, streamUrl, useNativeFallback])
+  }, [activeUrl, reloadTrigger, streamUrl, useNativeFallback, library])
 
   // Retry document loading with fresh signed/stream URL
   const handleRetry = async () => {
@@ -228,8 +251,8 @@ export function FastPdfViewer({
   }
 
   // ──────────────── 2. RENDER ACTIVE PAGE ON DEMAND ────────────────
-  const renderCurrentPage = useCallback(async () => {
-    if (!pdfDoc || !canvasRef.current || currentPage < 1 || (totalPages > 0 && currentPage > totalPages)) {
+  const renderCurrentPage = useCallback(async (signal: AbortSignal) => {
+    if ((library && !availableWidth) || !pdfDoc || !canvasRef.current || currentPage < 1 || (totalPages > 0 && currentPage > totalPages)) {
       return
     }
 
@@ -246,8 +269,12 @@ export function FastPdfViewer({
     try {
       // Fetch only the requested page object (uses Range Requests)
       const page = await pdfDoc.getPage(currentPage)
-      const canvas = canvasRef.current
-      if (!canvas) return
+      const host = canvasRef.current
+      if (signal.aborted || !host) return
+      // Keep the previous bitmap visible while PDF.js fetches the new page's ranges.
+      const canvas = document.createElement('canvas')
+      canvas.style.display = 'block'
+      canvas.style.borderRadius = '4px'
       const context = canvas.getContext('2d', { alpha: false })
       if (!context) return
 
@@ -256,14 +283,16 @@ export function FastPdfViewer({
       if (fitMode === 'width' && containerRef.current) {
         const containerWidth = containerRef.current.clientWidth - 48 // padding
         const unscaledViewport = page.getViewport({ scale: 1.0 })
-        if (containerWidth > 300) {
+        if (library) {
+          targetScale = availableWidth / unscaledViewport.width
+        } else if (containerWidth > 300) {
           targetScale = Math.min(2.5, Math.max(0.75, containerWidth / unscaledViewport.width))
         }
       }
 
-      // Handle Retina / HiDPI screens for ultra-crisp equations, text, and diagrams
-      const pixelRatio = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1
       const viewport = page.getViewport({ scale: targetScale })
+      // Bound the bitmap to 16 MiB while preserving the requested CSS zoom.
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, Math.sqrt(4194304 / (viewport.width * viewport.height)))
 
       canvas.width = Math.floor(viewport.width * pixelRatio)
       canvas.height = Math.floor(viewport.height * pixelRatio)
@@ -282,26 +311,37 @@ export function FastPdfViewer({
       renderTaskRef.current = renderTask
 
       await renderTask.promise
+      if (signal.aborted) return
+      host.replaceChildren(canvas)
       setPageLoading(false)
+      setRenderedScale(targetScale)
       setIsFirstPageRendered(true)
     } catch (renderErr: unknown) {
       // If cancelled by another page switch, ignore error
       if ((renderErr as { name?: string })?.name === 'RenderingCancelledException') {
         return
       }
+      if (signal.aborted) return
       console.warn('Page render warning:', renderErr)
+      setErrorMsg('Unable to render this page. Please retry.')
       setPageLoading(false)
     }
-  }, [pdfDoc, currentPage, totalPages, scale, fitMode])
+  }, [pdfDoc, currentPage, totalPages, scale, fitMode, library, availableWidth])
 
   useEffect(() => {
-    renderCurrentPage()
+    const controller = new AbortController()
+    void renderCurrentPage(controller.signal)
+    return () => {
+      controller.abort()
+      renderTaskRef.current?.cancel()
+    }
   }, [renderCurrentPage])
 
   // Synchronize page input display
   useEffect(() => {
     setPageInputVal(currentPage.toString())
-  }, [currentPage])
+    if (library) containerRef.current?.scrollTo(0, 0)
+  }, [currentPage, library])
 
   // ──────────────── 3. PAGE NAVIGATION CONTROLS ────────────────
   const handlePrevPage = () => {
@@ -318,6 +358,7 @@ export function FastPdfViewer({
 
   const handlePageInputSubmit = (e: React.FormEvent) => {
     e.preventDefault()
+    if (library) e.currentTarget.querySelector('input')?.blur()
     const parsed = parseInt(pageInputVal, 10)
     if (!isNaN(parsed) && parsed >= 1 && parsed <= totalPages) {
       setCurrentPage(parsed)
@@ -329,12 +370,12 @@ export function FastPdfViewer({
   // ──────────────── 4. ZOOM CONTROLS ────────────────
   const handleZoomIn = () => {
     setFitMode('custom')
-    setScale((prev) => Math.min(3.0, +(prev + 0.2).toFixed(2)))
+    setScale((prev) => Math.min(3.0, +((library && fitMode === 'width' ? renderedScale : prev) + 0.2).toFixed(2)))
   }
 
   const handleZoomOut = () => {
     setFitMode('custom')
-    setScale((prev) => Math.max(0.6, +(prev - 0.2).toFixed(2)))
+    setScale((prev) => Math.max(library ? 0.1 : 0.6, +((library && fitMode === 'width' ? renderedScale : prev) - 0.2).toFixed(2)))
   }
 
   const handleToggleFitWidth = () => {
@@ -398,6 +439,9 @@ export function FastPdfViewer({
 
   return (
     <div
+      className={library ? styles.reader : undefined}
+      data-fullscreen={isFullscreen && !searchOpen}
+      aria-label={title}
       role="dialog"
       aria-modal="true"
       style={{
@@ -415,7 +459,7 @@ export function FastPdfViewer({
       onContextMenu={(e) => e.preventDefault()}
     >
       <div data-liquid-glass="thick"
-        className="glass-card"
+        className={library ? styles.panel : "glass-card"}
         style={{
           width: '100%',
           maxWidth: isFullscreen ? '100vw' : 1150,
@@ -431,7 +475,7 @@ export function FastPdfViewer({
         }}
       >
         {/* ──────────────── 1. CONTROL HEADER TOOLBAR ──────────────── */}
-        <div data-liquid-glass="thick"
+        <div data-liquid-glass="thick" className={styles.header}
           style={{
             padding: '0.65rem 1.15rem',
             borderBottom: '1px solid var(--border-light)',
@@ -446,7 +490,7 @@ export function FastPdfViewer({
           }}
         >
           {/* Document Title & Metadata */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, maxWidth: '40%' }}>
+          <div className={styles.name} style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, maxWidth: '40%' }}>
             <div
               style={{
                 width: 32,
@@ -503,7 +547,7 @@ export function FastPdfViewer({
           </div>
 
           {/* Center: Pagination & Zoom Controls */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+          <div className={styles.controls} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
             {/* Page Navigation */}
             <div
               style={{
@@ -530,6 +574,10 @@ export function FastPdfViewer({
               <form onSubmit={handlePageInputSubmit} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                 <input
                   type="text"
+                  aria-label="Page number"
+                  inputMode="numeric"
+                  enterKeyHint="go"
+                  onFocus={e => e.currentTarget.select()}
                   value={pageInputVal}
                   onChange={(e) => setPageInputVal(e.target.value)}
                   style={{
@@ -619,7 +667,7 @@ export function FastPdfViewer({
 
             <button data-liquid-glass="thin"
               type="button"
-              onClick={() => setIsFullscreen((prev) => !prev)}
+              onClick={() => { setSearchOpen(false); setIsFullscreen(prev => !prev) }}
               className="btn btn-secondary"
               style={{ padding: '0.35rem 0.6rem', fontSize: '0.75rem' }}
               title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
@@ -650,7 +698,7 @@ export function FastPdfViewer({
 
         {/* ──────────────── 2. IN-DOCUMENT SEARCH BAR (COLLAPSIBLE) ──────────────── */}
         {searchOpen && (
-          <div
+          <div className={styles.search}
             style={{
               padding: '0.5rem 1.15rem',
               background: 'var(--lg-solid)',
@@ -724,6 +772,28 @@ export function FastPdfViewer({
         {/* ──────────────── 3. CANVAS PDF PAGE CONTAINER ──────────────── */}
         <div
           ref={containerRef}
+          className={styles.pages}
+          onClick={() => {
+            if (library && isFullscreen && window.matchMedia('(max-width: 850px), (max-height: 520px)').matches) {
+              setIsFullscreen(false)
+            }
+          }}
+          onTouchStart={event => {
+            const touch = event.touches[0]
+            swipe.current = library && event.touches.length === 1 && fitMode === 'width'
+              ? { x: touch.clientX, y: touch.clientY } : null
+          }}
+          onTouchCancel={() => { swipe.current = null }}
+          onTouchEnd={event => {
+            const start = swipe.current
+            swipe.current = null
+            if (!start || pageLoading || (window.visualViewport?.scale ?? 1) > 1) return
+            const touch = event.changedTouches[0]
+            const dx = touch.clientX - start.x
+            if (Math.abs(dx) < 60 || Math.abs(dx) < 2 * Math.abs(touch.clientY - start.y)) return
+            if (dx < 0) handleNextPage()
+            else handlePrevPage()
+          }}
           style={{
             flex: 1,
             overflowY: 'auto',
@@ -771,10 +841,10 @@ export function FastPdfViewer({
               </div>
               <div style={{ textAlign: 'center' }}>
                 <h4 style={{ fontSize: '1rem', fontWeight: 800, margin: '0 0 4px 0', color: 'var(--text-primary)' }}>
-                  Progressive Byte-Range Stream Active
+                  {library ? 'Opening book' : 'Progressive Byte-Range Stream Active'}
                 </h4>
                 <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', margin: 0 }}>
-                  Fetching Page 1 via Cloudflare R2 Range Requests...
+                  {library ? `Loading page ${currentPage}…` : 'Fetching Page 1 via Cloudflare R2 Range Requests...'}
                 </p>
               </div>
             </div>
@@ -891,7 +961,7 @@ export function FastPdfViewer({
           )}
 
           {/* Rendered Canvas Container */}
-          <div
+          <div className={styles.paper}
             style={{
               position: 'relative',
               boxShadow: '0 12px 35px rgba(0, 0, 0, 0.18)',
@@ -923,18 +993,13 @@ export function FastPdfViewer({
               </div>
             )}
 
-            <canvas
-              ref={canvasRef}
-              style={{
-                display: 'block',
-                borderRadius: 4,
-              }}
+            <div ref={canvasRef} aria-busy={pageLoading} aria-label={`Page ${currentPage}`}
             />
           </div>
         </div>
 
         {/* ──────────────── 4. FOOTER STATUS BAR ──────────────── */}
-        <div
+        <div className={styles.status}
           style={{
             padding: '0.45rem 1.15rem',
             background: 'var(--lg-solid)',
@@ -950,7 +1015,7 @@ export function FastPdfViewer({
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <span>Page {currentPage} of {totalPages || '...'}</span>
             <span>·</span>
-            <span>Scale: {Math.round(scale * 100)}%</span>
+            <span>Scale: {Math.round(renderedScale * 100)}%</span>
             <span>·</span>
             <span style={{ color: 'var(--lg-green)', fontWeight: 600 }}>Zero Full-Download Required</span>
           </div>

@@ -38,7 +38,7 @@ const navItems = [
 
 export function Sidebar({ isOpen, onClose }: SidebarProps) {
   const { profile } = useAuth()
-  const pathname = usePathname()
+  const pathname = usePathname() ?? ''
 
   const handleNavClick = () => {
     onClose()

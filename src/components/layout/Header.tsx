@@ -32,7 +32,7 @@ export function Header({ onOpenSearch, onToggleSidebar, onOpenCompliance }: Head
   const menuRef = useRef<HTMLDivElement>(null)
   const [failedAvatarSrc, setFailedAvatarSrc] = useState<string | null>(null)
   const router = useRouter()
-  const pathname = usePathname()
+  const pathname = usePathname() ?? ''
 
   const pageTitles: Record<string, string> = {
     '/dashboard': 'Dashboard',
@@ -52,6 +52,7 @@ export function Header({ onOpenSearch, onToggleSidebar, onOpenCompliance }: Head
 
   // Close dropdown on outside click
   useEffect(() => {
+    if (!menuOpen) return
     function handleClickOutside(e: MouseEvent) {
       if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
         setMenuOpen(false)
@@ -59,7 +60,7 @@ export function Header({ onOpenSearch, onToggleSidebar, onOpenCompliance }: Head
     }
     document.addEventListener('mousedown', handleClickOutside)
     return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
+  }, [menuOpen])
 
   // Compute Initials fallback
   const getInitials = (name: string) => {
