@@ -1,12 +1,10 @@
 # Harcourtian Study Hub — Chemical Engineering (`CHE`)
 
-100% original, exam-focused, zero-copying Markdown study notes aligned to the official Harcourtian Study Hub syllabus (**Year 1: 12 / 12 subjects complete — 81 topic notes**).
+100% original, exam-focused, zero-copying Markdown study notes for **B.Tech — Chemical Engineering** (**16 subjects / 101 topic notes completed on `branch/che`**).
 
-- **Git Branch:** `branch/che`
-- **Policy:** Every explanation, derivation, Mermaid diagram, code example, worked problem, and revision summary is authored from scratch. External sources are cited strictly under *References & Further Reading*.
-- **Higher Years & Queued Programs:** See [`MISSING_TOPICS.md`](./MISSING_TOPICS.md).
+- **Policy:** Zero verbatim copying, zero copyrighted PDFs or third-party diagrams. All references are cited under *References & Further Reading*.
 
-## Year 1 — Semester 1 (6 subjects)
+## Year-1 / Sem-1 (6 subjects)
 
 | Subject Code | Subject Name | Units | Topics | Notes Index |
 | :--- | :--- | :---: | :---: | :--- |
@@ -17,7 +15,7 @@
 | `NME101` | Int. to Mech. Engg. | 5 | 5 | [Open README](./Year-1/Sem-1/NME101_Int-to-Mech-Engg/README.md) |
 | `NPH101` | Engg. Physics | 5 | 10 | [Open README](./Year-1/Sem-1/NPH101_Engg-Physics/README.md) |
 
-## Year 1 — Semester 2 (6 subjects)
+## Year-1 / Sem-2 (6 subjects)
 
 | Subject Code | Subject Name | Units | Topics | Notes Index |
 | :--- | :--- | :---: | :---: | :--- |
@@ -28,17 +26,21 @@
 | `NET102` | Int. to Electronics Engg. | 5 | 5 | [Open README](./Year-1/Sem-2/NET102_Int-to-Electronics-Engg/README.md) |
 | `NWS102` | Workshop Practice | 7 | 7 | [Open README](./Year-1/Sem-2/NWS102_Workshop-Practice/README.md) |
 
-## Folder Structure
+## Year-2 / Sem-3 (1 subjects)
 
-```text
-CHE/
-├── README.md
-├── MISSING_TOPICS.md
-└── Year-1/
-    ├── Sem-1/
-    └── Sem-2/
-        └── <Subject-Code>_<Subject-Name>/
-            ├── README.md
-            └── Unit-<N>_<Unit-Title>/
-                └── <Topic-Name>.md
-```
+| Subject Code | Subject Name | Units | Topics | Notes Index |
+| :--- | :--- | :---: | :---: | :--- |
+| `NCH-201` | Chemical Engineering Fluid Mechanics | 5 | 5 | [Open README](./Year-2/Sem-3/NCH-201_Chemical-Engineering-Fluid-Mechanics/README.md) |
+
+## Year-2 / Sem-4 (2 subjects)
+
+| Subject Code | Subject Name | Units | Topics | Notes Index |
+| :--- | :--- | :---: | :---: | :--- |
+| `NCH-202` | Process Heat Transfer | 5 | 5 | [Open README](./Year-2/Sem-4/NCH-202_Process-Heat-Transfer/README.md) |
+| `NCH-204` | Mass Transfer Operations-I | 5 | 5 | [Open README](./Year-2/Sem-4/NCH-204_Mass-Transfer-Operations-I/README.md) |
+
+## Year-3 / Sem-5 (1 subjects)
+
+| Subject Code | Subject Name | Units | Topics | Notes Index |
+| :--- | :--- | :---: | :---: | :--- |
+| `NCH-305` | Mass Transfer Operations-II | 5 | 5 | [Open README](./Year-3/Sem-5/NCH-305_Mass-Transfer-Operations-II/README.md) |
