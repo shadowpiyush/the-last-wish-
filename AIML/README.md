@@ -1,12 +1,10 @@
 # Harcourtian Study Hub — Computer Science & Engineering (AI & ML) (`AIML`)
 
-100% original, exam-focused, zero-copying Markdown study notes aligned to the official Harcourtian Study Hub syllabus (**Year 1: 16 / 16 subjects complete — 100 topic notes**).
+100% original, exam-focused, zero-copying Markdown study notes for **B.Tech — Computer Science & Engineering (AI & ML)** (**27 subjects / 143 topic notes completed on `branch/aiml`**).
 
-- **Git Branch:** `branch/aiml`
-- **Policy:** Every explanation, derivation, Mermaid diagram, code example, worked problem, and revision summary is authored from scratch. External sources are cited strictly under *References & Further Reading*.
-- **Higher Years & Queued Programs:** See [`MISSING_TOPICS.md`](./MISSING_TOPICS.md).
+- **Policy:** Zero verbatim copying, zero copyrighted PDFs or third-party diagrams. All references are cited under *References & Further Reading*.
 
-## Year 1 — Semester 1 (8 subjects)
+## Year-1 / Sem-1 (8 subjects)
 
 | Subject Code | Subject Name | Units | Topics | Notes Index |
 | :--- | :--- | :---: | :---: | :--- |
@@ -19,7 +17,7 @@
 | `DPH101` | Physics | 5 | 10 | [Open README](./Year-1/Sem-1/DPH101_Physics/README.md) |
 | `MC101` | Induction Program | 2 | 2 | [Open README](./Year-1/Sem-1/MC101_Induction-Program/README.md) |
 
-## Year 1 — Semester 2 (8 subjects)
+## Year-1 / Sem-2 (8 subjects)
 
 | Subject Code | Subject Name | Units | Topics | Notes Index |
 | :--- | :--- | :---: | :---: | :--- |
@@ -32,17 +30,43 @@
 | `DME202` | Digital Fabrication Workshop Manufacturing Practices | 8 | 8 | [Open README](./Year-1/Sem-2/DME202_Digital-Fabrication-Workshop-Manufacturing-Practices/README.md) |
 | `MC202` | NSS Physical Activity Meditation Yoga Photography Nature Club | 2 | 2 | [Open README](./Year-1/Sem-2/MC202_NSS-Physical-Activity-Meditation-Yoga-Photography-Nature-Club/README.md) |
 
-## Folder Structure
+## Year-2 / Sem-3 (2 subjects)
 
-```text
-AIML/
-├── README.md
-├── MISSING_TOPICS.md
-└── Year-1/
-    ├── Sem-1/
-    └── Sem-2/
-        └── <Subject-Code>_<Subject-Name>/
-            ├── README.md
-            └── Unit-<N>_<Unit-Title>/
-                └── <Topic-Name>.md
-```
+| Subject Code | Subject Name | Units | Topics | Notes Index |
+| :--- | :--- | :---: | :---: | :--- |
+| `DCS305` | Data Structures | 5 | 5 | [Open README](./Year-2/Sem-3/DCS305_Data-Structures/README.md) |
+| `MC301` | NSS Physical Activity Meditation Yoga Photography Nature Club | 2 | 2 | [Open README](./Year-2/Sem-3/MC301_NSS-Physical-Activity-Meditation-Yoga-Photography-Nature-Club/README.md) |
+
+## Year-2 / Sem-4 (1 subjects)
+
+| Subject Code | Subject Name | Units | Topics | Notes Index |
+| :--- | :--- | :---: | :---: | :--- |
+| `MC401` | NSS Physical Activity Meditation Yoga Photography Nature Club | 2 | 2 | [Open README](./Year-2/Sem-4/MC401_NSS-Physical-Activity-Meditation-Yoga-Photography-Nature-Club/README.md) |
+
+## Year-3 / Sem-5 (3 subjects)
+
+| Subject Code | Subject Name | Units | Topics | Notes Index |
+| :--- | :--- | :---: | :---: | :--- |
+| `DAI501` | Cloud Computing | 5 | 5 | [Open README](./Year-3/Sem-5/DAI501_Cloud-Computing/README.md) |
+| `DCS505` | Machine Learning | 5 | 5 | [Open README](./Year-3/Sem-5/DCS505_Machine-Learning/README.md) |
+| `MC501` | NSS Physical Activity Meditation Yoga Photography Nature Club | 2 | 2 | [Open README](./Year-3/Sem-5/MC501_NSS-Physical-Activity-Meditation-Yoga-Photography-Nature-Club/README.md) |
+
+## Year-3 / Sem-6 (3 subjects)
+
+| Subject Code | Subject Name | Units | Topics | Notes Index |
+| :--- | :--- | :---: | :---: | :--- |
+| `DAI601` | Internet of Things | 5 | 5 | [Open README](./Year-3/Sem-6/DAI601_Internet-of-Things/README.md) |
+| `DCS601` | Deep Learning | 5 | 5 | [Open README](./Year-3/Sem-6/DCS601_Deep-Learning/README.md) |
+| `MC601` | NSS Physical Activity Meditation Yoga Photography Nature Club | 2 | 2 | [Open README](./Year-3/Sem-6/MC601_NSS-Physical-Activity-Meditation-Yoga-Photography-Nature-Club/README.md) |
+
+## Year-4 / Sem-7 (1 subjects)
+
+| Subject Code | Subject Name | Units | Topics | Notes Index |
+| :--- | :--- | :---: | :---: | :--- |
+| `DAI701` | Natural Language Processing | 5 | 5 | [Open README](./Year-4/Sem-7/DAI701_Natural-Language-Processing/README.md) |
+
+## Year-4 / Sem-8 (1 subjects)
+
+| Subject Code | Subject Name | Units | Topics | Notes Index |
+| :--- | :--- | :---: | :---: | :--- |
+| `DCS821` | Open Elective-II Machine Learning | 5 | 5 | [Open README](./Year-4/Sem-8/DCS821_Open-Elective-II-Machine-Learning/README.md) |
