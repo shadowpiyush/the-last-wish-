@@ -1,8 +1,10 @@
 # Harcourtian Study Hub — Computer Science & Engineering (`CSE`)
 
-100% original, exam-focused, zero-copying Markdown study notes for **B.Tech — Computer Science & Engineering** (**27 subjects / 143 topic notes on `branch/cse`**).
+> **Status:** **100% Complete — 53 / 53 DB subjects covered (169 original Markdown study notes)!**
 
-- **Policy:** Zero verbatim copying, zero copyrighted PDFs or third-party diagrams.
+- **Program:** B.Tech
+- **Git Branch:** `branch/cse`
+- **Policy:** 100% original prose, LaTeX, Mermaid diagrams, worked examples, and practice questions (zero verbatim copying, zero copyrighted PDFs or images).
 
 ## Year-1 / Sem-1 (8 subjects)
 
@@ -30,43 +32,69 @@
 | `DME202` | Digital Fabrication Workshop Manufacturing Practices | 8 | 8 | [Open README](./Year-1/Sem-2/DME202_Digital-Fabrication-Workshop-Manufacturing-Practices/README.md) |
 | `MC202` | NSS Physical Activity Meditation Yoga Photography Nature Club | 2 | 2 | [Open README](./Year-1/Sem-2/MC202_NSS-Physical-Activity-Meditation-Yoga-Photography-Nature-Club/README.md) |
 
-## Year-2 / Sem-3 (3 subjects)
+## Year-2 / Sem-3 (7 subjects)
 
 | Subject Code | Subject Name | Units | Topics | Notes Index |
 | :--- | :--- | :---: | :---: | :--- |
+| `DCS301` | Computer Organization and Architecture | 1 | 1 | [Open README](./Year-2/Sem-3/DCS301_Computer-Organization-and-Architecture/README.md) |
+| `DCS302` | Cyber Security | 1 | 1 | [Open README](./Year-2/Sem-3/DCS302_Cyber-Security/README.md) |
+| `DCS303` | Discrete Mathematics | 1 | 1 | [Open README](./Year-2/Sem-3/DCS303_Discrete-Mathematics/README.md) |
+| `DCS304` | Software Engineering | 1 | 1 | [Open README](./Year-2/Sem-3/DCS304_Software-Engineering/README.md) |
 | `DCS305` | Data Structures | 5 | 5 | [Open README](./Year-2/Sem-3/DCS305_Data-Structures/README.md) |
 | `DMA303` | Computer Oriented Numerical Methods | 5 | 5 | [Open README](./Year-2/Sem-3/DMA303_Computer-Oriented-Numerical-Methods/README.md) |
 | `MC301` | NSS Physical Activity Meditation Yoga Photography Nature Club | 2 | 2 | [Open README](./Year-2/Sem-3/MC301_NSS-Physical-Activity-Meditation-Yoga-Photography-Nature-Club/README.md) |
 
-## Year-2 / Sem-4 (2 subjects)
+## Year-2 / Sem-4 (7 subjects)
 
 | Subject Code | Subject Name | Units | Topics | Notes Index |
 | :--- | :--- | :---: | :---: | :--- |
+| `DCS401` | Object Oriented Programming System | 1 | 1 | [Open README](./Year-2/Sem-4/DCS401_Object-Oriented-Programming-System/README.md) |
+| `DCS402` | Design and Analysis of Algorithms | 1 | 1 | [Open README](./Year-2/Sem-4/DCS402_Design-and-Analysis-of-Algorithms/README.md) |
+| `DCS403` | Operating System | 1 | 1 | [Open README](./Year-2/Sem-4/DCS403_Operating-System/README.md) |
+| `DCS404` | Data Science and Big Data Analytics | 1 | 1 | [Open README](./Year-2/Sem-4/DCS404_Data-Science-and-Big-Data-Analytics/README.md) |
 | `DMA403` | Mathematics-II | 5 | 5 | [Open README](./Year-2/Sem-4/DMA403_Mathematics-II/README.md) |
+| `HSMC401` | Value Added Course Basket | 1 | 1 | [Open README](./Year-2/Sem-4/HSMC401_Value-Added-Course-Basket/README.md) |
 | `MC401` | NSS Physical Activity Meditation Yoga Photography Nature Club | 2 | 2 | [Open README](./Year-2/Sem-4/MC401_NSS-Physical-Activity-Meditation-Yoga-Photography-Nature-Club/README.md) |
 
-## Year-3 / Sem-5 (2 subjects)
+## Year-3 / Sem-5 (7 subjects)
 
 | Subject Code | Subject Name | Units | Topics | Notes Index |
 | :--- | :--- | :---: | :---: | :--- |
+| `DCS501` | Computer Networks | 1 | 1 | [Open README](./Year-3/Sem-5/DCS501_Computer-Networks/README.md) |
+| `DCS502` | Database Management Systems | 1 | 1 | [Open README](./Year-3/Sem-5/DCS502_Database-Management-Systems/README.md) |
+| `DCS503` | Theory of Computation | 1 | 1 | [Open README](./Year-3/Sem-5/DCS503_Theory-of-Computation/README.md) |
+| `DCS504` | Artificial Intelligence | 1 | 1 | [Open README](./Year-3/Sem-5/DCS504_Artificial-Intelligence/README.md) |
 | `DCS505` | Machine Learning | 5 | 5 | [Open README](./Year-3/Sem-5/DCS505_Machine-Learning/README.md) |
+| `DIT501` | Web Technology | 1 | 1 | [Open README](./Year-3/Sem-5/DIT501_Web-Technology/README.md) |
 | `MC501` | NSS Physical Activity Meditation Yoga Photography Nature Club | 2 | 2 | [Open README](./Year-3/Sem-5/MC501_NSS-Physical-Activity-Meditation-Yoga-Photography-Nature-Club/README.md) |
 
-## Year-3 / Sem-6 (2 subjects)
+## Year-3 / Sem-6 (7 subjects)
 
 | Subject Code | Subject Name | Units | Topics | Notes Index |
 | :--- | :--- | :---: | :---: | :--- |
 | `DCS601` | Deep Learning | 5 | 5 | [Open README](./Year-3/Sem-6/DCS601_Deep-Learning/README.md) |
+| `DCS602` | Compiler Design | 1 | 1 | [Open README](./Year-3/Sem-6/DCS602_Compiler-Design/README.md) |
+| `DCS603` | Digital Image Processing | 1 | 1 | [Open README](./Year-3/Sem-6/DCS603_Digital-Image-Processing/README.md) |
+| `DCS611` | Program Elective-I (Soft Computing / SQA / Embedded System / Cloud / NLP) | 1 | 1 | [Open README](./Year-3/Sem-6/DCS611_Program-Elective-I-Soft-Computing-SQA-Embedded-System-Cloud-NLP/README.md) |
+| `DCS621` | Program Elective-II (Cryptography & Network Security / Edge Computing / Architecture / RL) | 1 | 1 | [Open README](./Year-3/Sem-6/DCS621_Program-Elective-II-Cryptography-and-Network-Security-Edge-Computing-Architectur/README.md) |
+| `DCS691` | Independent Study and Project | 1 | 1 | [Open README](./Year-3/Sem-6/DCS691_Independent-Study-and-Project/README.md) |
 | `MC601` | NSS Physical Activity Meditation Yoga Photography Nature Club | 2 | 2 | [Open README](./Year-3/Sem-6/MC601_NSS-Physical-Activity-Meditation-Yoga-Photography-Nature-Club/README.md) |
 
-## Year-4 / Sem-7 (1 subjects)
+## Year-4 / Sem-7 (6 subjects)
 
 | Subject Code | Subject Name | Units | Topics | Notes Index |
 | :--- | :--- | :---: | :---: | :--- |
+| `DCS701` | Mobile Application Development | 1 | 1 | [Open README](./Year-4/Sem-7/DCS701_Mobile-Application-Development/README.md) |
+| `DCS702` | Mobile Computing | 1 | 1 | [Open README](./Year-4/Sem-7/DCS702_Mobile-Computing/README.md) |
 | `DCS731` | Program Elective-III Python Track | 5 | 5 | [Open README](./Year-4/Sem-7/DCS731_Program-Elective-III-Python-Track/README.md) |
+| `DCS741` | Program Elective-IV (Generative AI & LLMs / IoT / Business Intelligence / Blockchain / Distributed Systems / Agentic AI) | 1 | 1 | [Open README](./Year-4/Sem-7/DCS741_Program-Elective-IV-Generative-AI-and-LLMs-IoT-Business-Intelligence-Blockchain-/README.md) |
+| `DCS786` | Summer Internship/ Industrial Training and Seminar | 1 | 1 | [Open README](./Year-4/Sem-7/DCS786_Summer-Internship-Industrial-Training-and-Seminar/README.md) |
+| `DCS795` | Mini/Minor Project | 1 | 1 | [Open README](./Year-4/Sem-7/DCS795_Mini-Minor-Project/README.md) |
 
-## Year-4 / Sem-8 (1 subjects)
+## Year-4 / Sem-8 (3 subjects)
 
 | Subject Code | Subject Name | Units | Topics | Notes Index |
 | :--- | :--- | :---: | :---: | :--- |
+| `DCS811` | Open Elective-I (NPTEL/MOOC/SWAYAM - Cyber Security) | 1 | 1 | [Open README](./Year-4/Sem-8/DCS811_Open-Elective-I-NPTEL-MOOC-SWAYAM-Cyber-Security/README.md) |
 | `DCS821` | Open Elective-II Machine Learning | 5 | 5 | [Open README](./Year-4/Sem-8/DCS821_Open-Elective-II-Machine-Learning/README.md) |
+| `DCS891` | Major Project | 1 | 1 | [Open README](./Year-4/Sem-8/DCS891_Major-Project/README.md) |
