@@ -1,8 +1,8 @@
 # Harcourtian Study Hub — Computer Science & Engineering (`CSE`)
 
-100% original, exam-focused, zero-copying Markdown study notes for **B.Tech — Computer Science & Engineering** (**25 subjects / 133 topic notes completed on `branch/cse`**).
+100% original, exam-focused, zero-copying Markdown study notes for **B.Tech — Computer Science & Engineering** (**27 subjects / 143 topic notes on `branch/cse`**).
 
-- **Policy:** Zero verbatim copying, zero copyrighted PDFs or third-party diagrams. All references are cited under *References & Further Reading*.
+- **Policy:** Zero verbatim copying, zero copyrighted PDFs or third-party diagrams.
 
 ## Year-1 / Sem-1 (8 subjects)
 
@@ -30,17 +30,19 @@
 | `DME202` | Digital Fabrication Workshop Manufacturing Practices | 8 | 8 | [Open README](./Year-1/Sem-2/DME202_Digital-Fabrication-Workshop-Manufacturing-Practices/README.md) |
 | `MC202` | NSS Physical Activity Meditation Yoga Photography Nature Club | 2 | 2 | [Open README](./Year-1/Sem-2/MC202_NSS-Physical-Activity-Meditation-Yoga-Photography-Nature-Club/README.md) |
 
-## Year-2 / Sem-3 (2 subjects)
+## Year-2 / Sem-3 (3 subjects)
 
 | Subject Code | Subject Name | Units | Topics | Notes Index |
 | :--- | :--- | :---: | :---: | :--- |
 | `DCS305` | Data Structures | 5 | 5 | [Open README](./Year-2/Sem-3/DCS305_Data-Structures/README.md) |
+| `DMA303` | Computer Oriented Numerical Methods | 5 | 5 | [Open README](./Year-2/Sem-3/DMA303_Computer-Oriented-Numerical-Methods/README.md) |
 | `MC301` | NSS Physical Activity Meditation Yoga Photography Nature Club | 2 | 2 | [Open README](./Year-2/Sem-3/MC301_NSS-Physical-Activity-Meditation-Yoga-Photography-Nature-Club/README.md) |
 
-## Year-2 / Sem-4 (1 subjects)
+## Year-2 / Sem-4 (2 subjects)
 
 | Subject Code | Subject Name | Units | Topics | Notes Index |
 | :--- | :--- | :---: | :---: | :--- |
+| `DMA403` | Mathematics-II | 5 | 5 | [Open README](./Year-2/Sem-4/DMA403_Mathematics-II/README.md) |
 | `MC401` | NSS Physical Activity Meditation Yoga Photography Nature Club | 2 | 2 | [Open README](./Year-2/Sem-4/MC401_NSS-Physical-Activity-Meditation-Yoga-Photography-Nature-Club/README.md) |
 
 ## Year-3 / Sem-5 (2 subjects)
