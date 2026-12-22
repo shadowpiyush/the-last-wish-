@@ -1,8 +1,8 @@
 # Harcourtian Study Hub — Biochemical Engineering (`BC`)
 
-100% original, exam-focused, zero-copying Markdown study notes for **B.Tech — Biochemical Engineering** (**18 subjects / 111 topic notes completed on `branch/bc`**).
+100% original, exam-focused, zero-copying Markdown study notes for **B.Tech — Biochemical Engineering** (**24 subjects / 133 topic notes on `branch/bc`**).
 
-- **Policy:** Zero verbatim copying, zero copyrighted PDFs or third-party diagrams. All references are cited under *References & Further Reading*.
+- **Policy:** Zero verbatim copying, zero copyrighted PDFs or third-party diagrams.
 
 ## Year-1 / Sem-1 (6 subjects)
 
@@ -26,23 +26,34 @@
 | `NET-102` | Introduction to Electronics Engineering | 5 | 5 | [Open README](./Year-1/Sem-2/NET-102_Introduction-to-Electronics-Engineering/README.md) |
 | `NWS-102` | Workshop Practice | 7 | 7 | [Open README](./Year-1/Sem-2/NWS-102_Workshop-Practice/README.md) |
 
-## Year-2 / Sem-3 (3 subjects)
+## Year-2 / Sem-3 (4 subjects)
 
 | Subject Code | Subject Name | Units | Topics | Notes Index |
 | :--- | :--- | :---: | :---: | :--- |
 | `NBE-201` | Fundamental of Life Processes | 5 | 5 | [Open README](./Year-2/Sem-3/NBE-201_Fundamental-of-Life-Processes/README.md) |
 | `NBE-203` | Industrial Microbiology | 5 | 5 | [Open README](./Year-2/Sem-3/NBE-203_Industrial-Microbiology/README.md) |
 | `NCT-201` | Fluid Mechanics and Mechanical Operations | 5 | 5 | [Open README](./Year-2/Sem-3/NCT-201_Fluid-Mechanics-and-Mechanical-Operations/README.md) |
+| `NCT-205` | Chemical Process Calculations | 5 | 5 | [Open README](./Year-2/Sem-3/NCT-205_Chemical-Process-Calculations/README.md) |
 
-## Year-2 / Sem-4 (2 subjects)
+## Year-2 / Sem-4 (4 subjects)
 
 | Subject Code | Subject Name | Units | Topics | Notes Index |
 | :--- | :--- | :---: | :---: | :--- |
 | `NBE-202` | Biochemistry | 5 | 5 | [Open README](./Year-2/Sem-4/NBE-202_Biochemistry/README.md) |
 | `NCT-202` | Heat Transfer Operations | 5 | 5 | [Open README](./Year-2/Sem-4/NCT-202_Heat-Transfer-Operations/README.md) |
+| `NCT-204` | Chemical Engineering Thermodynamics | 5 | 5 | [Open README](./Year-2/Sem-4/NCT-204_Chemical-Engineering-Thermodynamics/README.md) |
+| `NMA-204` | Computer Oriented Numerical Methods | 5 | 5 | [Open README](./Year-2/Sem-4/NMA-204_Computer-Oriented-Numerical-Methods/README.md) |
 
-## Year-3 / Sem-5 (1 subjects)
+## Year-3 / Sem-5 (2 subjects)
 
 | Subject Code | Subject Name | Units | Topics | Notes Index |
 | :--- | :--- | :---: | :---: | :--- |
 | `NCT-307` | Mass Transfer Operations | 5 | 5 | [Open README](./Year-3/Sem-5/NCT-307_Mass-Transfer-Operations/README.md) |
+| `NCT-309` | Chemical Reaction Engineering | 5 | 5 | [Open README](./Year-3/Sem-5/NCT-309_Chemical-Reaction-Engineering/README.md) |
+
+## Year-4 / Sem-7 (2 subjects)
+
+| Subject Code | Subject Name | Units | Topics | Notes Index |
+| :--- | :--- | :---: | :---: | :--- |
+| `NBE-419` | Industrial Training | 1 | 1 | [Open README](./Year-4/Sem-7/NBE-419_Industrial-Training/README.md) |
+| `NBE-423` | Seminar | 1 | 1 | [Open README](./Year-4/Sem-7/NBE-423_Seminar/README.md) |

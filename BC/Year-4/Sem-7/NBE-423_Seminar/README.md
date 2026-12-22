@@ -1,0 +1,11 @@
+# `NBE-423` — Seminar
+
+- **Program / Branch:** B.Tech — Biochemical Engineering (`BC`)
+- **Academic Term:** Year 4, Semester 7
+- **Total Units:** 1
+
+## Table of Contents
+
+### Unit 1: Methodology Rubric and Deliverables
+
+- [Capstone: Seminar, Industrial Training & Major/Minor Projects (`NLT-471 / 481 / 491 / 492`)](./Unit-1_Methodology-Rubric-and-Deliverables/Capstone-Seminar-and-Project-Guide.md)
