@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useMemo } from 'react'
 import Link from 'next/link'
+import { PaperList } from '@/components/pyq/PaperList'
+import { groupPapers, searchKey, type Paper } from '@/components/pyq/papers'
 import {
   Folder,
   FolderOpen,
@@ -80,6 +82,7 @@ export interface SubjectItem {
   hours?: number
   category?: string
   notesCount?: number
+  papers?: Paper[]
 }
 
 export interface SyllabusUnitItem {
@@ -267,7 +270,7 @@ export function NotesClient({
   // ──────────────── DYNAMIC NOTES & UNITS FETCHING (Level 5) ────────────────
   // When a subject is selected, fetch both its published notes and official syllabus units
   useEffect(() => {
-    if (!selectedSubject) return
+    if (!selectedSubject || selectedSubject.category === 'PYQ') return
 
     const controller = new AbortController()
     const fetchSubjectDetails = async () => {
@@ -432,9 +435,10 @@ export function NotesClient({
   const filteredSemesterSubjects = useMemo(() => {
     if (!subjectFilterQuery.trim()) return semesterSubjects
     const q = subjectFilterQuery.toLowerCase()
+    const code = searchKey(q)
     return semesterSubjects.filter(
       (s) =>
-        s.subject_code.toLowerCase().includes(q) ||
+        (code && (searchKey(s.subject_code).includes(code) || s.papers?.some(p => searchKey(p.subjects.subject_code).includes(code)))) ||
         s.subject_name.toLowerCase().includes(q) ||
         (s.category && s.category.toLowerCase().includes(q))
     )
@@ -1365,6 +1369,7 @@ export function NotesClient({
                 >
                   {filteredSemesterSubjects.map((s) => {
                     const notesCount = s.notesCount || 0
+                    const paperCount = groupPapers(s.papers || []).length
 
                     return (
                       <div data-liquid-glass="regular"
@@ -1410,12 +1415,15 @@ export function NotesClient({
                             </div>
 
                             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                              {s.category && (
+                              {paperCount > 0 && (
+                                <span className="badge badge-indigo">{paperCount} PYQ{paperCount === 1 ? '' : 's'}</span>
+                              )}
+                              {s.category && s.category !== 'PYQ' && (
                                 <span data-liquid-glass="thin" className="badge badge-neutral" style={{ fontSize: '0.6875rem' }}>
                                   {s.category}
                                 </span>
                               )}
-                              {typeof s.credits === 'number' && (
+                              {s.category !== 'PYQ' && typeof s.credits === 'number' && (
                                 <span data-liquid-glass="thin" className="badge badge-purple" style={{ fontSize: '0.6875rem', fontWeight: 600 }}>
                                   {s.credits} Credits
                                 </span>
@@ -1449,7 +1457,7 @@ export function NotesClient({
                               {notesCount} {notesCount === 1 ? 'Note Available' : 'Notes Available'}
                             </span>
                           ) : (
-                            <span style={{ color: 'var(--text-tertiary)' }}>No notes uploaded yet</span>
+                            <span style={{ color: 'var(--text-tertiary)' }}>{s.category === 'PYQ' ? 'Question papers' : 'No notes uploaded yet'}</span>
                           )}
 
                           <span style={{ color: 'var(--color-accent)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 2 }}>
@@ -1475,7 +1483,9 @@ export function NotesClient({
           )}
 
           {/* ════════════════ LEVEL 5: INSIDE SUBJECT FOLDER (NOTES BY UNIT) ════════════════ */}
-          {selectedSubject && (
+          {selectedSubject?.category === 'PYQ' ? (
+            <PaperList folder papers={selectedSubject.papers || []} />
+          ) : selectedSubject && (
             <div>
               {/* Subject Header Card */}
               <div data-liquid-glass="regular"
@@ -1543,6 +1553,8 @@ export function NotesClient({
                   </div>
                 </div>
               </div>
+
+              <PaperList folder papers={semesterSubjects.find(s => s.id === selectedSubject.id)?.papers || []} />
 
               {loadingSubjectContent ? (
                 <div style={{ textAlign: 'center', padding: '3rem 1rem' }}>

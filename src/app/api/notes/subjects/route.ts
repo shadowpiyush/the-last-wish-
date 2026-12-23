@@ -1,9 +1,12 @@
+import { loadPapers } from '@/components/pyq/loadPapers'
+import { matchesFolder, type Paper } from '@/components/pyq/papers'
 import { NextResponse } from 'next/server'
 import { getCachedSubjectsForBranch, type CachedSubject } from '@/lib/academic/cache'
 import { createClient } from '@/lib/supabase/server'
 
 export interface SubjectWithNotesCount extends CachedSubject {
   notesCount: number
+  papers: Paper[]
 }
 
 export async function GET(request: Request) {
@@ -31,25 +34,25 @@ export async function GET(request: Request) {
     const subjectIds = subjects.map((s) => s.id)
     const countsMap: Record<string, number> = {}
 
+    let papers: Paper[] = []
     if (subjectIds.length > 0) {
-      const { data: notesData } = await supabase
-        .from('notes')
-        .select('subject_id')
-        .in('subject_id', subjectIds)
-        .eq('status', 'published')
-
-      if (notesData) {
-        for (const n of notesData) {
-          if (n.subject_id) {
-            countsMap[n.subject_id] = (countsMap[n.subject_id] || 0) + 1
-          }
-        }
+      const [{ data: notesData }, published] = await Promise.all([
+        supabase.from('notes').select('subject_id').in('subject_id', subjectIds).eq('status', 'published'),
+        loadPapers(supabase, Number(semester)).catch(error => {
+          console.error('Failed to load subject papers', error)
+          return []
+        }),
+      ])
+      papers = published
+      for (const n of notesData || []) {
+        if (n.subject_id) countsMap[n.subject_id] = (countsMap[n.subject_id] || 0) + 1
       }
     }
 
     const subjectsWithCounts: SubjectWithNotesCount[] = subjects.map((s) => ({
       ...s,
       notesCount: countsMap[s.id] || 0,
+      papers: papers.filter(paper => paper.subjects.semester_number === s.semester_number && matchesFolder(paper, s)),
     }))
 
     return NextResponse.json(

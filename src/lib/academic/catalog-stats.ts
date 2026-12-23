@@ -47,7 +47,7 @@ export async function getCachedCatalogStats(): Promise<CatalogStats> {
     try {
       const supabase = getAdminClient()
       const [subjectsRes, notesRes, booksRes, pyqsRes, recentNotesRes] = await Promise.all([
-        supabase.from('subjects').select('*', { count: 'exact', head: true }),
+        supabase.from('subjects').select('*', { count: 'exact', head: true }).neq('status', 'pyq_archive'),
         supabase.from('notes').select('*', { count: 'exact', head: true }).eq('status', 'published'),
         supabase.from('library_books').select('*', { count: 'exact', head: true }),
         supabase.from('pyqs').select('*', { count: 'exact', head: true }).eq('status', 'published'),

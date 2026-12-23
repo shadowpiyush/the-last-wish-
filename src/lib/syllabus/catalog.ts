@@ -14,6 +14,7 @@ export async function subjects(client: SupabaseClient, branch: string) {
   const { data, error } = await client
     .from('subjects')
     .select('id,subject_code,subject_name,semester_number')
+    .neq('status', 'pyq_archive')
     .eq('branch_id', branch)
     .order('semester_number')
     .order('subject_code')
@@ -27,6 +28,7 @@ export async function subjectSeed(client: SupabaseClient, id: string) {
     .select(
       'subject_code,subject_name,syllabus_units(id,unit_number,unit_title,description,syllabus_topics(id,topic_order,title,details))',
     )
+    .neq('status', 'pyq_archive')
     .eq('id', id)
     .maybeSingle()
   if (error) throw error
@@ -63,6 +65,7 @@ export async function semesterProgress(
   const { data, error } = await client
     .from('subjects')
     .select('id,subject_code,subject_name,syllabus_units(syllabus_topics(id))')
+    .neq('status', 'pyq_archive')
     .eq('branch_id', branch)
     .eq('semester_number', semester)
     .order('subject_code')

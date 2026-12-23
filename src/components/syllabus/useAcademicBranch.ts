@@ -60,6 +60,7 @@ export function useBranchSubjects(branch?: CachedBranch) {
     const { signal } = controller
     createClient().from('subjects')
       .select('id, subject_code, subject_name, credits, hours, category, semester_number, year_number')
+      .neq('status', 'pyq_archive')
       .eq('branch_id', id)
       .order('semester_number')
       .order('subject_code')
